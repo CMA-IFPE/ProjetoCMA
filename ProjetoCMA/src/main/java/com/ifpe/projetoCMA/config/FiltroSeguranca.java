@@ -28,7 +28,9 @@ public class FiltroSeguranca {
 		http
 		.authorizeHttpRequests(authorize -> authorize
 				.requestMatchers(HttpMethod.POST, uriBasica+"/").permitAll()
+				.requestMatchers(HttpMethod.OPTIONS, uriBasica+"/").permitAll()
 				.requestMatchers(HttpMethod.POST, uriBasica+"/login").permitAll()
+				.requestMatchers(HttpMethod.OPTIONS, uriBasica+"/login").permitAll()
 				.requestMatchers(lista).permitAll()
 				.anyRequest().authenticated()
 				)

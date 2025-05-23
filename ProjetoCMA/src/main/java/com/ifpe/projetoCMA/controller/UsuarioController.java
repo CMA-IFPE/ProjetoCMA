@@ -4,10 +4,12 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ifpe.projetoCMA.controller.dto.request.CadastroRequest;
@@ -20,6 +22,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 @RestController
+@CrossOrigin(origins  = "${url.do.cliente}" )
 @RequestMapping(value = "/api/v1/usuario")
 public class UsuarioController {
 	
@@ -28,6 +31,7 @@ public class UsuarioController {
 	
 	public UsuarioController(UsuarioService userServi) {
 		this.userServi = userServi;
+		
 	}
 
 	
@@ -35,12 +39,10 @@ public class UsuarioController {
 	@ApiResponse(responseCode = "200", description = "login bem sucedido")
 	@ApiResponse(responseCode = "400", description = "Login mal sucedido")
 	@ApiResponse(responseCode = "404", description = "O usuário fornecido não foi encontrado")
-
 	@PostMapping(value = "/login")
 	public ResponseEntity<LoginResponse> Login(@RequestBody LoginRequest request){
 		
 		LoginResponse response = userServi.Login(request);
-		
 		return ResponseEntity.ok(response);
 	}
 	
