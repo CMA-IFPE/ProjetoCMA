@@ -12,27 +12,36 @@ import { VarkComponent } from './features/questionnaires/components/vark/vark.co
 import { MetaLearningComponent } from './features/choreographies/components/meta-learning/meta-learning.component';
 import { DidacticsComponent } from './features/choreographies/components/didactics/didactics.component';
 
+import { authGuard } from './features/auth/services/guards/auth.guard';
+
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full'},
-  { path: 'home', component: HomeComponent},
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
   { path: 'forgotPassword', component: ForgotComponent },
-  { path: 'client', component: LayoutComponent, children: [
-      { path: 'honney-alonso', component:HonneyComponent },
-      { path: 'vark', component:VarkComponent },
-      { path: 'meta-aprendizagem', component:MetaLearningComponent },
-      { path: 'didatica', component:DidacticsComponent },
-      { path: 'lobby', component:LobbyComponent },
-      { path: '', redirectTo: '/client/lobby', pathMatch: 'full' }
-  ]}
+  {
+    path: 'client',
+    component: LayoutComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: 'honney-alonso', component: HonneyComponent },
+      { path: 'vark', component: VarkComponent },
+      { path: 'meta-aprendizagem', component: MetaLearningComponent },
+      { path: 'didatica', component: DidacticsComponent },
+      { path: 'lobby', component: LobbyComponent },
+      { path: '', redirectTo: '/client/lobby', pathMatch: 'full' },
+    ],
+  },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, {
-    scrollPositionRestoration: 'enabled',
-    anchorScrolling: 'enabled', 
-  })],
-  exports: [RouterModule]
+  imports: [
+    RouterModule.forRoot(routes, {
+      scrollPositionRestoration: 'enabled',
+      anchorScrolling: 'enabled',
+    }),
+  ],
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

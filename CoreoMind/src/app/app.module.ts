@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
 
 import { AuthModule } from './features/auth/auth.module';
@@ -13,15 +13,10 @@ import { ChoreographiesModule } from './features/choreographies/choreographies.m
 import { LayoutComponent } from './features/components/layout/layout.component';
 import { HomeComponent } from './features/components/home/home.component';
 import { LobbyComponent } from './features/components/lobby/lobby.component';
-
+import { TokenInterceptor } from './features/auth/services/interceptors/token.interceptor';
 
 @NgModule({
-  declarations: [
-    AppComponent,    
-    LayoutComponent,
-    HomeComponent,
-    LobbyComponent
-  ],
+  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent],
   imports: [
     BrowserModule,
     HttpClientModule,
@@ -30,9 +25,11 @@ import { LobbyComponent } from './features/components/lobby/lobby.component';
     TemplateModule,
     AuthModule,
     QuestionnairesModule,
-    ChoreographiesModule
+    ChoreographiesModule,
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true },
+  ],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

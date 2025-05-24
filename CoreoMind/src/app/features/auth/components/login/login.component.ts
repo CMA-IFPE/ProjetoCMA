@@ -1,26 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
+  email: string = '';
+  password: string = '';
+  loginError: boolean = false;
 
-  email: string;
-  password: string;
-  loginError: boolean;
+  constructor(private service: AuthService, private router: Router) {}
 
-  constructor(
-    private service: AuthService,
-    private router: Router
-  ){}
+  ngOnInit(): void {
+    if (this.service.isAuthenticated()) {
+      this.router.navigate(['/client/lobby']);
+    }
+  }
 
-  onSubmit(){
-    //aqui aplicar toda logica de validação. Utilizar o loginError para sinalizar erro ao usuário.
-    this.router.navigate(["/client/lobby"])
+  onSubmit() {
+    console.log(this.email, this.password);
+    this.service.login(this.email, this.password).subscribe({
+      next: () => {
+        this.loginError = false;
+        this.router.navigate(['/client/lobby']);
+      },
+      error: () => {
+        this.loginError = true;
+      },
+    });
   }
 }
