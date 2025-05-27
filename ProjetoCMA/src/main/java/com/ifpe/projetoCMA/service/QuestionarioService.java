@@ -14,6 +14,7 @@ import com.ifpe.projetoCMA.entity.QuestVack;
 import com.ifpe.projetoCMA.entity.Questionario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.QuestaoVackRepositori;
 import com.ifpe.projetoCMA.repository.QuestionarioRepositorio;
 
 @Service
@@ -52,12 +53,36 @@ public class QuestionarioService {
 		
 		QuestVack vack = quest.getVack();
 		
+		if(vack.getQuestoes().size() > 0 ) {
+			vack.getQuestoes().clear();
+	            
+			
+		}
+		vack.addQuestao(request.questao1());
+		vack.addQuestao(request.questao2());
+		vack.addQuestao(request.questao3());
+		vack.addQuestao(request.questao4());
+		vack.addQuestao(request.questao5());
+		vack.addQuestao(request.questao6());
+		vack.addQuestao(request.questao7());
+		vack.addQuestao(request.questao8());
+		vack.addQuestao(request.questao9());
+		vack.addQuestao(request.questao10());
+		vack.addQuestao(request.questao11());
+		vack.addQuestao(request.questao12());
+		vack.addQuestao(request.questao13());
+		vack.addQuestao(request.questao14());
+		vack.addQuestao(request.questao15());
+		vack.addQuestao(request.questao16());
+		
 		vack.preecher(request);
 		
 		quest.setVack(vack);
 		
+		
 		quest = questRepo.save(quest);
-	
+		
+		
 		return quest.getVack().toVackResponse();
 	}
 	

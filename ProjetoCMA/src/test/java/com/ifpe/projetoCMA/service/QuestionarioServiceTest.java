@@ -2,7 +2,6 @@ package com.ifpe.projetoCMA.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.opaqueToken;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -10,22 +9,19 @@ import java.util.HashSet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 
 import com.ifpe.projetoCMA.controller.dto.request.HonneyRequest;
+import com.ifpe.projetoCMA.controller.dto.request.QuestãoVackRequest;
 import com.ifpe.projetoCMA.controller.dto.request.VackRequest;
 import com.ifpe.projetoCMA.controller.dto.response.HonneyResponse;
 import com.ifpe.projetoCMA.controller.dto.response.QuestionarioResponse;
 import com.ifpe.projetoCMA.controller.dto.response.VackResponse;
 import com.ifpe.projetoCMA.entity.Notificacao;
 import com.ifpe.projetoCMA.entity.Papel;
-import com.ifpe.projetoCMA.entity.Questionario;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
 import com.ifpe.projetoCMA.repository.UsuarioRepository;
@@ -117,7 +113,7 @@ class QuestionarioServiceTest {
 	@DisplayName("criar QuestVack Com Sucesso")
 	void criarQuestVackComSucesso() {
 		
-		VackRequest request = new VackRequest(1, 2, 3, 4);
+		VackRequest request = new VackRequest(1, 2, 3, 4,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 		
 		VackResponse response = service.responderVack(request, user.getId());
 		
@@ -130,28 +126,28 @@ class QuestionarioServiceTest {
 		
 		
 		assertThrows(operacaoNaoPermitidaException.class,()-> {
-			VackRequest request = new VackRequest(null, 2, 3, 4);
+			VackRequest request = new VackRequest(null, 2, 3, 4,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 
 			VackResponse response = service.responderVack(request, user.getId());
 
 		}, "primeira posiçao não foi verificada");
 		
 		assertThrows(operacaoNaoPermitidaException.class,()-> {
-			VackRequest request = new VackRequest(1, null, 3, 4);
+			VackRequest request = new VackRequest(1, null, 3, 4,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 
 			VackResponse response = service.responderVack(request, user.getId());
 
 		}, "segunda posiçao não foi verificada");
 		
 		assertThrows(operacaoNaoPermitidaException.class,()-> {
-			VackRequest request = new VackRequest(1, 2, null, 4);
+			VackRequest request = new VackRequest(1, 2, null, 4,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 
 			VackResponse response = service.responderVack(request, user.getId());
 
 		}, "terceira posiçao não foi verificada");
 		
 		assertThrows(operacaoNaoPermitidaException.class,()-> {
-			VackRequest request = new VackRequest(1, 2, 3, null);
+			VackRequest request = new VackRequest(1, 2, 3, null,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 
 			VackResponse response = service.responderVack(request, user.getId());
 
@@ -196,7 +192,7 @@ class QuestionarioServiceTest {
 	@DisplayName("Excluir QuestVack Com Sucesso")
 	void excluirQuestVack() {
 		
-		 VackRequest request = new VackRequest(1, 2, 3, 4);
+		 VackRequest request = new VackRequest(1, 2, 3, 4,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 		
 		 service.responderVack(request, user.getId());
 		
@@ -216,7 +212,7 @@ class QuestionarioServiceTest {
 	void excluirQuestVackComSenhaErrada() {
 		
 
-		VackRequest request = new VackRequest(1, 2, 3, 4);
+		VackRequest request = new VackRequest(1, 2, 3, 4,  new QuestãoVackRequest(true, true, true, true, 1), new QuestãoVackRequest(true, true, true, true, 2), new QuestãoVackRequest(true, true, true, true, 3), new QuestãoVackRequest(true, true, true, true, 4), new QuestãoVackRequest(true, true, true, true, 5), new QuestãoVackRequest(true, true, true, true, 6), new QuestãoVackRequest(true, true, true, true, 7), new QuestãoVackRequest(true, true, true, true, 8), new QuestãoVackRequest(true, true, true, true, 9), new QuestãoVackRequest(true, true, true, true, 10), new QuestãoVackRequest(true, true, true, true, 11), new QuestãoVackRequest(true, true, true, true, 12), new QuestãoVackRequest(true, true, true, true, 13), new QuestãoVackRequest(true, true, true, true, 14), new QuestãoVackRequest(true, true, true, true, 15), new QuestãoVackRequest(true, true, true, true, 16));
 		
 		 service.responderVack(request, user.getId());
 		 
