@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.mockitoSession;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Optional;
@@ -50,6 +51,8 @@ class UsuarioServiceTest {
 	private static String usuario = "caio";
 	private static String senha = "A123456!jk@";
 	private static String nome = "caio";
+	private static OffsetDateTime data = OffsetDateTime.now();
+	private static String genero = "Feminino";
 	
 	@Spy
 	@InjectMocks
@@ -97,7 +100,7 @@ class UsuarioServiceTest {
 	@DisplayName("Cadastrar Usuario Com Sucesso")
 	void cadastrarUsuario(){
 		
-		CadastroRequest request = new CadastroRequest(nome, email, senha, usuario);
+		CadastroRequest request = new CadastroRequest(nome, email, senha, usuario, data, genero);
 
 		CadastroResponse response = service.cadastroUsuario(request);
 		
@@ -110,28 +113,28 @@ class UsuarioServiceTest {
 
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(null, email, senha, usuario);
+			CadastroRequest request = new CadastroRequest(null, email, senha, usuario, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "nome nulo não foi barradi");
 		
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, null, senha, usuario);
+			CadastroRequest request = new CadastroRequest(nome, null, senha, usuario, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "email nulo não foi barrado");
 		
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, email, null, usuario);
+			CadastroRequest request = new CadastroRequest(nome, email, null, usuario, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "senha nulo não foi barrado");
 		
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, email, senha, null);
+			CadastroRequest request = new CadastroRequest(nome, email, senha, null, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "usuario nulo não foi barrado");
@@ -144,28 +147,28 @@ class UsuarioServiceTest {
 
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest("", email, senha, usuario);
+			CadastroRequest request = new CadastroRequest("", email, senha, usuario, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "nome Blanck não foi barradi");
 		
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, "", senha, usuario);
+			CadastroRequest request = new CadastroRequest(nome, "", senha, usuario, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "email Blanck não foi barrado");
 		
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, email, "", usuario);
+			CadastroRequest request = new CadastroRequest(nome, email, "", usuario, data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "senha Blanck não foi barrado");
 		
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, email, senha, "");
+			CadastroRequest request = new CadastroRequest(nome, email, senha, "", data, genero);
 			CadastroResponse response = service.cadastroUsuario(request);
 			
 		}, "usuario Blanck não foi barrado");
@@ -179,7 +182,7 @@ class UsuarioServiceTest {
 			
 			Mockito.when(userRepo.existsByNome(Mockito.anyString())).thenReturn(true);
 
-			CadastroRequest request = new CadastroRequest(nome, email, senha, usuario);
+			CadastroRequest request = new CadastroRequest(nome, email, senha, usuario, data, genero);
 			service.cadastroUsuario(request);
 			
 			service.cadastroUsuario(request);
@@ -194,7 +197,7 @@ class UsuarioServiceTest {
 			
 			Mockito.when(userRepo.existsByEmail(Mockito.anyString())).thenReturn(true);
 			
-			CadastroRequest request = new CadastroRequest(nome, email, senha, usuario);
+			CadastroRequest request = new CadastroRequest(nome, email, senha, usuario, data, genero);
 			service.cadastroUsuario(request);
 			
 			
@@ -206,7 +209,7 @@ class UsuarioServiceTest {
 	void cadastrarUsuarioComSenhaFraca(){
 		assertThrows(CadastroNedadoException.class, () ->{
 			
-			CadastroRequest request = new CadastroRequest(nome, email, "ddkkdhd", usuario);
+			CadastroRequest request = new CadastroRequest(nome, email, "ddkkdhd", usuario, data, genero);
 			service.cadastroUsuario(request);
 			
 		}, "Senha fraca foi permitida");
