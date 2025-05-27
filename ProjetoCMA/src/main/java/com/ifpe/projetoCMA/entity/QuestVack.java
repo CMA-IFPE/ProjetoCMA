@@ -31,7 +31,7 @@ public class QuestVack {
 	private int cinestesico;
 	private int leituraEscrita;
 	
-	@OneToMany(mappedBy = "questionario", orphanRemoval = true, cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "qVack", orphanRemoval = true, cascade = CascadeType.ALL)
 	Set<QuestãoVack> questoes;
 	
 	
