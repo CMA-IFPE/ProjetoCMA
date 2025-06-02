@@ -1,0 +1,191 @@
+package com.ifpe.projetoCMA.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.ifpe.projetoCMA.controller.dto.request.TurmaRequest;
+import com.ifpe.projetoCMA.controller.dto.response.TurmaResponse;
+import com.ifpe.projetoCMA.entity.Turma;
+import com.ifpe.projetoCMA.entity.Usuario;
+import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
+import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.TurmaRepositorio;
+import com.ifpe.projetoCMA.repository.UsuarioRepository;
+
+@Service
+public class TurmaService {
+
+	@Autowired
+	TurmaRepositorio turmaRepo;
+
+	@Autowired
+	UsuarioRepository userRepo;
+	
+	@Autowired
+	BCryptPasswordEncoder codificador;
+
+	TurmaService() {
+
+	}
+
+	public TurmaResponse criarTurma(Long professorID, TurmaRequest request) {
+
+		// Validar dados da turma
+		if (request.nome() == null || request.nome().isBlank() == true)
+			throw new operacaoNaoPermitidaException("Nome da turma não pode ser nulo");
+
+		Boolean turmaExiste = turmaRepo.findbyNome(request.nome()).isPresent();
+
+		if (turmaExiste == true)
+			throw new operacaoNaoPermitidaException("Turma com este nome já existe, tente um nome diferente");
+
+		// Resgatar usuario do professor da turma.
+		Usuario profe = userRepo.findById(professorID).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um Usuario com este ID, algo deu errado."));
+
+		Turma novaTurma = new Turma(profe, request.nome());
+
+		profe.getTurmasCProfessor().add(novaTurma);
+
+		// salvando nova turma
+
+		novaTurma = turmaRepo.save(novaTurma);
+
+		return new TurmaResponse(novaTurma.getId(), novaTurma.getNome(), novaTurma.getProfessor().getNome());
+	}
+
+	public TurmaResponse EntrarPeloNome(Long usuarioID, TurmaRequest request) {
+
+		// Validar dados da turma
+		if (request.nome() == null || request.nome().isBlank() == true)
+			throw new operacaoNaoPermitidaException("Nome da turma não pode ser nulo");
+
+		Turma turma = turmaRepo.findbyNome(request.nome())
+				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse Nome"));
+
+		// Resgatar usuario do professor da turma.
+		Usuario aluno = userRepo.findById(usuarioID).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um Usuario com este ID, algo deu errado."));
+
+		if (turma.getProfessor().equals(aluno))
+			throw new operacaoNaoPermitidaException("Um professor não pode ser aluno da sua propria turma.");
+		
+		else if (turma.getAlunosExpulsos().contains(aluno))
+			throw new operacaoNaoPermitidaException("Um Aluno que foi expulso não pode entrar nesta turma, já que ele expulso.");
+		
+		else if (turma.getAlunos().contains(aluno))
+			throw new operacaoNaoPermitidaException("Um Aluno não pode entrar em uma turma em que ele já é aluno.");
+		
+		else if (turma.getAlunos().add(aluno) == false)
+			throw new operacaoNaoPermitidaException(
+					"Aluno não foi inserido por já está na turma, essa situação não deveria acontecer");
+
+		aluno.getTurmasCAluno().add(turma);
+
+		// salvando nova turma
+
+		turma = turmaRepo.save(turma);
+
+		return new TurmaResponse(turma.getId(), turma.getNome(), turma.getProfessor().getNome());
+
+	}
+
+	public TurmaResponse EntrarPeloID(Long usuarioID, Long turmaID) {
+
+		// Validar dados da turma
+
+		Turma turma = turmaRepo.findById(turmaID)
+				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse codigo"));
+
+		// Resgatar usuario do professor da turma.
+		Usuario aluno = userRepo.findById(usuarioID).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um Usuario com este ID, algo deu errado."));
+
+		if (turma.getProfessor().equals(aluno))
+			throw new operacaoNaoPermitidaException("Um professor não pode ser aluno da sua propria turma.");
+		
+		else if (turma.getAlunosExpulsos().contains(aluno))
+			throw new operacaoNaoPermitidaException("Um Aluno que foi expulso não pode entrar nesta turma, já que ele expulso.");
+		
+		else if (turma.getAlunos().contains(aluno))
+			throw new operacaoNaoPermitidaException("Um Aluno não pode entrar em uma turma em que ele já é aluno.");
+		
+		else if (turma.getAlunos().add(aluno) == false)
+			throw new operacaoNaoPermitidaException(
+					"Aluno não foi inserido por já está na turma, essa situação não deveria acontecer");
+
+		aluno.getTurmasCAluno().add(turma);
+
+		// salvando nova turma
+
+		turma = turmaRepo.save(turma);
+
+		return new TurmaResponse(turma.getId(), turma.getNome(), turma.getProfessor().getNome());
+
+	}
+
+	public void ExpulsarAluno(Long IDprofessor, Long turmaID, Long expulsoID) {
+
+		// Validar autenticidade do professor
+
+		if (IDprofessor == expulsoID)
+			throw new operacaoNaoPermitidaException("Professor não pode expulsar a si mesmo.");
+
+		Turma turma = turmaRepo.findById(turmaID)
+				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse codigo"));
+
+		Usuario profe = userRepo.findById(IDprofessor).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um professor com este ID, algo deu errado."));
+
+		if (turma.getProfessor().equals(profe) == false)
+			throw new operacaoNaoPermitidaException("Só o professor dono da turma pode remover alunos dela");
+
+		// remover aluno da turma
+
+		Usuario aluno = userRepo.findById(expulsoID).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um aluno com este ID, algo deu errado."));
+
+		if (turma.getAlunos().contains(aluno) == false)
+			throw new operacaoNaoPermitidaException("Um Aluno não faz parte da turma, não pode ser expulso.");
+
+		else if (turma.getAlunos().remove(aluno) == false)
+			throw new operacaoNaoPermitidaException("Remoção do aluno falhou, o aluno não foi encontrado na turma.");
+
+		aluno.getTurmasCAluno().remove(aluno);
+
+		if (turma.getAlunosExpulsos().add(aluno) == true) {
+			aluno.getTurmasRestritas().add(turma);
+
+		} else
+			throw new operacaoNaoPermitidaException("Algo deu errado ao tentar adicionar aluno a lista de expulsos");
+
+		// salvando nova turma
+
+		turma = turmaRepo.save(turma);
+
+	}
+
+	public void ExcluirTurma(Long IDprofessor, Long turmaID, String senha) {
+		Turma turma = turmaRepo.findById(turmaID)
+				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse codigo"));
+
+		Usuario profe = userRepo.findById(IDprofessor).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um professor com este ID, algo deu errado."));
+
+		if (turma.getProfessor().equals(profe) == false)
+			throw new operacaoNaoPermitidaException("Usuario não é o professor titular da turma.");
+
+		
+		if(codificador.matches(senha, turma.getProfessor().getSenha())) turmaRepo.delete(turma);
+		else throw new operacaoNaoPermitidaException("Operação negada, senha incorreta.");
+
+		
+	}
+
+}

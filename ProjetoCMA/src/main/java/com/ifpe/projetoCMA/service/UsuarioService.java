@@ -136,7 +136,7 @@ public class UsuarioService {
 		var scopes = usuario.getPapeis().toString();
 
 		var claims = JwtClaimsSet.builder().issuer("ProjetoCMA").subject(usuario.getId().toString())
-				.expiresAt(now.plusSeconds(expiresIn)).claim("scape", scopes).build();
+				.expiresAt(now.plusSeconds(expiresIn)).claim("scope", scopes).build();
 		var jwt = jwtCodificador.encode(JwtEncoderParameters.from(claims)).getTokenValue();
 		return new LoginResponse(jwt, expiresIn);
 

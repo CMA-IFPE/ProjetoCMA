@@ -53,10 +53,13 @@ public class Usuario {
 	// mapeamento de entidades
 
 	@OneToMany(mappedBy = "professor")
-	private List<Turma> turmasCProfessor;
+	private Set<Turma> turmasCProfessor;
 
 	@ManyToMany(mappedBy = "Alunos")
-	private List<Turma> turmasCAluno;
+	private Set<Turma> turmasCAluno;
+	
+	@ManyToMany(mappedBy = "AlunosExpulsos")
+	private Set<Turma> turmasRestritas;
 
 	@ManyToMany(mappedBy = "usuarios")
 	Set<Papel> Papeis;
@@ -82,8 +85,9 @@ public class Usuario {
 		this.Papeis = new HashSet<Papel>();
 		this.questionario = new Questionario(this);
 		this.notificacao = new ArrayList<Notificacao>();
-		this.turmasCAluno = new ArrayList<Turma>();
-		this.turmasCProfessor = new ArrayList<Turma>();
+		this.turmasCAluno = new HashSet<Turma>();
+		this.turmasRestritas= new HashSet<Turma>();
+		this.turmasCProfessor = new HashSet<Turma>();
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Postagens = new ArrayList<Postagem>();
 		this.comentarios = new ArrayList<Comentario>();
@@ -98,8 +102,9 @@ public class Usuario {
 		this.Papeis = new HashSet<Papel>();
 		this.questionario = new Questionario(this);
 		this.notificacao = new ArrayList<Notificacao>();
-		this.turmasCAluno = new ArrayList<Turma>();
-		this.turmasCProfessor = new ArrayList<Turma>();
+		this.turmasCAluno = new HashSet<Turma>();
+		this.turmasRestritas= new HashSet<Turma>();
+		this.turmasCProfessor = new HashSet<Turma>();
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Postagens = new ArrayList<Postagem>();
 		this.comentarios = new ArrayList<Comentario>();
@@ -191,8 +196,7 @@ public class Usuario {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(Papeis, coreografias, email, id, nome, notificacao, questionario, senha, turmasCAluno,
-				turmasCProfessor, usuario);
+		return Objects.hash(Papeis, dataNascimento, email, genero, id, nome, senha, usuario);
 	}
 
 	@Override
@@ -204,27 +208,25 @@ public class Usuario {
 		if (getClass() != obj.getClass())
 			return false;
 		Usuario other = (Usuario) obj;
-		return Objects.equals(Papeis, other.Papeis) && Objects.equals(coreografias, other.coreografias)
-				&& Objects.equals(email, other.email) && Objects.equals(id, other.id)
-				&& Objects.equals(nome, other.nome) && Objects.equals(notificacao, other.notificacao)
-				&& Objects.equals(questionario, other.questionario) && Objects.equals(senha, other.senha)
-				&& Objects.equals(turmasCAluno, other.turmasCAluno)
-				&& Objects.equals(turmasCProfessor, other.turmasCProfessor) && Objects.equals(usuario, other.usuario);
+		return Objects.equals(Papeis, other.Papeis) && Objects.equals(dataNascimento, other.dataNascimento)
+				&& Objects.equals(email, other.email) && Objects.equals(genero, other.genero)
+				&& Objects.equals(id, other.id) && Objects.equals(nome, other.nome)
+				&& Objects.equals(senha, other.senha) && Objects.equals(usuario, other.usuario);
 	}
 
-	public List<Turma> getTurmasCProfessor() {
+	public Set<Turma> getTurmasCProfessor() {
 		return turmasCProfessor;
 	}
 
-	public void setTurmasCProfessor(List<Turma> turmasCProfessor) {
+	public void setTurmasCProfessor(Set<Turma> turmasCProfessor) {
 		this.turmasCProfessor = turmasCProfessor;
 	}
 
-	public List<Turma> getTurmasCAluno() {
+	public Set<Turma> getTurmasCAluno() {
 		return turmasCAluno;
 	}
 
-	public void setTurmasCAluno(List<Turma> turmasCAluno) {
+	public void setTurmasCAluno(Set<Turma> turmasCAluno) {
 		this.turmasCAluno = turmasCAluno;
 	}
 
@@ -270,6 +272,14 @@ public class Usuario {
 
 	public void setGenero(String genero) {
 		this.genero = genero;
+	}
+
+	public Set<Turma> getTurmasRestritas() {
+		return turmasRestritas;
+	}
+
+	public void setTurmasRestritas(Set<Turma> turmasRestritas) {
+		this.turmasRestritas = turmasRestritas;
 	}
 
 }

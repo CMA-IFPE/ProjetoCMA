@@ -1,9 +1,13 @@
 package com.ifpe.projetoCMA.repository;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ifpe.projetoCMA.entity.Turma;
 
 public interface TurmaRepositorio extends JpaRepository<Turma, Long> {
+
+	public Optional<Turma> findbyNome(String nome);
 
 }

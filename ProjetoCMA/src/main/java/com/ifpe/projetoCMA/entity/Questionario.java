@@ -1,5 +1,7 @@
 package com.ifpe.projetoCMA.entity;
 
+import java.util.Objects;
+
 import com.ifpe.projetoCMA.controller.dto.response.QuestionarioResponse;
 
 import jakarta.persistence.CascadeType;
@@ -75,6 +77,21 @@ public class Questionario {
 
 	public void setAutor(Usuario autor) {
 		this.autor = autor;
+	}
+	@Override
+	public int hashCode() {
+		return Objects.hash(id);
+	}
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Questionario other = (Questionario) obj;
+		return id == other.id;
 	}
 	
 	
