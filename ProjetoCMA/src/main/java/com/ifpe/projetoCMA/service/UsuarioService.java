@@ -71,8 +71,17 @@ public class UsuarioService {
 
 		String senhaCodificada = codSenha.encode(cadRequest.senha());
 
-		Papel papel = papelRepo.findByAutoridade("aluno")
-				.orElseThrow(() -> new ausenciaDeDadosException("ouve um problema interno"));
+		Papel papel;
+		
+		if(cadRequest.papel().equals("P")) {
+			papel = papelRepo.findByAutoridade("professor")
+					.orElseThrow(() -> new ausenciaDeDadosException("houve um problema interno"));
+		}
+		
+		else if(cadRequest.papel().equals("A")) papel = papelRepo.findByAutoridade("aluno")
+				.orElseThrow(() -> new ausenciaDeDadosException("houve um problema interno"));
+		else 			throw new CadastroNedadoException("A variavel papel deve ser preenchida com P para representar um Professor e U para representar um Aluno");
+
 
 		papel.addUsuario(user);
 
