@@ -40,7 +40,7 @@ public class TurmaService {
 		if (request.nome() == null || request.nome().isBlank() == true)
 			throw new operacaoNaoPermitidaException("Nome da turma não pode ser nulo");
 
-		Boolean turmaExiste = turmaRepo.findbyNome(request.nome()).isPresent();
+		Boolean turmaExiste = turmaRepo.findByNome(request.nome()).isPresent();
 
 		if (turmaExiste == true)
 			throw new operacaoNaoPermitidaException("Turma com este nome já existe, tente um nome diferente");
@@ -66,7 +66,7 @@ public class TurmaService {
 		if (request.nome() == null || request.nome().isBlank() == true)
 			throw new operacaoNaoPermitidaException("Nome da turma não pode ser nulo");
 
-		Turma turma = turmaRepo.findbyNome(request.nome())
+		Turma turma = turmaRepo.findByNome(request.nome())
 				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse Nome"));
 
 		// Resgatar usuario do professor da turma.
