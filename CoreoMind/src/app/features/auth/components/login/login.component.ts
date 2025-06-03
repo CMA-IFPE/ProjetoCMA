@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
@@ -20,8 +21,12 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  onSubmit() {
-    console.log(this.email, this.password);
+  onSubmit(form: NgForm) {
+    if (form.invalid) {
+      form.control.markAllAsTouched(); // <<< Isso força os campos a "tocarem"
+      return; // evita requisição se o formulário for inválido
+    }
+
     this.service.login(this.email, this.password).subscribe({
       next: () => {
         this.loginError = false;
