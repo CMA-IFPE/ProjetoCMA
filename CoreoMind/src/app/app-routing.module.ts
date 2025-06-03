@@ -9,6 +9,7 @@ import { LayoutComponent } from './features/components/layout/layout.component';
 import { LobbyComponent } from './features/components/lobby/lobby.component';
 import { HonneyComponent } from './features/questionnaires/components/honney/honney.component';
 import { VarkComponent } from './features/questionnaires/components/vark/vark.component';
+import { QuestionariosInfoComponent } from './features/questionnaires/components/questionarios-info/questionarios-info.component';
 import { MetaLearningComponent } from './features/choreographies/components/meta-learning/meta-learning.component';
 import { DidacticsComponent } from './features/choreographies/components/didactics/didactics.component';
 
@@ -27,6 +28,7 @@ const routes: Routes = [
     children: [
       { path: 'honney-alonso', component: HonneyComponent },
       { path: 'vark', component: VarkComponent },
+      { path: 'questionarios-info', component: QuestionariosInfoComponent },
       { path: 'meta-aprendizagem', component: MetaLearningComponent },
       { path: 'didatica', component: DidacticsComponent },
       { path: 'lobby', component: LobbyComponent },

@@ -1,0 +1,27 @@
+.questionarios-info-container {
+  padding: 2rem;
+  border-radius: 0.5rem;
+  margin-top: 2rem;
+}
+
+.questionarios-info-container h2 {
+  color: var(--primary); /* #007bff */
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.questionarios-info-container h4 {
+  color: var(--indigo); /* #6610f2 */
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+.questionarios-info-container p {
+  font-size: 1rem;
+  color: #343a40;
+  line-height: 1.6;
+}
+
+.questionarios-info-container strong {
+  color: var(--dark); /* #343a40 */
+}
