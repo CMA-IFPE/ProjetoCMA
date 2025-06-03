@@ -50,9 +50,9 @@ public class QuestionarioController {
 		
 	}
 
-	@Operation( summary = "Rota para o registro do Questionario Vack" , description = "Rota requer autenticação, vincula o questionario Vack enviado id de usuario presente no token")
+	@Operation( summary = "Rota para o registro do Questionario Vack" , description = "Rota requer autenticação, vincula o questionario Vack enviado id de usuario presente no token. \n Além do resultado das respostas agora existem 16 objetos QuestãoVackResponse que devem ser preenchidos. \n cada um deles possui uma variavel numeroDeQuestão que serve para ordenar as questões, esse numero deve ser unico e ficar entre 1 e 16. \n O questionario vack tem 4 alternativas de multipla escolha, estão as alternativas escolhidas devem ser marcadas nas respectivas letras como true, enquanto as não escolhidas como false.")
 	@ApiResponse(responseCode = "200", description = "cadastro bem sucedido")
-	@ApiResponse(responseCode = "422", description = "cadastro negado devido a campos nulos")	
+	@ApiResponse(responseCode = "422", description = "possiveis causas:	\n 1. cadastro negado devido a campos nulos. \n 2. alguma questão está com numero repetido.\n .3 alguma questão está com  numero menor que 1 ou maior que 16.\n 3. Alguma questão está com as letras nulas em vez de definidas como verdadeiro ou falso.")	
 	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")	
 
 	@PostMapping(value = "/vack")

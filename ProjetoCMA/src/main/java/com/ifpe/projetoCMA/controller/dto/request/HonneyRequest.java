@@ -1,6 +1,32 @@
 package com.ifpe.projetoCMA.controller.dto.request;
 
-public record HonneyRequest(Integer pragmatico, Integer teorico, Integer ativo, Integer referido) {
+public record HonneyRequest(Integer pragmatico, Integer teorico, Integer ativo, Integer referido,
+		QuestãoHoneyRequest questao1, QuestãoHoneyRequest questao2, QuestãoHoneyRequest questao3,
+		QuestãoHoneyRequest questao4, QuestãoHoneyRequest questao5, QuestãoHoneyRequest questao6,
+		QuestãoHoneyRequest questao7, QuestãoHoneyRequest questao8, QuestãoHoneyRequest questao9,
+		QuestãoHoneyRequest questao10, QuestãoHoneyRequest questao11, QuestãoHoneyRequest questao12,
+		QuestãoHoneyRequest questao13, QuestãoHoneyRequest questao14, QuestãoHoneyRequest questao15,
+		QuestãoHoneyRequest questao16, QuestãoHoneyRequest questao17, QuestãoHoneyRequest questao18,
+		QuestãoHoneyRequest questao19, QuestãoHoneyRequest questao20, QuestãoHoneyRequest questao21,
+		QuestãoHoneyRequest questao22, QuestãoHoneyRequest questao23, QuestãoHoneyRequest questao24,
+		QuestãoHoneyRequest questao25, QuestãoHoneyRequest questao26, QuestãoHoneyRequest questao27,
+		QuestãoHoneyRequest questao28, QuestãoHoneyRequest questao29, QuestãoHoneyRequest questao30,
+		QuestãoHoneyRequest questao31, QuestãoHoneyRequest questao32, QuestãoHoneyRequest questao33,
+		QuestãoHoneyRequest questao34, QuestãoHoneyRequest questao35, QuestãoHoneyRequest questao36,
+		QuestãoHoneyRequest questao37, QuestãoHoneyRequest questao38, QuestãoHoneyRequest questao39,
+		QuestãoHoneyRequest questao40, QuestãoHoneyRequest questao41, QuestãoHoneyRequest questao42,
+		QuestãoHoneyRequest questao43, QuestãoHoneyRequest questao44, QuestãoHoneyRequest questao45,
+		QuestãoHoneyRequest questao46, QuestãoHoneyRequest questao47, QuestãoHoneyRequest questao48,
+		QuestãoHoneyRequest questao49, QuestãoHoneyRequest questao50, QuestãoHoneyRequest questao51,
+		QuestãoHoneyRequest questao52, QuestãoHoneyRequest questao53, QuestãoHoneyRequest questao54,
+		QuestãoHoneyRequest questao55, QuestãoHoneyRequest questao56, QuestãoHoneyRequest questao57,
+		QuestãoHoneyRequest questao58, QuestãoHoneyRequest questao59, QuestãoHoneyRequest questao60,
+		QuestãoHoneyRequest questao61, QuestãoHoneyRequest questao62, QuestãoHoneyRequest questao63,
+		QuestãoHoneyRequest questao64, QuestãoHoneyRequest questao65, QuestãoHoneyRequest questao66,
+		QuestãoHoneyRequest questao67, QuestãoHoneyRequest questao68, QuestãoHoneyRequest questao69,
+		QuestãoHoneyRequest questao70, QuestãoHoneyRequest questao71, QuestãoHoneyRequest questao72,
+		QuestãoHoneyRequest questao73, QuestãoHoneyRequest questao74, QuestãoHoneyRequest questao75,
+		QuestãoHoneyRequest questao76, QuestãoHoneyRequest questao77, QuestãoHoneyRequest questao78,
+		QuestãoHoneyRequest questao79, QuestãoHoneyRequest questao80) {
 
 }
-
