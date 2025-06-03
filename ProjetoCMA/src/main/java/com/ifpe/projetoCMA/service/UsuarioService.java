@@ -76,6 +76,7 @@ public class UsuarioService {
 		if(cadRequest.papel().equals("P")) {
 			papel = papelRepo.findByAutoridade("professor")
 					.orElseThrow(() -> new ausenciaDeDadosException("houve um problema interno"));
+		
 		}
 		
 		else if(cadRequest.papel().equals("A")) papel = papelRepo.findByAutoridade("aluno")
@@ -94,7 +95,7 @@ public class UsuarioService {
 		String data = usuarioSalvo.formatarData();
 
 		CadastroResponse response = new CadastroResponse(usuarioSalvo.getUsuario(), "Usuario foi salvo com sucesso",
-				data, usuarioSalvo.getGenero());
+				data, usuarioSalvo.getGenero(), usuarioSalvo.getPapeis().toString());
 
 		return response;
 
@@ -125,7 +126,7 @@ public class UsuarioService {
 	public List<CadastroResponse> ListarUsuarios() {
 
 		return userRepo.findAll().stream()
-				.map(x -> new CadastroResponse(x.getUsuario(), "usuario", x.formatarData(), x.getGenero()))
+				.map(x -> new CadastroResponse(x.getUsuario(), "usuario", x.formatarData(), x.getGenero(), x.getPapeis().toString()))
 				.collect(Collectors.toList());
 	}
 
@@ -133,10 +134,14 @@ public class UsuarioService {
 
 		Instant now = Instant.now();
 		Long expiresIn = 300L;
-		var scopes = usuario.getPapeis().toString();
-
+		
+		var scopes = usuario.getPapeis().stream()
+		        .map(papel -> papel.toString())
+		        .collect(Collectors.joining(" "));
+				
 		var claims = JwtClaimsSet.builder().issuer("ProjetoCMA").subject(usuario.getId().toString())
 				.expiresAt(now.plusSeconds(expiresIn)).claim("scope", scopes).build();
+		
 		var jwt = jwtCodificador.encode(JwtEncoderParameters.from(claims)).getTokenValue();
 		return new LoginResponse(jwt, expiresIn);
 

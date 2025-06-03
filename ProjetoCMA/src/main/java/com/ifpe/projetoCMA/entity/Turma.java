@@ -66,12 +66,13 @@ public class Turma {
 
 	}
 
-	public Turma(Usuario profe, String nome2) {
+	public Turma(Usuario profe, String nome) {
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Alunos = new HashSet<Usuario>();
-		this.professor = professor;
+		this.professor = profe;
 		this.Postagens = new ArrayList<Postagem>();
 		this.AlunosExpulsos = new HashSet<Usuario>();
+		this.nome = nome;
 	}
 
 	public Long getId() {

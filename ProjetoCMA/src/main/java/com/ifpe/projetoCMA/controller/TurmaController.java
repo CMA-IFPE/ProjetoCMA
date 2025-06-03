@@ -80,6 +80,7 @@ public class TurmaController {
 	
 	@Operation(summary = "Entrar em uma turma pelo ID da turma", description = "Forneça o ID da turma para entrar na mesma, pode ser feita por qualquer um menos o professor dono da turma.")
 	@ApiResponse(responseCode = "200", description = "Entrada bem sucedido")
+	@ApiResponse(responseCode = "403", description = "Requisição rejeitada pois o usuario ão é um professor")
 	@ApiResponse(responseCode = "404", description = "Turma não encontrada; Professor não encontrado.")
 	@ApiResponse(responseCode = "422", description = "Varios motivos: Só o professor titular pode excluir a turma; Senha incorreta.")
 	@PreAuthorize("hasAuthority('SCOPE_professor')")
