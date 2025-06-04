@@ -87,6 +87,11 @@ public class Papel {
 		return Objects.equals(autoridade, other.autoridade) && id == other.id;
 	}
 
+	@Override
+	public String toString() {
+		return autoridade;
+	}
+
 	
 	
 	

@@ -1,8 +1,10 @@
 package com.ifpe.projetoCMA.entity;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -33,7 +35,14 @@ public class Turma {
 			name = "turma_aluno",
 			joinColumns = @JoinColumn(name = "turma_id"),
 			inverseJoinColumns = @JoinColumn(name= "aluno_id"))
-	private List<Usuario> Alunos;
+	private Set<Usuario> Alunos;
+	
+	@ManyToMany
+	@JoinTable(
+			name = "turma_aluno_expulsos",
+			joinColumns = @JoinColumn(name = "turma_id"),
+			inverseJoinColumns = @JoinColumn(name= "aluno_expulsos_id"))
+	private Set<Usuario> AlunosExpulsos;
 	
 	@OneToMany(mappedBy = "turma")
 	private List<Coreografia> coreografias;
@@ -43,17 +52,27 @@ public class Turma {
 	
 	public Turma() {
 		this.coreografias = new ArrayList<Coreografia>();
-		this.Alunos = new ArrayList<Usuario>();
+		this.Alunos = new HashSet<Usuario>();
 		this.Postagens = new ArrayList<Postagem>();
 
 	}
 	
 	public Turma(Usuario professor) {
 		this.coreografias = new ArrayList<Coreografia>();
-		this.Alunos = new ArrayList<Usuario>();
+		this.Alunos = new HashSet<Usuario>();
 		this.professor = professor;
 		this.Postagens = new ArrayList<Postagem>();
+		this.AlunosExpulsos = new HashSet<Usuario>();
 
+	}
+
+	public Turma(Usuario profe, String nome) {
+		this.coreografias = new ArrayList<Coreografia>();
+		this.Alunos = new HashSet<Usuario>();
+		this.professor = profe;
+		this.Postagens = new ArrayList<Postagem>();
+		this.AlunosExpulsos = new HashSet<Usuario>();
+		this.nome = nome;
 	}
 
 	public Long getId() {
@@ -80,11 +99,11 @@ public class Turma {
 		this.professor = professor;
 	}
 
-	public List<Usuario> getAlunos() {
+	public Set<Usuario> getAlunos() {
 		return Alunos;
 	}
 
-	public void setAlunos(List<Usuario> alunos) {
+	public void setAlunos(Set<Usuario> alunos) {
 		Alunos = alunos;
 	}
 
@@ -98,7 +117,7 @@ public class Turma {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(Alunos, coreografias, id, nome, professor);
+		return Objects.hash(id, nome, professor);
 	}
 
 	@Override
@@ -110,8 +129,7 @@ public class Turma {
 		if (getClass() != obj.getClass())
 			return false;
 		Turma other = (Turma) obj;
-		return Objects.equals(Alunos, other.Alunos) && Objects.equals(coreografias, other.coreografias)
-				&& Objects.equals(id, other.id) && Objects.equals(nome, other.nome)
+		return Objects.equals(id, other.id) && Objects.equals(nome, other.nome)
 				&& Objects.equals(professor, other.professor);
 	}
 
@@ -125,6 +143,14 @@ public class Turma {
 	
 	public Boolean  addPostagem(Postagem postagens) {
 		return this.Postagens.add(postagens);
+	}
+
+	public Set<Usuario> getAlunosExpulsos() {
+		return AlunosExpulsos;
+	}
+
+	public void setAlunosExpulsos(Set<Usuario> alunosExpulsos) {
+		AlunosExpulsos = alunosExpulsos;
 	}
 	
 	

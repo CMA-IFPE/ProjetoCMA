@@ -36,7 +36,7 @@ public class QuestHonney {
 	@JoinColumn(name = "questionario_id")
 	private Questionario  questionario;
 	
-	@OneToMany(mappedBy = "questionario", orphanRemoval = true, cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "qHonney", orphanRemoval = true, cascade = CascadeType.ALL)
 	private Set<QuestãoHoney> questoes;
 	
 	
