@@ -1,15 +1,18 @@
 package com.ifpe.projetoCMA.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ifpe.projetoCMA.controller.dto.request.TurmaRequest;
+import com.ifpe.projetoCMA.controller.dto.response.AlunoResponse;
 import com.ifpe.projetoCMA.controller.dto.response.TurmaResponse;
 import com.ifpe.projetoCMA.entity.Turma;
 import com.ifpe.projetoCMA.entity.Usuario;
@@ -33,7 +36,7 @@ public class TurmaService {
 	TurmaService() {
 
 	}
-
+	@Transactional
 	public TurmaResponse criarTurma(Long professorID, TurmaRequest request) {
 
 		// Validar dados da turma
@@ -60,6 +63,7 @@ public class TurmaService {
 		return new TurmaResponse(novaTurma.getId(), novaTurma.getNome(), novaTurma.getProfessor().getNome());
 	}
 
+	@Transactional
 	public TurmaResponse EntrarPeloNome(Long usuarioID, TurmaRequest request) {
 
 		// Validar dados da turma
@@ -96,6 +100,7 @@ public class TurmaService {
 
 	}
 
+	@Transactional
 	public TurmaResponse EntrarPeloID(Long usuarioID, Long turmaID) {
 
 		// Validar dados da turma
@@ -130,6 +135,7 @@ public class TurmaService {
 
 	}
 
+	@Transactional
 	public void ExpulsarAluno(Long IDprofessor, Long turmaID, Long expulsoID) {
 
 		// Validar autenticidade do professor
@@ -151,6 +157,7 @@ public class TurmaService {
 		Usuario aluno = userRepo.findById(expulsoID).orElseThrow(
 				() -> new EntidadeNaoEncontradaException("Não existe um aluno com este ID, algo deu errado."));
 
+		
 		if (turma.getAlunos().contains(aluno) == false)
 			throw new operacaoNaoPermitidaException("Um Aluno não faz parte da turma, não pode ser expulso.");
 
@@ -171,7 +178,12 @@ public class TurmaService {
 
 	}
 
+	@Transactional
 	public void ExcluirTurma(Long IDprofessor, Long turmaID, String senha) {
+		
+		if(senha == null || senha.isBlank() ==true) throw new operacaoNaoPermitidaException("Senha não pode ser branca ou nula.");
+
+		
 		Turma turma = turmaRepo.findById(turmaID)
 				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse codigo"));
 
@@ -188,4 +200,136 @@ public class TurmaService {
 		
 	}
 
+	@Transactional
+	public void sairTurma(Long usuarioID, Long turmaID, String senha) {
+		
+		if(senha == null || senha.isBlank() ==true) throw new operacaoNaoPermitidaException("Senha não pode ser branca ou nula.");
+
+		
+		Turma turma = turmaRepo.findById(turmaID)
+				.orElseThrow(() -> new EntidadeNaoEncontradaException("Não existe uma turma com esse codigo"));
+
+		// Resgatar usuario do professor da turma.
+		Usuario aluno = userRepo.findById(usuarioID).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um Usuario com este ID, algo deu errado."));
+
+		
+		if (turma.getProfessor().equals(aluno) == true)
+			throw new operacaoNaoPermitidaException("Professor não pode sair da própria turma");
+
+		if (turma.getAlunos().contains(aluno) == false)
+			throw new operacaoNaoPermitidaException("Aluno não faz parte da turma, logicamente não pode sair dela.");
+		
+		if(codificador.matches(senha, aluno.getSenha())) {
+			
+			if (turma.getAlunos().remove(aluno) == false)
+				throw new operacaoNaoPermitidaException("Remoção do aluno falhou, o aluno não foi encontrado na turma.");
+
+				aluno.getTurmasCAluno().remove(aluno);
+				
+				turmaRepo.save(turma);
+				
+			
+		}
+		else throw new operacaoNaoPermitidaException("Operação negada, senha incorreta.");
+
+	}
+
+
+	
+	
+	public Page<TurmaResponse> retornarTurmaAluno(Long id, PageRequest pagina){
+		
+		Usuario usuario = resgatarUsuario(id);
+
+		List<TurmaResponse> turmas = usuario.getTurmasCAluno()
+				.stream()
+				.map(x -> new TurmaResponse(x.getId(), x.getNome(), x.getProfessor().getNome()))
+				.collect(Collectors.toList());
+
+		return  paginateList(turmas, pagina);
+
+	}
+	
+	
+	public Page<TurmaResponse> retornarTurmaProfessor(Long id, PageRequest pagina){
+		
+		Usuario usuario = resgatarUsuario(id);
+
+		List<TurmaResponse> turmas = usuario.getTurmasCProfessor()
+				.stream()
+				.map(x -> new TurmaResponse(x.getId(), x.getNome(), x.getProfessor().getNome()))
+				.collect(Collectors.toList());
+
+		return  paginateList(turmas, pagina);
+
+	}
+	
+	
+	public Page<TurmaResponse> retornarTurmaRestritas(Long id, PageRequest pagina){
+		
+		Usuario usuario = resgatarUsuario(id);
+						
+		List<TurmaResponse> turmas = usuario.getTurmasRestritas()
+				.stream()
+				.map(x -> new TurmaResponse(x.getId(), x.getNome(), x.getProfessor().getNome()))
+				.collect(Collectors.toList());
+
+		return  paginateList(turmas, pagina);
+
+	}
+	
+	public Page<AlunoResponse> retornarAlunos(Long idProfessor, Long idTurma, PageRequest pagina){
+		
+		Turma turma = resgatarTurma( idProfessor,  idTurma);
+						
+		List<AlunoResponse> alunos = turma.getAlunos()
+				.stream()
+				.map(x -> new AlunoResponse(x.getId(), x.getNome()))
+				.collect(Collectors.toList());
+
+		return  paginateList(alunos, pagina);
+
+	}
+	
+	public Page<AlunoResponse> retornarAlunosExpulsos(Long idProfessor, Long idTurma, PageRequest pagina){
+		
+		Turma turma = resgatarTurma( idProfessor,  idTurma);
+						
+		List<AlunoResponse> alunos = turma.getAlunosExpulsos()
+				.stream()
+				.map(x -> new AlunoResponse(x.getId(), x.getNome()))
+				.collect(Collectors.toList());
+
+		return  paginateList(alunos, pagina);
+
+	}
+	
+	@Transactional(readOnly = true)
+	private Usuario resgatarUsuario(Long id) {
+
+		Usuario usuario = userRepo.findById(id).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um professor com este ID, algo deu errado."));
+
+		return usuario;
+	}
+	
+	@Transactional(readOnly = true)
+	private Turma resgatarTurma(Long idProfessor, Long idTurma) {
+
+		Turma turma = turmaRepo.findByIdAndProfessor_Id(idTurma, idProfessor).orElseThrow(
+				() -> new EntidadeNaoEncontradaException("Não existe um professor com este ID, algo deu errado."));
+
+		return turma;
+	}
+	
+	private <T> Page<T> paginateList(List<T> lista,PageRequest page) {
+
+	        int começo = (int) page.getOffset();
+	        int fim = Math.min(começo + page.getPageSize(), lista.size());
+	        
+	        List<T> subList = lista.subList(começo, fim);
+
+	        return new PageImpl<>(subList, page, lista.size());
+	    }
 }

@@ -10,4 +10,6 @@ public interface TurmaRepositorio extends JpaRepository<Turma, Long> {
 
 	public Optional<Turma> findByNome(String nome);
 
+	public Optional<Turma> findByIdAndProfessor_Id(Long idTurma, Long idProfessor);
+
 }
