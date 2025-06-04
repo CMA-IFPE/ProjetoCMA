@@ -7,13 +7,15 @@ import { VarkComponent } from './components/vark/vark.component';
 
 import { HonneyService } from './services/honney.service';
 import { VarkService } from './services/vark.service';
+import { QuestionariosInfoComponent } from './components/questionarios-info/questionarios-info.component';
 
 
 
 @NgModule({
   declarations: [
     HonneyComponent,
-    VarkComponent
+    VarkComponent,
+    QuestionariosInfoComponent
   ],
   imports: [
     CommonModule,
