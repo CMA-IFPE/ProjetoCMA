@@ -94,6 +94,20 @@ html, body {
   border-radius: 10px;
 }
 
+/* Estilo da mensagem de erro */
+.error-msg {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* Estilo para inputs inválidos e tocados */
+input.ng-invalid.ng-touched {
+  border: 1px solid red;
+  background-color: #ffe5e5;
+}
+
+
 
 @media (max-width: 768px) {
   .cadastro-container {

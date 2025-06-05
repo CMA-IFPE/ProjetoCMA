@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-signup',
   templateUrl: './signup.component.html',
-  styleUrls: ['./signup.component.css']
+  styleUrls: ['./signup.component.css'],
 })
 export class SignupComponent {
-
   name: string;
   email: string;
   password: string;
@@ -16,8 +16,10 @@ export class SignupComponent {
   createdAccount: boolean;
   allDontFilled: boolean;
 
-  onSubmit(){
-    //adicionar validações
+  onSubmit(form: NgForm) {
+    if (form.invalid) {
+      form.control.markAllAsTouched(); // <<< Isso força os campos a "tocarem"
+      return; // evita requisição se o formulário for inválido
+    }
   }
-
 }
