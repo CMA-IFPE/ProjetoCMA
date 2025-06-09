@@ -143,7 +143,10 @@ public class UsuarioService {
 				.expiresAt(now.plusSeconds(expiresIn)).claim("scope", scopes).build();
 		
 		var jwt = jwtCodificador.encode(JwtEncoderParameters.from(claims)).getTokenValue();
-		return new LoginResponse(jwt, expiresIn);
+		
+		List<String> papeis = usuario.getPapeis().stream().map(x -> x.toString()).toList();
+				
+		return new LoginResponse(jwt, expiresIn, papeis);
 
 	}
 
