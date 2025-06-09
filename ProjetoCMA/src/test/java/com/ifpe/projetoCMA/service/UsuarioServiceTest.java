@@ -221,7 +221,7 @@ class UsuarioServiceTest {
 	@Test
 	@DisplayName("Login Com Sucesso")
 	void LoginComSucesso(){
-			LoginResponse login = new LoginResponse("ddddddddd", 21l);
+			LoginResponse login = new LoginResponse("ddddddddd", 21l, new ArrayList<String>());
         Mockito.doReturn(login).when(service).gerarToken(Mockito.any(Usuario.class));
 
 		
