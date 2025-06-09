@@ -116,6 +116,22 @@ input.ng-invalid.ng-touched {
   background-color: #ffe5e5;
 }
 
+.small-spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  animation: spin 0.8s linear infinite;
+  margin: auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 1024px) {
   .login-container {
     flex-direction: column;
