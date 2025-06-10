@@ -16,8 +16,6 @@ export class AuthService {
   constructor(private http: HttpClient, private router: Router) {}
 
   login(usuario: string, senha: string): Observable<ILoginResponse> {
-    console.log(usuario, senha);
-
     return this.http
       .post<ILoginResponse>(`${this.urlBase}/api/v1/usuario/login`, {
         usuario,
