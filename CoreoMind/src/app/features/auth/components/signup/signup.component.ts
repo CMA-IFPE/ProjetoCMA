@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-signup',
@@ -9,6 +11,7 @@ import { NgForm } from '@angular/forms';
 export class SignupComponent implements OnInit {
   name: string;
   email: string;
+  user: string;
   password: string;
   confirmPassword: string;
   birthdate: string;
@@ -19,6 +22,8 @@ export class SignupComponent implements OnInit {
   createdAccount: boolean = false;
   allDontFilled: boolean = false;
   today: string;
+
+  constructor(private service: AuthService, private router: Router) {}
 
   ngOnInit() {
     this.today = new Date().toISOString().split('T')[0]; // para limitar a data no input
@@ -39,18 +44,37 @@ export class SignupComponent implements OnInit {
       return;
     }
 
-    // Se tudo estiver válido
-    this.passwordsNoEquals = false;
-    this.allDontFilled = false;
-    this.createdAccount = true;
+    if (this.role == 'aluno') {
+      this.role = 'A';
+    } else {
+      this.role = 'P';
+    }
 
-    console.log({
-      name: this.name,
-      email: this.email,
-      password: this.password,
-      birthdate: this.birthdate,
-      gender: this.gender,
-      role: this.role,
-    });
+
+    let nas="2025-06-05T19:45:19.269Z"
+
+    this.service
+      .signup({
+        nome: this.name,
+        email: this.email,
+        senha: this.password,
+        usuario: this.user,
+        dataNascimento: nas,
+        genero: this.gender,
+        papel: this.role,
+      })
+      .subscribe({
+        next: (response) => {
+          console.log('Account created:', response);
+          this.createdAccount = true;
+          this.passwordsNoEquals = false;
+          this.allDontFilled = false;
+          this.router.navigate(['/login']);
+        },
+        error: (error) => {
+          console.error('Signup error:', error);
+          this.createdAccount = false;
+        },
+      });
   }
 }

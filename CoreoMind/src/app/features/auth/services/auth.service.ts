@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment.dev';
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
+import { SignUpRequest } from '../interfaces/ISignUpRequest';
 
 @Injectable({
   providedIn: 'root',
@@ -27,6 +28,12 @@ export class AuthService {
           sessionStorage.setItem('token', response.accessToken);
         })
       );
+  }
+
+  signup(data: SignUpRequest): Observable<void> {
+    return this.http.post<void>(`${this.urlBase}/api/v1/usuario/`, 
+      data,
+    );
   }
 
   logout() {

@@ -65,6 +65,22 @@
       </div>
     </div>
 
+    <div class="cadastro-field">
+      <label for="user">Nome de usuário:</label>
+      <input
+        type="text"
+        id="user"
+        name="user"
+        placeholder="Digite seu Nome de usuário"
+        [(ngModel)]="user"
+        required
+        #userRef="ngModel"
+      />
+      <div class="error-msg" *ngIf="userRef.invalid && userRef.touched">
+        O nome de usuário é obrigatório.
+      </div>
+    </div>
+
     <!-- Data de Nascimento -->
     <div class="cadastro-field">
       <label for="birthdate">Data de Nascimento:</label>
