@@ -26,14 +26,13 @@ export class AuthService {
         tap((response) => {
           // Armazenar o token no sessionStorage
           sessionStorage.setItem('token', response.accessToken);
+          sessionStorage.setItem('roles', JSON.stringify(response.papeis));
         })
       );
   }
 
   signup(data: SignUpRequest): Observable<void> {
-    return this.http.post<void>(`${this.urlBase}/api/v1/usuario/`, 
-      data,
-    );
+    return this.http.post<void>(`${this.urlBase}/api/v1/usuario/`, data);
   }
 
   logout() {
@@ -47,5 +46,14 @@ export class AuthService {
 
   getToken(): string | null {
     return sessionStorage.getItem('token');
+  }
+
+  getRoles(): string[] {
+    const raw = sessionStorage.getItem('roles');
+    return raw ? JSON.parse(raw) : [];
+  }
+
+  hasRole(role: string): boolean {
+    return this.getRoles().includes(role);
   }
 }

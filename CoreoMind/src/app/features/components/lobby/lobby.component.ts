@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from '../../auth/services/auth.service';
 
 @Component({
   selector: 'app-lobby',
@@ -6,28 +7,35 @@ import { Component } from '@angular/core';
   styleUrls: ['./lobby.component.css'],
 })
 export class LobbyComponent {
-  role: 'estudante' | 'professor' | null = null;
+  role: 'aluno' | 'professor' | null = null;
 
   turmas = [
     {
-      nome: 'ADS 2025.1 - Tópicos',
-      professor: 'Flávio Rosendo da Silva Oliveira',
+      nome: 'Turma 1',
+      professor: 'Flávio da Silva',
       color: '#1a73e8',
     },
     {
-      nome: 'TESE - ADS/25.1',
-      professor: 'Mércio Antônio Oliveira de Andrade',
+      nome: 'Turma 2',
+      professor: 'Mércio Oliveira',
       color: '#3f51b5',
     },
   ];
 
+  constructor(private authService: AuthService) {}
+
   ngOnInit(): void {
-    // Analisar como pegar a resposta que vem do backend
-    this.role = 'professor'; // ou 'professor' quando disponível
+    const roles = this.authService.getRoles();
+
+    if (roles.includes('professor')) {
+      this.role = 'professor';
+    } else if (roles.includes('aluno')) {
+      this.role = 'aluno';
+    }
   }
 
-  get isEstudante(): boolean {
-    return this.role === 'estudante';
+  get isAluno(): boolean {
+    return this.role === 'aluno';
   }
 
   get isProfessor(): boolean {
