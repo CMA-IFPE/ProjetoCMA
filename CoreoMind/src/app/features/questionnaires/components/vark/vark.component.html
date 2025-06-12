@@ -1,17 +1,24 @@
-<div *ngIf="!isCompleted">
-    <div class="question-container">
-      <h2>{{questions[currentQuestionIndex].id}}. {{ questions[currentQuestionIndex].text }}</h2>
-      <div *ngFor="let option of questions[currentQuestionIndex].options">
-        <button (click)="answerQuestion(option.letter)">
-          {{ option.letter }}. {{ option.answer }}
-        </button>
-      </div>
+<!-- Enquanto carregando -->
+<div *ngIf="isLoading" class="spinner-container">
+  <div class="spinner"></div>
+  <p>Calculando estilo de aprendizagem...</p>
+</div>
+
+<!-- Se completou e não está carregando -->
+<div *ngIf="isCompleted" class="completion-message">
+  <h3>Questionário concluído! Obrigado por responder.</h3>
+  <canvas #doughnutChartCanvas></canvas>
+  <p *ngIf="estiloDominante"><strong>{{ estiloDominante }}</strong></p>
+</div>
+
+<!-- Enquanto ainda respondendo -->
+<div *ngIf="!isCompleted && !isLoading">
+  <div class="question-container">
+    <h2>{{questions[currentQuestionIndex].id}}. {{ questions[currentQuestionIndex].text }}</h2>
+    <div *ngFor="let option of questions[currentQuestionIndex].options">
+      <button (click)="answerQuestion(option.letter)">
+        {{ option.letter }}. {{ option.answer }}
+      </button>
     </div>
   </div>
-
-  <div *ngIf="isCompleted" class="completion-message">
-    <h3>Questionário concluído! Obrigado por responder.</h3>
-    <canvas #doughnutChartCanvas></canvas>
-  </div>
-
-<p *ngIf="estiloDominante"><strong>{{ estiloDominante }}</strong></p>
+</div>

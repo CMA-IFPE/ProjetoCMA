@@ -18,6 +18,7 @@ export class VarkComponent implements AfterViewInit {
   varkAnswers: vark = new vark(0, 0, 0, 0);
   answers: UserAnswer[] = [];
   isCompleted = false;
+  isLoading: boolean = false;
 
   estiloDominante: string = '';
 
@@ -41,12 +42,14 @@ export class VarkComponent implements AfterViewInit {
 
   showResults() {
     const resultCounts = this.varkService.calculateResults(this.answers);
+    this.isLoading = true;
 
     this.varkService.enviarQuestionario(this.answers, resultCounts).subscribe({
       next: (response: VarkResponse) => {
         this.estiloDominante = response.estilo;
         this.varkAnswers = this.varkService.createVarkInstance(resultCounts);
         this.renderDoughnutChart(resultCounts);
+        this.isLoading = false;
 
         // TODO: Estudar se vale a pena trocar esse alert por `MatSnackBar` do Angular Material
         //alert('Questionário enviado com sucesso!');
@@ -54,6 +57,7 @@ export class VarkComponent implements AfterViewInit {
         console.log('Resultado recebido do backend:', response);
       },
       error: (err) => {
+        this.isLoading = false;
         console.error('Erro ao enviar questionário VARK:', err);
         // TODO: Estudar se vale a pena trocar esse alert por `MatSnackBar` do Angular Material
         alert('Erro ao enviar o questionário. Tente novamente mais tarde.');
