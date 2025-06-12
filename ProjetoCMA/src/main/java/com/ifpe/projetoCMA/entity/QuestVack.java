@@ -1,7 +1,6 @@
 package com.ifpe.projetoCMA.entity;
 
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 import com.ifpe.projetoCMA.controller.dto.request.QuestãoVackRequest;
@@ -30,6 +29,8 @@ public class QuestVack {
 	private int auditivo;
 	private int cinestesico;
 	private int leituraEscrita;
+	private boolean respondido;
+
 	
 	@OneToMany(mappedBy = "qVack", orphanRemoval = true, cascade = CascadeType.ALL)
 	Set<QuestãoVack> questoes;
@@ -49,6 +50,7 @@ public class QuestVack {
 		super();
 		this.questionario = questionario;
 		this.questoes = new LinkedHashSet<QuestãoVack>();
+		this.respondido = false;
 
 	}
 
@@ -64,6 +66,8 @@ public class QuestVack {
 		this.cinestesico = vack.cinestesico();
 		this.visuak = vack.visuak();
 		this.leituraEscrita = vack.leituraEscrita();
+		this.respondido = true;
+
 	
 	}
 	
@@ -79,8 +83,8 @@ public class QuestVack {
 
 
 	public VackResponse toVackResponse() {
-		VackResponse response = new VackResponse(this.id, this.visuak, this.auditivo, this.cinestesico,
-				this.leituraEscrita, retornarEstilo());
+		VackResponse response = new VackResponse(this.id,this.respondido, this.visuak, this.auditivo, this.cinestesico,
+				this.leituraEscrita, retornarEstilo(), retornarEstiloPuro());
 
 		return response;
 	}
@@ -99,6 +103,26 @@ public class QuestVack {
 			estilo += "Cinestesico.";
 		else if (this.leituraEscrita > this.auditivo  && this.leituraEscrita > this.cinestesico  &&  this.leituraEscrita > this.visuak)
 			estilo += "Leitura e Escrita.";
+		else estilo +=  "Multimodal.";
+		
+		
+		return estilo;
+	}
+	
+	public String retornarEstiloPuro() {
+		
+		String estilo = "";
+		
+		if (this.auditivo == 0 && this.visuak == 0 && this.cinestesico == 0 && this.leituraEscrita == 0)
+			estilo = "Sem estilo definido";
+		else if (this.auditivo > this.visuak  && this.auditivo > this.cinestesico  &&  this.auditivo > this.leituraEscrita)
+			estilo += "Auditivo";
+		else if (this.visuak > this.auditivo  && this.visuak > this.cinestesico  &&  this.visuak > this.leituraEscrita)
+			estilo += "Visual";
+		else if (this.cinestesico > this.auditivo  && this.cinestesico > this.visuak  &&  this.cinestesico > this.leituraEscrita)
+			estilo += "Cinestesico";
+		else if (this.leituraEscrita > this.auditivo  && this.leituraEscrita > this.cinestesico  &&  this.leituraEscrita > this.visuak)
+			estilo += "Leitura e Escrita";
 		else estilo +=  "Multimodal";
 		
 		
@@ -171,5 +195,13 @@ public class QuestVack {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public boolean isRespondido() {
+		return respondido;
+	}
+
+	public void setRespondido(boolean respondido) {
+		this.respondido = respondido;
 	}
 }

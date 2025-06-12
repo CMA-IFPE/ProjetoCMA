@@ -14,7 +14,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -31,6 +30,8 @@ public class QuestHonney {
 	private int teorico;
 	private int ativo;
 	private int referido;
+	
+	private boolean respondido;
 	
 	@OneToOne
 	@JoinColumn(name = "questionario_id")
@@ -49,6 +50,7 @@ public class QuestHonney {
 		super();
 		this.questionario = questionario;
 		this.questoes = new LinkedHashSet<QuestãoHoney>();
+		this.respondido = false;
 
 	}
 	
@@ -64,6 +66,8 @@ public class QuestHonney {
 		this.teorico = honney.teorico();
 		this.ativo = honney.ativo();
 		this.referido = honney.referido();
+		this.respondido = true;
+
 
 	}
 
@@ -89,6 +93,25 @@ public class QuestHonney {
 		
 		return estilo;
 	}
+	
+	public String retornarEstiloPuro() {
+		String estilo = "";
+
+		if(this.ativo ==0 && this.pragmatico ==0 && this.referido ==0 && this.teorico == 0)estilo = "Sem estilo definido";
+		
+		else if (this.ativo > this.pragmatico  && this.ativo > this.referido  &&  this.ativo > this.teorico)
+			estilo += "Ativo";
+		else if (this.pragmatico > this.ativo  && this.pragmatico > this.referido  &&  this.pragmatico > this.teorico)
+			estilo += "Pragmatico";
+		else if (this.referido > this.ativo  && this.referido > this.pragmatico  &&  this.referido > this.teorico)
+			estilo += "Reflexivo";
+		else if (this.teorico > this.ativo  && this.teorico > this.referido  &&  this.teorico > this.pragmatico)
+			estilo += "Teorico";
+		else estilo +=  "Multimodal";
+		
+		
+		return estilo;
+	}
 
 	public void addQuestao(QuestãoHoneyRequest honey) {
 		if(questoes.size()== 80) throw new operacaoNaoPermitidaException("só devem haver 80 questoes.");
@@ -105,11 +128,13 @@ public class QuestHonney {
 	public HonneyResponse toHonneyResponse() {
 		HonneyResponse response = new HonneyResponse(
 				this.id,
+				this.respondido,
 				this.pragmatico,
 				this.teorico,
 				this.ativo,
 				this.referido,
-				retornarEstilo());
+				retornarEstilo(),
+				retornarEstiloPuro());
 		
 		return response;
 	}
@@ -176,6 +201,14 @@ public class QuestHonney {
 
 	public void setQuestoes(Set<QuestãoHoney> questoes) {
 		this.questoes = questoes;
+	}
+
+	public boolean isRespondido() {
+		return respondido;
+	}
+
+	public void setRespondido(boolean respondido) {
+		this.respondido = respondido;
 	}
 	
 	
