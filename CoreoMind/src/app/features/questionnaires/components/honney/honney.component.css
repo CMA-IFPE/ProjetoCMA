@@ -14,10 +14,37 @@ body {
 
 .result-container .message {
   color: #4CAF50;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+.estilo-dominante {
+  font-size: 1.5rem; /* Aumenta o tamanho da fonte */
+  color: #4CAF50;
 }
 
 .result-container canvas {
   max-width: 300px;
   max-height: 300px;
+}
+
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.spinner {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #4bc0c0;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
