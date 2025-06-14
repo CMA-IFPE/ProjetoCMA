@@ -1,27 +1,75 @@
-<div class="questionarios-info-container">
+<div class="questionarios-container">
   <h2>Sobre os Questionários</h2>
-
   <p>
     Os questionários aplicados têm como objetivo identificar os estilos de
-    aprendizagem dos estudantes, permitindo adaptar estratégias pedagógicas mais
-    eficazes.
+    aprendizagem dos estudantes, permitindo adaptar estratégias pedagógicas mais eficazes.
   </p>
 
-  <h4>VARK</h4>
-  <p>
-    O questionário VARK classifica os alunos em Visual, Auditivo,
-    Leitura/Escrita e Cinestésico.
-    <br />
-    <strong>Estratégias:</strong> uso de vídeos, podcasts, textos e atividades
-    práticas.
-  </p>
+  <div class="questionarios-info-container">
+    <h4>VARK</h4>
+    <p>
+      O questionário VARK classifica os alunos em Visual, Auditivo,
+      Leitura/Escrita e Cinestésico.
+      <br />
+      <strong>Estratégias:</strong> uso de vídeos, podcasts, textos e atividades
+      práticas.
+    </p>
 
-  <h4>Honey-Alonso</h4>
-  <p>
-    O modelo de Honey-Alonso categoriza os alunos como Ativos, Reflexivos,
-    Teóricos ou Pragmáticos.
-    <br />
-    <strong>Estratégias:</strong> dinâmicas de grupo, estudos de caso, análises
-    e simulações práticas.
-  </p>
+    <h4>Honey-Alonso</h4>
+    <p>
+      O modelo de Honey-Alonso categoriza os alunos como Ativos, Reflexivos,
+      Teóricos ou Pragmáticos.
+      <br />
+      <strong>Estratégias:</strong> dinâmicas de grupo, estudos de caso, análises
+      e simulações práticas.
+    </p>
+  </div>
+
+  <div class="questionario-grid">
+    <!-- VARK -->
+    <div class="questionario-card">
+      <canvas
+        *ngIf="questVarkRespondido"
+        #varkMiniChart
+        width="100"
+        height="100"
+      ></canvas>
+
+      <div *ngIf="!questVarkRespondido" class="titulo">V</div>
+
+      <div class="botoes">
+        <button (click)="fazerQuestionario('vark')">
+          {{ questVarkRespondido ? 'Refazer' : 'Responder' }}
+        </button>
+        <button
+          [disabled]="!questVarkRespondido"
+          (click)="abrirModalVark()">
+          Info
+        </button>
+      </div>
+    </div>
+
+    <!-- Honey-Alonso -->
+    <div class="questionario-card">
+      <div class="titulo">A</div>
+      <div class="botoes">
+        <button (click)="fazerQuestionario('honney-alonso')">Responder</button>
+        <button [disabled]="!questHonneyRespondido" (click)="mostrarInfo('honney')">Info</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Modal de Estilo VARK -->
+  <div class="modal-overlay" *ngIf="mostrarModalVark">
+    <div class="modal-conteudo">
+      <h3>Seu Estilo VARK: {{ estiloVark.estiloPuro }}</h3>
+       <p>
+        {{
+          estilosVarkInfo[estiloVark.estiloPuro] ||
+          'Informações não disponíveis para este estilo.'
+        }}
+      </p>
+      <button (click)="fecharModal()">Fechar</button>
+    </div>
+  </div>
 </div>
