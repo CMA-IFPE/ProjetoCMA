@@ -2,8 +2,10 @@ import { VarkResponse } from './../../interfaces/IVarkResponse';
 import { Component, OnInit } from '@angular/core';
 import { QuestionnairesService } from '../../services/questionnaires.service';
 import { ViewChild, ElementRef } from '@angular/core';
-import { Chart } from 'chart.js/auto';
 import { Router } from '@angular/router';
+
+import { estilosVarkInfo } from '../../utils/vark-info';
+import { renderVarkChart } from '../../utils/chart-utils';
 
 @Component({
   selector: 'app-questionarios-info',
@@ -17,26 +19,15 @@ export class QuestionariosInfoComponent implements OnInit {
   estiloHonney = '';
   infoSelecionado = '';
 
-  estilosVarkInfo: { [key: string]: string } = {
-    Visual:
-      'Você aprende melhor por meio de gráficos, diagramas, cores e imagens. Estratégias incluem mapas mentais, vídeos e fluxogramas.',
-    Auditivo:
-      'Você aprende melhor ouvindo. Estratégias incluem podcasts, discussões e leitura em voz alta.',
-    'Leitura e Escrita':
-      'Você prefere aprender lendo e escrevendo. Estratégias incluem anotações, listas, resumos e leitura de textos.',
-    Cinestésico:
-      'Você aprende melhor com experiências práticas. Estratégias incluem simulações, laboratórios e prática física.',
-    Multimodal:
-      'Você tem um estilo de aprendizado equilibrado entre múltiplas modalidades. Estratégias incluem combinar recursos visuais, auditivos e práticos.',
-  };
+  readonly estilosVarkInfo = estilosVarkInfo;
+
+  @ViewChild('varkMiniChart') varkMiniChart!: ElementRef<HTMLCanvasElement>;
+  varkMiniChartInstance: any;
 
   constructor(
     private questionarioService: QuestionnairesService,
     private router: Router
   ) {}
-
-  @ViewChild('varkMiniChart') varkMiniChart!: ElementRef<HTMLCanvasElement>;
-  varkMiniChartInstance: any;
 
   ngOnInit(): void {
     this.carregarDados();
@@ -60,58 +51,31 @@ export class QuestionariosInfoComponent implements OnInit {
     });
   }
 
+  // Redireciona para o questionário específico
   fazerQuestionario(tipo: 'vark' | 'honney-alonso') {
     console.log('Redirecionando para:', tipo);
     this.router.navigate(['/client', tipo]);
   }
 
-  mostrarInfo(tipo: 'vark' | 'honney') {
-    this.infoSelecionado = tipo;
-  }
-
-  fecharInfo() {
-    this.infoSelecionado = '';
-  }
+  // ---------------- Específicos Vark ---------------------------
 
   renderMiniVarkChart() {
     if (this.varkMiniChartInstance) {
       this.varkMiniChartInstance.destroy();
     }
 
-    const ctx = this.varkMiniChart?.nativeElement.getContext('2d');
+    const canvas = this.varkMiniChart?.nativeElement;
 
-    if (!ctx) {
+    if (!canvas) {
       console.error('Canvas VARK não encontrado');
       return;
     }
 
-    this.varkMiniChartInstance = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Visual', 'Auditivo', 'Sinestésico', 'Leitura e Escrita'],
-        datasets: [
-          {
-            data: [
-              this.estiloVark.visual,
-              this.estiloVark.auditivo,
-              this.estiloVark.cinestesico,
-              this.estiloVark.leituraEscrita,
-            ],
-            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'],
-            borderWidth: 1,
-          },
-        ],
-      },
-      options: {
-        plugins: {
-          legend: {
-            display: false,
-          },
-        },
-        responsive: false,
-        maintainAspectRatio: false,
-      },
-    });
+    try {
+      this.varkMiniChartInstance = renderVarkChart(canvas, this.estiloVark);
+    } catch (error) {
+      console.error('Erro ao renderizar gráfico VARK:', error);
+    }
   }
 
   mostrarModalVark = false;
@@ -120,7 +84,19 @@ export class QuestionariosInfoComponent implements OnInit {
     this.mostrarModalVark = true;
   }
 
-  fecharModal() {
+  fecharModalVark() {
     this.mostrarModalVark = false;
+  }
+
+  // ---------------- Específicos Honney Alonso ---------------------------
+
+  mostrarModalHonney = false;
+
+  abrirModalHonney() {
+    this.mostrarModalHonney = true;
+  }
+
+  fecharModalHonney() {
+    this.mostrarModalHonney = false;
   }
 }

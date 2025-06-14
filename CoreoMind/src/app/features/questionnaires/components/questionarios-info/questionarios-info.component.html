@@ -53,8 +53,10 @@
     <div class="questionario-card">
       <div class="titulo">A</div>
       <div class="botoes">
-        <button (click)="fazerQuestionario('honney-alonso')">Responder</button>
-        <button [disabled]="!questHonneyRespondido" (click)="mostrarInfo('honney')">Info</button>
+        <button (click)="fazerQuestionario('honney-alonso')">
+          {{ questHonneyRespondido ? 'Refazer' : 'Responder' }}
+        </button>
+        <button [disabled]="!questHonneyRespondido" (click)="fecharModalHonney()">Info</button>
       </div>
     </div>
   </div>
@@ -69,7 +71,7 @@
           'Informações não disponíveis para este estilo.'
         }}
       </p>
-      <button (click)="fecharModal()">Fechar</button>
+      <button (click)="fecharModalVark()">Fechar</button>
     </div>
   </div>
 </div>
