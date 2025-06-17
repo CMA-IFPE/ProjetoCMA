@@ -1,6 +1,8 @@
 package com.ifpe.projetoCMA.entity;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.ifpe.projetoCMA.controller.dto.request.QuestãoVackRequest;
@@ -31,11 +33,9 @@ public class QuestVack {
 	private int leituraEscrita;
 	private boolean respondido;
 
-	
 	@OneToMany(mappedBy = "qVack", orphanRemoval = true, cascade = CascadeType.ALL)
 	Set<QuestãoVack> questoes;
-	
-	
+
 	@OneToOne
 	@JoinColumn(name = "questionario_id")
 	private Questionario questionario;
@@ -68,66 +68,89 @@ public class QuestVack {
 		this.leituraEscrita = vack.leituraEscrita();
 		this.respondido = true;
 
-	
 	}
-	
+
 	public void addQuestao(QuestãoVackRequest vack) {
-		if(vack.numeroQuestao() >16 || vack.numeroQuestao() <1) throw new operacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 16");
-		if(vack.A() == null|| vack.B() == null || vack.C() == null || vack.D() == null)  throw new operacaoNaoPermitidaException("Algumas das letras da questões " + vack.numeroQuestao() +" estão nulas.");
+		if (vack.numeroQuestao() > 16 || vack.numeroQuestao() < 1)
+			throw new operacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 16");
+		if (vack.A() == null || vack.B() == null || vack.C() == null || vack.D() == null)
+			throw new operacaoNaoPermitidaException(
+					"Algumas das letras da questões " + vack.numeroQuestao() + " estão nulas.");
 
 		QuestãoVack novo = new QuestãoVack(vack, this);
-		
-		if(questoes.add(novo) == false) throw new operacaoNaoPermitidaException("O numero de questão deve ser unico e estar entre os numeros 1 e 16, tentativa de entrar com duas questões " + vack.numeroQuestao());
+
+		if (questoes.add(novo) == false)
+			throw new operacaoNaoPermitidaException(
+					"O numero de questão deve ser unico e estar entre os numeros 1 e 16, tentativa de entrar com duas questões "
+							+ vack.numeroQuestao());
 
 	}
 
-
 	public VackResponse toVackResponse() {
-		VackResponse response = new VackResponse(this.id,this.respondido, this.visuak, this.auditivo, this.cinestesico,
+		VackResponse response = new VackResponse(this.id, this.respondido, this.visuak, this.auditivo, this.cinestesico,
 				this.leituraEscrita, retornarEstilo(), retornarEstiloPuro());
 
 		return response;
 	}
 
 	public String retornarEstilo() {
-	
+
 		String estilo = "Seu Estilo de Aprendizado Predominante é o ";
-		
-		if (this.auditivo == 0 && this.visuak == 0 && this.cinestesico == 0 && this.leituraEscrita == 0)
-			estilo = "Sem estilo definido";
-		else if (this.auditivo > this.visuak  && this.auditivo > this.cinestesico  &&  this.auditivo > this.leituraEscrita)
-			estilo += "Auditivo.";
-		else if (this.visuak > this.auditivo  && this.visuak > this.cinestesico  &&  this.visuak > this.leituraEscrita)
-			estilo += "Visual.";
-		else if (this.cinestesico > this.auditivo  && this.cinestesico > this.visuak  &&  this.cinestesico > this.leituraEscrita)
-			estilo += "Cinestesico.";
-		else if (this.leituraEscrita > this.auditivo  && this.leituraEscrita > this.cinestesico  &&  this.leituraEscrita > this.visuak)
-			estilo += "Leitura e Escrita.";
-		else estilo +=  "Multimodal.";
-		
-		
+		List<String> resultado = retornarEstiloPuro();
+
+		if (resultado.size() > 1)
+			estilo += "Multimodal";
+		else
+			estilo += resultado.get(0);
+
 		return estilo;
 	}
-	
-	public String retornarEstiloPuro() {
-		
-		String estilo = "";
-		
+
+	public List<String> retornarEstiloPuro() {
+
+		List<String> estilo = new ArrayList<String>();
+
 		if (this.auditivo == 0 && this.visuak == 0 && this.cinestesico == 0 && this.leituraEscrita == 0)
-			estilo = "Sem estilo definido";
-		else if (this.auditivo > this.visuak  && this.auditivo > this.cinestesico  &&  this.auditivo > this.leituraEscrita)
-			estilo += "Auditivo";
-		else if (this.visuak > this.auditivo  && this.visuak > this.cinestesico  &&  this.visuak > this.leituraEscrita)
-			estilo += "Visual";
-		else if (this.cinestesico > this.auditivo  && this.cinestesico > this.visuak  &&  this.cinestesico > this.leituraEscrita)
-			estilo += "Cinestesico";
-		else if (this.leituraEscrita > this.auditivo  && this.leituraEscrita > this.cinestesico  &&  this.leituraEscrita > this.visuak)
-			estilo += "Leitura e Escrita";
-		else estilo +=  "Multimodal";
-		
-		
+			estilo.add("Sem estilo definido");
+		else if (this.auditivo > this.visuak && this.auditivo > this.cinestesico && this.auditivo > this.leituraEscrita)
+			estilo.add("Auditivo");
+		else if (this.visuak > this.auditivo && this.visuak > this.cinestesico && this.visuak > this.leituraEscrita)
+			estilo.add("Visual");
+		else if (this.cinestesico > this.auditivo && this.cinestesico > this.visuak
+				&& this.cinestesico > this.leituraEscrita)
+			estilo.add("Cinestesico");
+		else if (this.leituraEscrita > this.auditivo && this.leituraEscrita > this.cinestesico
+				&& this.leituraEscrita > this.visuak)
+			estilo.add("Leitura e Escrita");
+		else
+			estilo = testeMultmodal();
+
 		return estilo;
 	}
+
+	private List<String> testeMultmodal() {
+
+		int maior = auditivo;
+		if (visuak > maior)
+			maior = visuak;
+		if (cinestesico > maior)
+			maior = cinestesico;
+		if (leituraEscrita > maior)
+			maior = leituraEscrita;
+
+		List<String> multModal = new ArrayList<String>();
+
+		if (auditivo == maior)
+			multModal.add("Auditivo");
+		if (visuak == maior)
+			multModal.add("Visual");
+		if (cinestesico == maior)
+			multModal.add("Cinestesico");
+		if (leituraEscrita == maior)
+			multModal.add("Leitura e Escrita");
+
+		return multModal;
+	};
 
 	public Long getId() {
 		return id;
