@@ -5,7 +5,10 @@ import { ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { estilosVarkInfo } from '../../utils/vark-info';
-import { renderVarkChart } from '../../utils/chart-utils';
+import { renderVarkChart } from '../../utils/vark-chart';
+
+import { estilosHonneyInfo } from './../../utils/honney-info';
+import { renderHonneyChart } from '../../utils/honney-chart';
 
 @Component({
   selector: 'app-questionarios-info',
@@ -20,9 +23,15 @@ export class QuestionariosInfoComponent implements OnInit {
   infoSelecionado = '';
 
   readonly estilosVarkInfo = estilosVarkInfo;
+  readonly estilosHonneyInfo = estilosHonneyInfo;
 
   @ViewChild('varkMiniChart') varkMiniChart!: ElementRef<HTMLCanvasElement>;
   varkMiniChartInstance: any;
+
+  @ViewChild('honneyMiniChart') honneyMiniChart!: ElementRef<HTMLCanvasElement>;
+  honneyMiniChartInstance: any;
+
+  honneyDados = { pragmatico: 0, teorico: 0, ativo: 0, reflexivo: 0 };
 
   constructor(
     private questionarioService: QuestionnairesService,
@@ -47,7 +56,16 @@ export class QuestionariosInfoComponent implements OnInit {
         setTimeout(() => this.renderMiniVarkChart(), 0);
       }
 
-      this.estiloHonney = res.questHonney.estiloPuro;
+      this.honneyDados = {
+        pragmatico: res.questHonney.pragmatico,
+        teorico: res.questHonney.teorico,
+        ativo: res.questHonney.ativo,
+        reflexivo: res.questHonney.referido,
+      };
+
+      this.definirEstiloHonneyPersonalizado();
+
+      setTimeout(() => this.renderMiniHonneyChart(), 0);
     });
   }
 
@@ -57,7 +75,7 @@ export class QuestionariosInfoComponent implements OnInit {
     this.router.navigate(['/client', tipo]);
   }
 
-  // ---------------- Específicos Vark ---------------------------
+  // ---------------- Vark ---------------------------
 
   renderMiniVarkChart() {
     if (this.varkMiniChartInstance) {
@@ -88,7 +106,29 @@ export class QuestionariosInfoComponent implements OnInit {
     this.mostrarModalVark = false;
   }
 
-  // ---------------- Específicos Honney Alonso ---------------------------
+  // ---------------- Honney Alonso ---------------------------
+
+  renderMiniHonneyChart() {
+    if (this.honneyMiniChartInstance) {
+      this.honneyMiniChartInstance.destroy();
+    }
+
+    const canvas = this.honneyMiniChart?.nativeElement;
+
+    if (!canvas) {
+      console.error('Canvas Honey-Alonso não encontrado');
+      return;
+    }
+
+    try {
+      this.honneyMiniChartInstance = renderHonneyChart(
+        canvas,
+        this.honneyDados
+      );
+    } catch (error) {
+      console.error('Erro ao renderizar gráfico Honey-Alonso:', error);
+    }
+  }
 
   mostrarModalHonney = false;
 
@@ -99,4 +139,20 @@ export class QuestionariosInfoComponent implements OnInit {
   fecharModalHonney() {
     this.mostrarModalHonney = false;
   }
+
+  definirEstiloHonneyPersonalizado() {
+    const empatados = this.estiloVark.estiloPuro ?? [];
+
+    if (empatados.length === 1) {
+      this.estiloHonney = empatados[0];
+    } else if (empatados.length >= 2 && empatados.length <= 3) {
+      const chaveComposta = empatados.sort().join('-'); // ex: Ativo-Reflexivo
+      this.estiloHonney = this.estilosHonneyInfo[chaveComposta]
+        ? chaveComposta
+        : 'Multimodal';
+    } else {
+      this.estiloHonney = 'Multimodal';
+    }
+  }
 }
+

@@ -51,12 +51,19 @@
 
     <!-- Honey-Alonso -->
     <div class="questionario-card">
-      <div class="titulo">A</div>
+      <canvas
+        *ngIf="questHonneyRespondido"
+        #honneyMiniChart
+        width="100"
+        height="100"
+      ></canvas>
+      <div *ngIf="!questHonneyRespondido" class="titulo">A</div>
+
       <div class="botoes">
         <button (click)="fazerQuestionario('honney-alonso')">
           {{ questHonneyRespondido ? 'Refazer' : 'Responder' }}
         </button>
-        <button [disabled]="!questHonneyRespondido" (click)="fecharModalHonney()">Info</button>
+        <button [disabled]="!questHonneyRespondido" (click)="abrirModalHonney()">Info</button>
       </div>
     </div>
   </div>
@@ -72,6 +79,17 @@
         }}
       </p>
       <button (click)="fecharModalVark()">Fechar</button>
+    </div>
+  </div>
+
+   <!-- Modal de Estilo Honney Alonso -->
+  <div class="modal-overlay" *ngIf="mostrarModalHonney">
+    <div class="modal-conteudo">
+      <h3>Seu Estilo Honey-Alonso: {{ estiloHonney }}</h3>
+      <p>
+        {{ estilosHonneyInfo[estiloHonney] || 'Informações não disponíveis.' }}
+      </p>
+      <button (click)="fecharModalHonney()">Fechar</button>
     </div>
   </div>
 </div>

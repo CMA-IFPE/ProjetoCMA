@@ -6,5 +6,5 @@ export interface VarkResponse {
   cinestesico: number;
   leituraEscrita: number;
   estilo: string;
-  estiloPuro: string;
+  estiloPuro: string[];
 }
