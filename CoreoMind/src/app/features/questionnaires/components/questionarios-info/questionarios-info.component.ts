@@ -1,3 +1,4 @@
+import { HonneyResponse } from './../../interfaces/IHonneyResponse';
 import { VarkResponse } from './../../interfaces/IVarkResponse';
 import { Component, OnInit } from '@angular/core';
 import { QuestionnairesService } from '../../services/questionnaires.service';
@@ -19,7 +20,9 @@ export class QuestionariosInfoComponent implements OnInit {
   questVarkRespondido = false;
   questHonneyRespondido = false;
   estiloVark: VarkResponse;
-  estiloHonney = '';
+  estiloVarkNome = '';
+  estiloHonney: HonneyResponse;
+  estiloHonneyNome = '';
   infoSelecionado = '';
 
   readonly estilosVarkInfo = estilosVarkInfo;
@@ -32,6 +35,7 @@ export class QuestionariosInfoComponent implements OnInit {
   honneyMiniChartInstance: any;
 
   honneyDados = { pragmatico: 0, teorico: 0, ativo: 0, reflexivo: 0 };
+  varkDados = { visual: 0, auditivo: 0, cinestesico: 0, leituraEscrita: 0 };
 
   constructor(
     private questionarioService: QuestionnairesService,
@@ -46,16 +50,29 @@ export class QuestionariosInfoComponent implements OnInit {
     this.questionarioService.getQuestionarios().subscribe((res) => {
       this.questVarkRespondido = res.questVack.respondido;
       this.questHonneyRespondido = res.questHonney.respondido;
+
       this.estiloVark = {
         ...res.questVack,
         visual: res.questVack.visual ?? res.questVack.visuak, // fallback
       };
+      this.varkDados = {
+        visual: res.questVack.visual,
+        auditivo: res.questVack.auditivo,
+        cinestesico: res.questVack.cinestesico,
+        leituraEscrita: res.questVack.leituraEscrita,
+      };
+
+      this.estiloVarkNome = this.definirEstiloPersonalizado(
+        this.estiloVark.estiloPuro,
+        this.estilosVarkInfo
+      );
 
       // Aguarda o template exibir o canvas para renderizar o gráfico
       if (this.questVarkRespondido) {
         setTimeout(() => this.renderMiniVarkChart(), 0);
       }
 
+      this.estiloHonney = res.questHonney;
       this.honneyDados = {
         pragmatico: res.questHonney.pragmatico,
         teorico: res.questHonney.teorico,
@@ -63,9 +80,14 @@ export class QuestionariosInfoComponent implements OnInit {
         reflexivo: res.questHonney.referido,
       };
 
-      this.definirEstiloHonneyPersonalizado();
+      this.estiloHonneyNome = this.definirEstiloPersonalizado(
+        this.estiloHonney.estiloPuro,
+        this.estilosHonneyInfo
+      );
 
-      setTimeout(() => this.renderMiniHonneyChart(), 0);
+      if (this.questHonneyRespondido) {
+        setTimeout(() => this.renderMiniHonneyChart(), 0);
+      }
     });
   }
 
@@ -73,6 +95,20 @@ export class QuestionariosInfoComponent implements OnInit {
   fazerQuestionario(tipo: 'vark' | 'honney-alonso') {
     console.log('Redirecionando para:', tipo);
     this.router.navigate(['/client', tipo]);
+  }
+
+  definirEstiloPersonalizado(
+    estilosEmpatados: string[],
+    estilosInfo: { [key: string]: string }
+  ): string {
+    if (estilosEmpatados.length === 1) {
+      return estilosEmpatados[0];
+    } else if (estilosEmpatados.length >= 2 && estilosEmpatados.length <= 3) {
+      const chaveComposta = estilosEmpatados.sort().join('-');
+      return estilosInfo[chaveComposta] ? chaveComposta : 'Multimodal';
+    } else {
+      return 'Multimodal';
+    }
   }
 
   // ---------------- Vark ---------------------------
@@ -139,20 +175,4 @@ export class QuestionariosInfoComponent implements OnInit {
   fecharModalHonney() {
     this.mostrarModalHonney = false;
   }
-
-  definirEstiloHonneyPersonalizado() {
-    const empatados = this.estiloVark.estiloPuro ?? [];
-
-    if (empatados.length === 1) {
-      this.estiloHonney = empatados[0];
-    } else if (empatados.length >= 2 && empatados.length <= 3) {
-      const chaveComposta = empatados.sort().join('-'); // ex: Ativo-Reflexivo
-      this.estiloHonney = this.estilosHonneyInfo[chaveComposta]
-        ? chaveComposta
-        : 'Multimodal';
-    } else {
-      this.estiloHonney = 'Multimodal';
-    }
-  }
 }
-

@@ -71,10 +71,10 @@
     <!-- Modal de Estilo VARK -->
   <div class="modal-overlay" *ngIf="mostrarModalVark">
     <div class="modal-conteudo">
-      <h3>Seu Estilo VARK: {{ estiloVark.estiloPuro }}</h3>
+      <h3>Seu Estilo VARK: {{ estiloVarkNome }}</h3>
        <p>
         {{
-          estilosVarkInfo[estiloVark.estiloPuro] ||
+          estilosVarkInfo[estiloVarkNome] ||
           'Informações não disponíveis para este estilo.'
         }}
       </p>
@@ -85,9 +85,9 @@
    <!-- Modal de Estilo Honney Alonso -->
   <div class="modal-overlay" *ngIf="mostrarModalHonney">
     <div class="modal-conteudo">
-      <h3>Seu Estilo Honey-Alonso: {{ estiloHonney }}</h3>
+      <h3>Seu Estilo Honey-Alonso: {{ estiloHonneyNome }}</h3>
       <p>
-        {{ estilosHonneyInfo[estiloHonney] || 'Informações não disponíveis.' }}
+        {{ estilosHonneyInfo[estiloHonneyNome] || 'Informações não disponíveis.' }}
       </p>
       <button (click)="fecharModalHonney()">Fechar</button>
     </div>

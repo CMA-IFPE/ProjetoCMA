@@ -6,5 +6,5 @@ export interface HonneyResponse {
   ativo: number;
   referido: number;
   estilo: string;
-  estiloPuro: string;
+  estiloPuro: string[];
 }
