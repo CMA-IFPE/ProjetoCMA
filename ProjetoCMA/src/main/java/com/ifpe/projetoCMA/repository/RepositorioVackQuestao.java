@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ifpe.projetoCMA.entity.VackQuestao;
 
-public interface QuestaoVackRepositori extends JpaRepository<VackQuestao, Long> {
+public interface RepositorioVackQuestao extends JpaRepository<VackQuestao, Long> {
 
 
 

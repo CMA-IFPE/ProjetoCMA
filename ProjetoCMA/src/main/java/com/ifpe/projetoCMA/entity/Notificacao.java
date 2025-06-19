@@ -18,27 +18,26 @@ public class Notificacao {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
-	
+
 	@ManyToOne()
 	private Usuario usuario;
-	
-	@NotBlank(message ="texto nao deve ser nulo")
+
+	@NotBlank(message = "texto nao deve ser nulo")
 	private String texto;
-	
+
 	@NotNull(message = "momento não deve ser nulo")
-	private Instant momento ;
-	
+	private Instant momento;
+
 	boolean lido;
-	
-	@NotBlank(message ="rota nao deve ser nulo")
+
+	@NotBlank(message = "rota nao deve ser nulo")
 	private String rota;
 
 	public Notificacao() {
 		super();
 	}
 
-	public Notificacao(Usuario usuario, String texto, Instant momento,
-			boolean lido, String rota) {
+	public Notificacao(Usuario usuario, String texto, Instant momento, boolean lido, String rota) {
 		super();
 		this.usuario = usuario;
 		this.texto = texto;
@@ -94,6 +93,5 @@ public class Notificacao {
 	public void setRota(String rota) {
 		this.rota = rota;
 	}
-	
-	
+
 }

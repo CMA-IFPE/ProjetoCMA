@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ifpe.projetoCMA.entity.Atividades;
 
-public interface AtividadeReposito extends JpaRepository<Atividades, Long> {
+public interface RepositorioAtividades extends JpaRepository<Atividades, Long> {
 
 	Boolean existsByNomeAndCoreografiaId(String nome, Long coreoId);
 	

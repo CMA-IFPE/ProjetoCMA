@@ -8,7 +8,7 @@ import java.util.Set;
 import com.ifpe.projetoCMA.controller.dto.request.QuestãoVackRequest;
 import com.ifpe.projetoCMA.controller.dto.request.VackRequest;
 import com.ifpe.projetoCMA.controller.dto.response.VackResponse;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -91,15 +91,15 @@ public class QuestionarioVack {
 
 	public void addQuestao(QuestãoVackRequest vack) {
 		if (vack.numeroQuestao() > 16 || vack.numeroQuestao() < 1)
-			throw new operacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 16");
+			throw new OperacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 16");
 		if (vack.A() == null || vack.B() == null || vack.C() == null || vack.D() == null)
-			throw new operacaoNaoPermitidaException(
+			throw new OperacaoNaoPermitidaException(
 					"Algumas das letras da questões " + vack.numeroQuestao() + " estão nulas.");
 
 		VackQuestao novo = new VackQuestao(vack, this);
 
 		if (questoes.add(novo) == false)
-			throw new operacaoNaoPermitidaException(
+			throw new OperacaoNaoPermitidaException(
 					"O numero de questão deve ser unico e estar entre os numeros 1 e 16, tentativa de entrar com duas questões "
 							+ vack.numeroQuestao());
 

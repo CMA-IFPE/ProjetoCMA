@@ -19,20 +19,20 @@ import com.ifpe.projetoCMA.entity.Papel;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta400.AcessoNegadoException;
-import com.ifpe.projetoCMA.exception.resposta406.ausenciaDeDadosException;
+import com.ifpe.projetoCMA.exception.resposta406.AusenciaDeDadosException;
 import com.ifpe.projetoCMA.exception.resposta422.CadastroNedadoException;
-import com.ifpe.projetoCMA.repository.PapelRepository;
-import com.ifpe.projetoCMA.repository.UsuarioRepository;
+import com.ifpe.projetoCMA.repository.RepositorioPapeis;
+import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
 @Service
 public class UsuarioService {
 
-	private UsuarioRepository userRepo;
-	private PapelRepository papelRepo;
+	private RepositorioUsuarios userRepo;
+	private RepositorioPapeis papelRepo;
 	private BCryptPasswordEncoder codSenha; // codifica a senha;
 	private JwtEncoder jwtCodificador; // quem gera o token
 
-	public UsuarioService(UsuarioRepository userRepo, PapelRepository papelRepo, BCryptPasswordEncoder codificadorSenha,
+	public UsuarioService(RepositorioUsuarios userRepo, RepositorioPapeis papelRepo, BCryptPasswordEncoder codificadorSenha,
 			JwtEncoder codificador) {
 		this.userRepo = userRepo;
 		this.papelRepo = papelRepo;
@@ -75,12 +75,12 @@ public class UsuarioService {
 		
 		if(cadRequest.papel().equals("P")) {
 			papel = papelRepo.findByAutoridade("professor")
-					.orElseThrow(() -> new ausenciaDeDadosException("houve um problema interno"));
+					.orElseThrow(() -> new AusenciaDeDadosException("houve um problema interno"));
 		
 		}
 		
 		else if(cadRequest.papel().equals("A")) papel = papelRepo.findByAutoridade("aluno")
-				.orElseThrow(() -> new ausenciaDeDadosException("houve um problema interno"));
+				.orElseThrow(() -> new AusenciaDeDadosException("houve um problema interno"));
 		else 			throw new CadastroNedadoException("A variavel papel deve ser preenchida com P para representar um Professor e U para representar um Aluno");
 
 

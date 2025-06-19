@@ -13,18 +13,18 @@ import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.outrasRespostas.CredenciaisInvalidasException;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.CamposBrancosOuNulosException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.CoreoRepository;
-import com.ifpe.projetoCMA.repository.UsuarioRepository;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
+import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
 @Service
 public class CoreografiaService {
 
-	private UsuarioRepository userRepo;
-	private CoreoRepository coreoRepo;
+	private RepositorioUsuarios userRepo;
+	private RepositorioCoreografia coreoRepo;
 	private BCryptPasswordEncoder encoder;
 	
-	public CoreografiaService(UsuarioRepository userRepo, CoreoRepository coreoRepo, BCryptPasswordEncoder encoder) {
+	public CoreografiaService(RepositorioUsuarios userRepo, RepositorioCoreografia coreoRepo, BCryptPasswordEncoder encoder) {
 		super();
 		this.userRepo = userRepo;
 		this.coreoRepo = coreoRepo;

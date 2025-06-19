@@ -13,16 +13,16 @@ import com.ifpe.projetoCMA.entity.QuestionarioHonney;
 import com.ifpe.projetoCMA.entity.QuestionarioVack;
 import com.ifpe.projetoCMA.entity.Questionario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.QuestionarioRepositorio;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioQuestionarios;
 
 @Service
 public class QuestionarioService {
 
 	private BCryptPasswordEncoder codSenha;
-	private QuestionarioRepositorio questRepo;
+	private RepositorioQuestionarios questRepo;
 
-	public QuestionarioService(QuestionarioRepositorio questRepo, BCryptPasswordEncoder codSenha) {
+	public QuestionarioService(RepositorioQuestionarios questRepo, BCryptPasswordEncoder codSenha) {
 		this.questRepo = questRepo;
 		this.codSenha = codSenha;
 	}
@@ -31,7 +31,7 @@ public class QuestionarioService {
 	public HonneyResponse responderHonney(HonneyRequest requisicao, long userId) {
 
 		if (VerificarCampos.verificarTemCamposNulos(requisicao))
-			throw new operacaoNaoPermitidaException("nenhum campo pode ser nulo");
+			throw new OperacaoNaoPermitidaException("nenhum campo pode ser nulo");
 
 		Questionario questionario = retornarQuest(userId);
 
@@ -50,7 +50,7 @@ public class QuestionarioService {
 	@Transactional
 	public VackResponse responderVack(VackRequest dadosRequeridos, long userId) {
 		if (VerificarCampos.verificarTemCamposNulos(dadosRequeridos))
-			throw new operacaoNaoPermitidaException("nenhum campo pode ser nulo");
+			throw new OperacaoNaoPermitidaException("nenhum campo pode ser nulo");
 
 		Questionario questionario = retornarQuest(userId);
 
@@ -81,11 +81,11 @@ public class QuestionarioService {
 	@Transactional
 	public HonneyResponse deletarHonney(String senha, long userId) {
 		if (senha == null || senha.isBlank())
-			throw new operacaoNaoPermitidaException("senha incorreta");
+			throw new OperacaoNaoPermitidaException("senha incorreta");
 		Questionario quest = retornarQuest(userId);
 
 		if (codSenha.matches(senha, quest.getAutor().getSenha()) == false)
-			throw new operacaoNaoPermitidaException("senha incorreta");
+			throw new OperacaoNaoPermitidaException("senha incorreta");
 
 		QuestionarioHonney honney = quest.getQuestHonney();
 
@@ -101,11 +101,11 @@ public class QuestionarioService {
 	@Transactional
 	public VackResponse deletarVack(String senha, long userId) {
 		if (senha == null || senha.isBlank())
-			throw new operacaoNaoPermitidaException("senha em blanco ou nula");
+			throw new OperacaoNaoPermitidaException("senha em blanco ou nula");
 
 		Questionario quest = retornarQuest(userId);
 		if (codSenha.matches(senha, quest.getAutor().getSenha()) == false)
-			throw new operacaoNaoPermitidaException("senha incorreta");
+			throw new OperacaoNaoPermitidaException("senha incorreta");
 
 		QuestionarioVack vack = quest.getVack();
 

@@ -17,31 +17,27 @@ public class Papel {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
-	
+
 	@Column(unique = true)
 	private String autoridade;
-	
+
 	@ManyToMany
-	@JoinTable(
-	name = "usuario_papel",
-	joinColumns = @JoinColumn(name = "papel_id"),
-	inverseJoinColumns = @JoinColumn(name = "usuario_id")
-	)
+	@JoinTable(name = "usuario_papel", joinColumns = @JoinColumn(name = "papel_id"), inverseJoinColumns = @JoinColumn(name = "usuario_id"))
 	Set<Usuario> usuarios;
-	
+
 	public Papel() {
 		super();
-		
+
 	}
 
-	public Papel( String autoridade, Set<Usuario> usuario) {
+	public Papel(String autoridade, Set<Usuario> usuario) {
 		super();
 		this.autoridade = autoridade;
 		this.usuarios = usuario;
 	}
-	
+
 	public void addUsuario(Usuario user) {
-		if(user != null) {
+		if (user != null) {
 			usuarios.add(user);
 		}
 	}
@@ -92,8 +88,4 @@ public class Papel {
 		return autoridade;
 	}
 
-	
-	
-	
-	
 }

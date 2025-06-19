@@ -14,20 +14,20 @@ import com.ifpe.projetoCMA.entity.Atividades;
 import com.ifpe.projetoCMA.entity.Coreografia;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.outrasRespostas.CredenciaisInvalidasException;
-import com.ifpe.projetoCMA.exception.outrasRespostas.recursoJaExisteException;
+import com.ifpe.projetoCMA.exception.outrasRespostas.RecursoJaExisteException;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.CamposBrancosOuNulosException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.AtividadeReposito;
-import com.ifpe.projetoCMA.repository.CoreoRepository;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioAtividades;
+import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
 
 @Service
 public class AtividadeService {
 	@Autowired
-	private CoreoRepository coreoRepo;
+	private RepositorioCoreografia coreoRepo;
 
 	@Autowired
-	private AtividadeReposito repositorio;
+	private RepositorioAtividades repositorio;
 
 	@Autowired
 	private BCryptPasswordEncoder encoder;
@@ -46,7 +46,7 @@ public class AtividadeService {
 			throw new CamposBrancosOuNulosException("Nome da atividade não pode ser nulo");
 
 		if (repositorio.existsByNomeAndCoreografiaId(atividade.nome(), coreografia.getId()) == true)
-			throw new recursoJaExisteException("coreografia já tem essa atividade");
+			throw new RecursoJaExisteException("coreografia já tem essa atividade");
 
 		Atividades vidade = new Atividades();
 
@@ -69,7 +69,7 @@ public class AtividadeService {
 		Atividades atividade = repositorio.findByIdAndCoreografiaId(atividadeId, coreoId).orElseThrow(
 				() -> new EntidadeNaoEncontradaException("Atividade não existe ou não pertence a esse usuário"));
 		
-		if(atividade.getCoreografia().getAutor().getId() != userID) throw new operacaoNaoPermitidaException("a atividade não pertence ao usuário");
+		if(atividade.getCoreografia().getAutor().getId() != userID) throw new OperacaoNaoPermitidaException("a atividade não pertence ao usuário");
 		for (String conteudo : conteudos) {
 			
 			if(conteudo != null && conteudo.isBlank()==false) atividade.adicionarConteudo(conteudo);
@@ -92,7 +92,7 @@ public class AtividadeService {
 		
 		Usuario autor = atividade.getCoreografia().getAutor();
 		
-		if(autor.getId() != userID) throw new operacaoNaoPermitidaException("a atividade não pertence ao usuário");
+		if(autor.getId() != userID) throw new OperacaoNaoPermitidaException("a atividade não pertence ao usuário");
 		
 		if(encoder.matches(senha, autor.getSenha())) repositorio.delete(atividade);
 		else throw new CredenciaisInvalidasException("Deleção negada ");

@@ -1,8 +1,8 @@
 package com.ifpe.projetoCMA.exception.resposta406;
 
-public class ausenciaDeDadosException extends RuntimeException {
+public class AusenciaDeDadosException extends RuntimeException {
 
-	public ausenciaDeDadosException(String mensagem) {
+	public AusenciaDeDadosException(String mensagem) {
 		super(mensagem);
 	}
 

@@ -1,12 +1,12 @@
 package com.ifpe.projetoCMA.exception.resposta422;
 
-public class operacaoNaoPermitidaException extends RuntimeException {
+public class OperacaoNaoPermitidaException extends RuntimeException {
 
-	public operacaoNaoPermitidaException(){
+	public OperacaoNaoPermitidaException(){
 		super();
 	}
 	
-	public operacaoNaoPermitidaException(String mensagem){
+	public OperacaoNaoPermitidaException(String mensagem){
 		super(mensagem);
 	}
 }

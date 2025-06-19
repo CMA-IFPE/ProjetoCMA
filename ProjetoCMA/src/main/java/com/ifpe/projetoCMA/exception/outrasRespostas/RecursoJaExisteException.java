@@ -1,8 +1,8 @@
 package com.ifpe.projetoCMA.exception.outrasRespostas;
 
-public class recursoJaExisteException extends RuntimeException {
+public class RecursoJaExisteException extends RuntimeException {
 
-	public recursoJaExisteException(String mensagem) {
+	public RecursoJaExisteException(String mensagem) {
         super(mensagem );
     }
 }

@@ -8,7 +8,7 @@ import java.util.Set;
 import com.ifpe.projetoCMA.controller.dto.request.HonneyRequest;
 import com.ifpe.projetoCMA.controller.dto.request.QuestãoHoneyRequest;
 import com.ifpe.projetoCMA.controller.dto.response.HonneyResponse;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -215,17 +215,17 @@ public class QuestionarioHonney {
 
 	public void addQuestao(QuestãoHoneyRequest honey) {
 		if (questoes.size() == 80)
-			throw new operacaoNaoPermitidaException("só devem haver 80 questoes.");
+			throw new OperacaoNaoPermitidaException("só devem haver 80 questoes.");
 
 		if (honey.numeroQuestao() > 80 || honey.numeroQuestao() < 1)
-			throw new operacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 80");
+			throw new OperacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 80");
 		if (honey.resposta() == null)
-			throw new operacaoNaoPermitidaException("A reposta da questão " + honey.numeroQuestao() + " esta nula.");
+			throw new OperacaoNaoPermitidaException("A reposta da questão " + honey.numeroQuestao() + " esta nula.");
 
 		HonneyQuestao novo = new HonneyQuestao(honey, this);
 
 		if (questoes.add(novo) == false)
-			throw new operacaoNaoPermitidaException(
+			throw new OperacaoNaoPermitidaException(
 					"O numero da questão deve ser unico e estar entre os numeros 1 e 80, tentativa de entrar com duas questões número "
 							+ honey.numeroQuestao());
 
