@@ -8,13 +8,13 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import com.ifpe.projetoCMA.exception.outrasRespostas.CredenciaisInvalidasException;
-import com.ifpe.projetoCMA.exception.outrasRespostas.recursoJaExisteException;
+import com.ifpe.projetoCMA.exception.outrasRespostas.RecursoJaExisteException;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta400.AcessoNegadoException;
-import com.ifpe.projetoCMA.exception.resposta400.verificacaoCamposNulosException;
-import com.ifpe.projetoCMA.exception.resposta406.ausenciaDeDadosException;
+import com.ifpe.projetoCMA.exception.resposta400.VerificacaoCamposNulosException;
+import com.ifpe.projetoCMA.exception.resposta406.AusenciaDeDadosException;
 import com.ifpe.projetoCMA.exception.resposta422.CadastroNedadoException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -50,8 +50,8 @@ public class ControllerExceptionHendler {
 	}
 	
 	
-	@ExceptionHandler(operacaoNaoPermitidaException.class)
-	public ResponseEntity<ErroPadrao> operacaoNaoPermitida(operacaoNaoPermitidaException e, HttpServletRequest request){
+	@ExceptionHandler(OperacaoNaoPermitidaException.class)
+	public ResponseEntity<ErroPadrao> operacaoNaoPermitida(OperacaoNaoPermitidaException e, HttpServletRequest request){
 		
 		HttpStatus status = HttpStatus.UNPROCESSABLE_ENTITY;
 		ErroPadrao erro =new ErroPadrao(
@@ -64,8 +64,8 @@ public class ControllerExceptionHendler {
 		
 	}
 	
-	@ExceptionHandler(verificacaoCamposNulosException.class)
-	public ResponseEntity<ErroPadrao> verificacaoCamposNulos(verificacaoCamposNulosException e, HttpServletRequest request){
+	@ExceptionHandler(VerificacaoCamposNulosException.class)
+	public ResponseEntity<ErroPadrao> verificacaoCamposNulos(VerificacaoCamposNulosException e, HttpServletRequest request){
 		
 		HttpStatus status = HttpStatus.BAD_REQUEST;
 		ErroPadrao erro =new ErroPadrao(
@@ -78,8 +78,8 @@ public class ControllerExceptionHendler {
 		
 	}
 	
-	@ExceptionHandler(ausenciaDeDadosException.class)
-	public ResponseEntity<ErroPadrao> dadosEssenciasfaltando(ausenciaDeDadosException e, HttpServletRequest request){
+	@ExceptionHandler(AusenciaDeDadosException.class)
+	public ResponseEntity<ErroPadrao> dadosEssenciasfaltando(AusenciaDeDadosException e, HttpServletRequest request){
 		
 		HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
 		ErroPadrao erro =new ErroPadrao(
@@ -93,8 +93,8 @@ public class ControllerExceptionHendler {
 	}
 
 	
-	@ExceptionHandler(recursoJaExisteException.class)
-	public ResponseEntity<ErroPadrao> recurçoExistente(recursoJaExisteException e, HttpServletRequest request){
+	@ExceptionHandler(RecursoJaExisteException.class)
+	public ResponseEntity<ErroPadrao> recurçoExistente(RecursoJaExisteException e, HttpServletRequest request){
 		
 		HttpStatus status = HttpStatus.NOT_ACCEPTABLE;
 		ErroPadrao erro =new ErroPadrao(

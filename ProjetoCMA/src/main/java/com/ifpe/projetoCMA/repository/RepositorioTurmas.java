@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ifpe.projetoCMA.entity.Turma;
 
-public interface TurmaRepositorio extends JpaRepository<Turma, Long> {
+public interface RepositorioTurmas extends JpaRepository<Turma, Long> {
 
 	public Optional<Turma> findByNome(String nome);
 

@@ -12,7 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-public class QuestãoHoney {
+public class HonneyQuestao {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,15 +20,15 @@ public class QuestãoHoney {
 
 	@ManyToOne
 	@JoinColumn(name = "qhonney_id")
-	private QuestHonney qHonney;
+	private QuestionarioHonney qHonney;
 
 	private int numeroQuestao;
 	private Boolean resposta;
 
-	public QuestãoHoney() {
+	public HonneyQuestao() {
 	}
 
-	public QuestãoHoney(QuestãoHoneyRequest honey, QuestHonney questHonney) {
+	public HonneyQuestao(QuestãoHoneyRequest honey, QuestionarioHonney questHonney) {
 		this.resposta = honey.resposta();
 		this.numeroQuestao = honey.numeroQuestao();
 		this.qHonney = questHonney;
@@ -71,15 +71,15 @@ public class QuestãoHoney {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		QuestãoHoney other = (QuestãoHoney) obj;
+		HonneyQuestao other = (HonneyQuestao) obj;
 		return numeroQuestao == other.numeroQuestao;
 	}
 
-	public QuestHonney getqHonney() {
+	public QuestionarioHonney getqHonney() {
 		return qHonney;
 	}
 
-	public void setqHonney(QuestHonney qHonney) {
+	public void setqHonney(QuestionarioHonney qHonney) {
 		this.qHonney = qHonney;
 	}
 

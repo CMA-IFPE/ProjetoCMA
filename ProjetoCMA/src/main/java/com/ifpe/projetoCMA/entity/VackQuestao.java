@@ -12,7 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-public class QuestãoVack {
+public class VackQuestao {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,7 +20,7 @@ public class QuestãoVack {
 
 	@ManyToOne
 	@JoinColumn(name = "qvack_id")
-	private QuestVack qVack;
+	private QuestionarioVack qVack;
 
 	private int numeroQuestao;
 	private Boolean A;
@@ -28,7 +28,7 @@ public class QuestãoVack {
 	private Boolean C;
 	private Boolean D;
 
-	public QuestãoVack() {
+	public VackQuestao() {
 		this.A = false;
 		this.B = false;
 		this.C = false;
@@ -36,7 +36,7 @@ public class QuestãoVack {
 		this.numeroQuestao = 0;
 	}
 
-	public QuestãoVack(QuestãoVackRequest request, QuestVack vack) {
+	public VackQuestao(QuestãoVackRequest request, QuestionarioVack vack) {
 		this.A = request.A();
 		this.B = request.B();
 		this.C = request.C();
@@ -58,7 +58,7 @@ public class QuestãoVack {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		QuestãoVack other = (QuestãoVack) obj;
+		VackQuestao other = (VackQuestao) obj;
 		return numeroQuestao == other.numeroQuestao;
 	}
 
@@ -110,11 +110,11 @@ public class QuestãoVack {
 		D = d;
 	}
 
-	public QuestVack getqVack() {
+	public QuestionarioVack getqVack() {
 		return qVack;
 	}
 
-	public void setqVack(QuestVack qVack) {
+	public void setqVack(QuestionarioVack qVack) {
 		this.qVack = qVack;
 	}
 

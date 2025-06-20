@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ifpe.projetoCMA.entity.Comentario;
 
-public interface ComentarioRepository extends JpaRepository<Comentario, Long> {
+public interface RepositorioComentario extends JpaRepository<Comentario, Long> {
 
 	List<Comentario> findAllByComentariopai_Id(Long idAutor);
 

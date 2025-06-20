@@ -23,85 +23,76 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 @RestController
 @RequestMapping(value = "/api/v1/questionario")
 public class QuestionarioController {
-	
+
 	private QuestionarioService questiServi;
-	
+
 	public QuestionarioController(QuestionarioService questiServi) {
-		
+
 		this.questiServi = questiServi;
 	}
-	
-	@Operation( summary = "Rota para o registro do Questionario Honney" , description = "Rota requer autenticação, deve ser anexado o token de autenticação, adiquirido no momento do login, ao cabeçalho da requisição..")
+
+	@Operation(summary = "Rota para o registro do Questionario Honney", description = "Rota requer autenticação, deve ser anexado o token de autenticação, adiquirido no momento do login, ao cabeçalho da requisição..")
 	@ApiResponse(responseCode = "200", description = "cadastro do questionario bem sucedido")
 	@ApiResponse(responseCode = "422", description = "cadastro de questionario negado devido a campos nulos")
-	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")	
+	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")
 	@PostMapping(value = "/honney")
-	public ResponseEntity<HonneyResponse> responderHonney(JwtAuthenticationToken token, @RequestBody HonneyRequest request){
-		
-			
-			HonneyResponse response = questiServi.responderHonney(request, ExtratorId.extrair(token));
-			
-			
-			return ResponseEntity.ok(response);
-		
-		
+	public ResponseEntity<HonneyResponse> responderHonney(JwtAuthenticationToken token,
+			@RequestBody HonneyRequest request) {
+
+		HonneyResponse response = questiServi.responderHonney(request, ExtratorId.extrair(token));
+
+		return ResponseEntity.ok(response);
+
 	}
 
-	@Operation( summary = "Rota para o registro do Questionario Vack" , description = "Rota requer autenticação, vincula o questionario Vack enviado id de usuario presente no token. \n Além do resultado das respostas agora existem 16 objetos QuestãoVackResponse que devem ser preenchidos. \n cada um deles possui uma variavel numeroDeQuestão que serve para ordenar as questões, esse numero deve ser unico e ficar entre 1 e 16. \n O questionario vack tem 4 alternativas de multipla escolha, estão as alternativas escolhidas devem ser marcadas nas respectivas letras como true, enquanto as não escolhidas como false.")
+	@Operation(summary = "Rota para o registro do Questionario Vack", description = "Rota requer autenticação, vincula o questionario Vack enviado id de usuario presente no token. \n Além do resultado das respostas agora existem 16 objetos QuestãoVackResponse que devem ser preenchidos. \n cada um deles possui uma variavel numeroDeQuestão que serve para ordenar as questões, esse numero deve ser unico e ficar entre 1 e 16. \n O questionario vack tem 4 alternativas de multipla escolha, estão as alternativas escolhidas devem ser marcadas nas respectivas letras como true, enquanto as não escolhidas como false.")
 	@ApiResponse(responseCode = "200", description = "cadastro bem sucedido")
-	@ApiResponse(responseCode = "422", description = "possiveis causas:	\n 1. cadastro negado devido a campos nulos. \n 2. alguma questão está com numero repetido.\n .3 alguma questão está com  numero menor que 1 ou maior que 16.\n 3. Alguma questão está com as letras nulas em vez de definidas como verdadeiro ou falso.")	
-	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")	
+	@ApiResponse(responseCode = "422", description = "possiveis causas:	\n 1. cadastro negado devido a campos nulos. \n 2. alguma questão está com numero repetido.\n .3 alguma questão está com  numero menor que 1 ou maior que 16.\n 3. Alguma questão está com as letras nulas em vez de definidas como verdadeiro ou falso.")
+	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")
 
 	@PostMapping(value = "/vack")
-	public ResponseEntity<VackResponse> responderVack(JwtAuthenticationToken token, @RequestBody VackRequest request){
-	
-			
-			VackResponse response = questiServi.responderVack(request, ExtratorId.extrair(token));
-			
-			
-			return ResponseEntity.ok(response);
-		
-		
+	public ResponseEntity<VackResponse> responderVack(JwtAuthenticationToken token, @RequestBody VackRequest request) {
+
+		VackResponse response = questiServi.responderVack(request, ExtratorId.extrair(token));
+
+		return ResponseEntity.ok(response);
+
 	}
 
-	@Operation( summary = "Rota para coletar o questionario do usuario" , description = "Rota requer autenticação, deve ser anexado o token de autenticação, adiquirido no momento do login, ao cabeçalho da requisição. retorna ambos os questionarios")
+	@Operation(summary = "Rota para coletar o questionario do usuario", description = "Rota requer autenticação, deve ser anexado o token de autenticação, adiquirido no momento do login, ao cabeçalho da requisição. retorna ambos os questionarios")
 	@ApiResponse(responseCode = "200", description = "coleta bem sucedido")
-	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")	
+	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")
 	@GetMapping(value = "/")
-	public ResponseEntity<QuestionarioResponse> coletarQuestionario(JwtAuthenticationToken token){
-		
+	public ResponseEntity<QuestionarioResponse> coletarQuestionario(JwtAuthenticationToken token) {
+
 		QuestionarioResponse response = questiServi.coletarQuestionario(ExtratorId.extrair(token));
-		
+
 		return ResponseEntity.ok(response);
 	}
-	
-	@Operation( summary = "Rota para deletar o questionario HonneyAlonso do usuario" , description = "Rota requer autenticação, serve para deletar o questionario honneyAlonso do usuario, deixando o espaço com um questionario zerado, recebe a senha do usuario no corpo do requisição")
+
+	@Operation(summary = "Rota para deletar o questionario HonneyAlonso do usuario", description = "Rota requer autenticação, serve para deletar o questionario honneyAlonso do usuario, deixando o espaço com um questionario zerado, recebe a senha do usuario no corpo do requisição")
 	@ApiResponse(responseCode = "200", description = "exclusão bem sucedido")
 	@ApiResponse(responseCode = "422", description = "exclusão negada")
-	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")	
+	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")
 	@DeleteMapping(value = "/honney")
-	public ResponseEntity deletarHonney(JwtAuthenticationToken token, @RequestBody String senha) {
-		
-		
-			questiServi.deletarHonney( senha, ExtratorId.extrair(token) );
-			
-			return ResponseEntity.ok().build();
-			
-		
-		
+	public ResponseEntity<Void> deletarHonney(JwtAuthenticationToken token, @RequestBody String senha) {
+
+		questiServi.deletarHonney(senha, ExtratorId.extrair(token));
+
+		return ResponseEntity.ok().build();
+
 	}
 
-	
-	@Operation( summary = "Rota para deletar o questionario Vack do usuario" , description = "Rota requer autenticação, serve para deletar o questionario vack do usuario, deixando o espaço com um questionario zerado, recebe a senha do usuario no corpo do requisição")
+	@Operation(summary = "Rota para deletar o questionario Vack do usuario", description = "Rota requer autenticação, serve para deletar o questionario vack do usuario, deixando o espaço com um questionario zerado, recebe a senha do usuario no corpo do requisição")
 	@ApiResponse(responseCode = "200", description = "exclusão bem sucedido")
 	@ApiResponse(responseCode = "422", description = "exclusão negada")
-	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")	
+	@ApiResponse(responseCode = "404", description = "Nenhum usuário com este id")
 	@DeleteMapping(value = "/vack")
-	public ResponseEntity deletarVack(JwtAuthenticationToken token, @RequestBody String senha) {
-			
-			questiServi.deletarVack( senha, ExtratorId.extrair(token) );
-			
-			return ResponseEntity.ok().build();
-		
+	public ResponseEntity<Void> deletarVack(JwtAuthenticationToken token, @RequestBody String senha) {
+
+		questiServi.deletarVack(senha, ExtratorId.extrair(token));
+
+		return ResponseEntity.ok().build();
+
 	}
 }

@@ -14,50 +14,52 @@ import com.ifpe.projetoCMA.entity.Atividades;
 import com.ifpe.projetoCMA.entity.Coreografia;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.outrasRespostas.CredenciaisInvalidasException;
-import com.ifpe.projetoCMA.exception.outrasRespostas.recursoJaExisteException;
+import com.ifpe.projetoCMA.exception.outrasRespostas.RecursoJaExisteException;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.CamposBrancosOuNulosException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.AtividadeReposito;
-import com.ifpe.projetoCMA.repository.CoreoRepository;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioAtividades;
+import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
 
 @Service
 public class AtividadeService {
 	@Autowired
-	private CoreoRepository coreoRepo;
+	private RepositorioCoreografia coreoRepo;
 
 	@Autowired
-	private AtividadeReposito repositorio;
+	private RepositorioAtividades repositorio;
 
 	@Autowired
 	private BCryptPasswordEncoder encoder;
+
 	public AtividadeService() {
 	}
 
-	public AtividadeResponse criarAtividades(Long userID, Long coreoID, AtividadeRequest atividade) {
+	public AtividadeResponse criarAtividades(Long userID, Long coreoID, AtividadeRequest dadosRequeridos) {
 
 		if (coreoID == null)
 			throw new CamposBrancosOuNulosException("Id da coreografia se encontra nulo");
 
-		Coreografia coreografia = coreoRepo.findByIdAndAutorId(coreoID, userID).orElseThrow(
+		Coreografia entidadeCoreografia = coreoRepo.findByIdAndAutorId(coreoID, userID).orElseThrow(
 				() -> new EntidadeNaoEncontradaException("Coreografia não existe ou não pertence a esse usuário"));
 
-		if (atividade.nome() == null || atividade.nome().isBlank())
+		if (dadosRequeridos.nome() == null || dadosRequeridos.nome().isBlank())
 			throw new CamposBrancosOuNulosException("Nome da atividade não pode ser nulo");
 
-		if (repositorio.existsByNomeAndCoreografiaId(atividade.nome(), coreografia.getId()) == true)
-			throw new recursoJaExisteException("coreografia já tem essa atividade");
+		if (repositorio.existsByNomeAndCoreografiaId(dadosRequeridos.nome(), entidadeCoreografia.getId()) == true)
+			throw new RecursoJaExisteException("coreografia já tem essa atividade");
 
-		Atividades vidade = new Atividades();
+		Atividades entidadeAtividade = new Atividades();
 
-		vidade.setNome(atividade.nome());
-		vidade.setConteudo(atividade.conteudo());
+		entidadeAtividade.setNome(dadosRequeridos.nome());
+		entidadeAtividade.setConteudo(dadosRequeridos.conteudo());
 
-		coreografia.adicionarAtividade(vidade);
-		vidade.setCoreografia(coreografia);
-		vidade = repositorio.save(vidade);
+		entidadeCoreografia.adicionarAtividade(entidadeAtividade);
+		entidadeAtividade.setCoreografia(entidadeCoreografia);
+		entidadeAtividade = repositorio.save(entidadeAtividade);
 
-		return new AtividadeResponse(vidade.getId(), vidade.getNome(), vidade.getConteudo());
+		return new AtividadeResponse(entidadeAtividade.getId(), entidadeAtividade.getNome(),
+				entidadeAtividade.getConteudo());
 	}
 
 	public AtividadeResponse adicionarConteudo(Long userID, Long coreoId, Long atividadeId, List<String> conteudos) {
@@ -66,17 +68,20 @@ public class AtividadeService {
 		if (atividadeId == null)
 			throw new CamposBrancosOuNulosException("Id da atividade se encontra nulo");
 
-		Atividades atividade = repositorio.findByIdAndCoreografiaId(atividadeId, coreoId).orElseThrow(
+		Atividades entidadeAtividade = repositorio.findByIdAndCoreografiaId(atividadeId, coreoId).orElseThrow(
 				() -> new EntidadeNaoEncontradaException("Atividade não existe ou não pertence a esse usuário"));
-		
-		if(atividade.getCoreografia().getAutor().getId() != userID) throw new operacaoNaoPermitidaException("a atividade não pertence ao usuário");
+
+		if (entidadeAtividade.getCoreografia().getAutor().getId() != userID)
+			throw new OperacaoNaoPermitidaException("a atividade não pertence ao usuário");
 		for (String conteudo : conteudos) {
-			
-			if(conteudo != null && conteudo.isBlank()==false) atividade.adicionarConteudo(conteudo);
+
+			if (conteudo != null && conteudo.isBlank() == false)
+				entidadeAtividade.adicionarConteudo(conteudo);
 		}
-		atividade = repositorio.save(atividade);
-		
-		return new AtividadeResponse(atividade.getId(), atividade.getNome(), atividade.getConteudo());
+		entidadeAtividade = repositorio.save(entidadeAtividade);
+
+		return new AtividadeResponse(entidadeAtividade.getId(), entidadeAtividade.getNome(),
+				entidadeAtividade.getConteudo());
 	}
 
 	public void excluirAtividade(Long userID, Long coreoId, Long atividadeId, String senha) {
@@ -87,23 +92,27 @@ public class AtividadeService {
 		if (senha == null)
 			throw new CamposBrancosOuNulosException("Senha necessária para excluir está nula");
 
-		Atividades atividade = repositorio.findByIdAndCoreografiaId(atividadeId, coreoId).orElseThrow(
+		Atividades entidadeAtividade = repositorio.findByIdAndCoreografiaId(atividadeId, coreoId).orElseThrow(
 				() -> new EntidadeNaoEncontradaException("Atividade não existe ou não pertence a esse usuário"));
-		
-		Usuario autor = atividade.getCoreografia().getAutor();
-		
-		if(autor.getId() != userID) throw new operacaoNaoPermitidaException("a atividade não pertence ao usuário");
-		
-		if(encoder.matches(senha, autor.getSenha())) repositorio.delete(atividade);
-		else throw new CredenciaisInvalidasException("Deleção negada ");
+
+		Usuario entidadeAutor = entidadeAtividade.getCoreografia().getAutor();
+
+		if (entidadeAutor.getId() != userID)
+			throw new OperacaoNaoPermitidaException("a atividade não pertence ao usuário");
+
+		if (encoder.matches(senha, entidadeAutor.getSenha()))
+			repositorio.delete(entidadeAtividade);
+		else
+			throw new CredenciaisInvalidasException("Deleção negada ");
 	}
 
 	public Page<AtividadeResponse> listarAtividades(Long userId, PageRequest pagina, Long coreoId) {
-		if(coreoId == null)  throw new CamposBrancosOuNulosException("O id da coreografia chegaram nulos.");
+		if (coreoId == null)
+			throw new CamposBrancosOuNulosException("O id da coreografia chegaram nulos.");
 
-		Page<Atividades> resposta = repositorio.findAllByCoreografiaId(coreoId,pagina);
-		
-		return resposta.map(x -> new AtividadeResponse(x.getId(),x.getNome(), x.getConteudo()));
+		Page<Atividades> resposta = repositorio.findAllByCoreografiaId(coreoId, pagina);
+
+		return resposta.map(x -> new AtividadeResponse(x.getId(), x.getNome(), x.getConteudo()));
 	}
 
 }

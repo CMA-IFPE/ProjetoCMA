@@ -10,26 +10,26 @@ import com.ifpe.projetoCMA.entity.Coreografia;
 import com.ifpe.projetoCMA.entity.Postagem;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.ComentarioRepository;
-import com.ifpe.projetoCMA.repository.CoreoRepository;
-import com.ifpe.projetoCMA.repository.PostahemRepository;
-import com.ifpe.projetoCMA.repository.UsuarioRepository;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioComentario;
+import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
+import com.ifpe.projetoCMA.repository.RepositorioPostagens;
+import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
 @Service
 public class ComentarioService {
 
 	@Autowired
-	private ComentarioRepository repositorio;
+	private RepositorioComentario repositorio;
 
 	@Autowired
-	private UsuarioRepository userRepo;
+	private RepositorioUsuarios userRepo;
 
 	@Autowired
-	private CoreoRepository coreoRepo;
+	private RepositorioCoreografia coreoRepo;
 
 	@Autowired
-	private PostahemRepository postRepo;
+	private RepositorioPostagens postRepo;
 
 	public ComentarioService() {
 	}
@@ -37,7 +37,7 @@ public class ComentarioService {
 	public List<Comentario> ResponderComentario(Long idcomentario, String mensagem, Long idAutor) {
 
 		if (mensagem.isBlank() || mensagem == null)
-			throw new operacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
+			throw new OperacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
 
 		// criando comentario
 		Comentario comentario = new Comentario();
@@ -65,7 +65,7 @@ public class ComentarioService {
 	public List<Comentario> comentarCoreografia(Long idCoreografia, String mensagem, Long idAutor) {
 
 		if (mensagem.isBlank() || mensagem == null)
-			throw new operacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
+			throw new OperacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
 
 		// criando comentario
 		Comentario comentario = new Comentario();
@@ -92,7 +92,7 @@ public class ComentarioService {
 	public List<Comentario> comentarPostagem(Long idPostagem, String mensagem, Long idAutor) {
 
 		if (mensagem.isBlank() || mensagem == null)
-			throw new operacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
+			throw new OperacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
 
 		// criando comentario
 		Comentario comentario = new Comentario();
@@ -138,7 +138,6 @@ public class ComentarioService {
 		return repositorio.findAllByPostagempai_Id(idPostagem);
 	}
 
-	
 	public List<Comentario> ConsultarComentarioComentario(Long idcomentario) {
 		return repositorio.findAllByComentariopai_Id(idcomentario);
 	}

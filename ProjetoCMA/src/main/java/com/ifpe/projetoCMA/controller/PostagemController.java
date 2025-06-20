@@ -26,11 +26,12 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 @RestController
 @RequestMapping(value = "api/v1/postar")
 public class PostagemController {
-	
+
 	@Autowired
 	private PostagemService service;
-	
-	public PostagemController() {}
+
+	public PostagemController() {
+	}
 
 	@Operation(summary = "criar postagem em uma turma", description = "cria uma postagem em uma turma")
 	@ApiResponse(responseCode = "200", description = "criação bem sucedido")
@@ -41,16 +42,16 @@ public class PostagemController {
 			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
 			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
 			@RequestParam(value = "ordarPor", defaultValue = "datapublicacao") String ordarPor,
-			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem,
-			JwtAuthenticationToken token, @PathVariable Long idTurma, @RequestBody PostagemRequest postagem){
-		
+			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem, JwtAuthenticationToken token,
+			@PathVariable Long idTurma, @RequestBody PostagemRequest postagem) {
+
 		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);
 
-		Page<PostagemResponse> resultado = service.criarPostagem( postagem, idTurma, pagi, ExtratorId.extrair(token));
+		Page<PostagemResponse> resultado = service.criarPostagem(postagem, idTurma, pagi, ExtratorId.extrair(token));
 
 		return ResponseEntity.ok(resultado);
 	}
-	
+
 	@Operation(summary = "consultar postagem em uma turma", description = "consultar postagem em uma turma")
 	@ApiResponse(responseCode = "200", description = "consulta bem sucedido")
 	@ApiResponse(responseCode = "404", description = "autor ou turma não encontradas")
@@ -60,33 +61,33 @@ public class PostagemController {
 			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
 			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
 			@RequestParam(value = "ordarPor", defaultValue = "datapublicacao") String ordarPor,
-			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem,
-			JwtAuthenticationToken token, @PathVariable Long idTurma){
-		
+			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem, JwtAuthenticationToken token,
+			@PathVariable Long idTurma) {
+
 		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);
 
-		Page<PostagemResponse> resultado = service.consultarPostagem( idTurma, pagi, ExtratorId.extrair(token));
+		Page<PostagemResponse> resultado = service.consultarPostagem(idTurma, pagi, ExtratorId.extrair(token));
 
 		return ResponseEntity.ok(resultado);
 	}
-	
-	
 
 	@Operation(summary = "excluir postagem em uma turma", description = "excluir postagem em uma turma")
 	@ApiResponse(responseCode = "200", description = "exclusão bem sucedido")
-	@ApiResponse(responseCode = "404", description = "autor ou turma não encontradas")@ApiResponse(responseCode = "404", description = "autor ou turma não encontradas")
+	@ApiResponse(responseCode = "404", description = "autor ou turma não encontradas")
+	@ApiResponse(responseCode = "404", description = "autor ou turma não encontradas")
 	@ApiResponse(responseCode = "422", description = "postagem não pertence ao usuario ou não pentence a turma do id fornecido.")
 	@DeleteMapping(value = "/turma/{idTurma}/postagem/{idPostagem}")
 	public ResponseEntity<Page<PostagemResponse>> excluirPostagens(
 			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
 			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
 			@RequestParam(value = "ordarPor", defaultValue = "datapublicacao") String ordarPor,
-			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem,
-			JwtAuthenticationToken token, @PathVariable Long idTurma, Long idPostagem){
-		
+			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem, JwtAuthenticationToken token,
+			@PathVariable Long idTurma, Long idPostagem) {
+
 		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);
 
-		Page<PostagemResponse> resultado = service.excluirPostagem( idTurma, idPostagem, pagi, ExtratorId.extrair(token));
+		Page<PostagemResponse> resultado = service.excluirPostagem(idTurma, idPostagem, pagi,
+				ExtratorId.extrair(token));
 
 		return ResponseEntity.ok(resultado);
 	}

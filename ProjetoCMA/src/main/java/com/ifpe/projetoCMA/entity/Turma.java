@@ -23,40 +23,34 @@ public class Turma {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String nome;
-	
+
 	@ManyToOne()
 	@JoinColumn(name = "professor_id")
 	private Usuario professor;
-	
+
 	@ManyToMany
-	@JoinTable(
-			name = "turma_aluno",
-			joinColumns = @JoinColumn(name = "turma_id"),
-			inverseJoinColumns = @JoinColumn(name= "aluno_id"))
+	@JoinTable(name = "turma_aluno", joinColumns = @JoinColumn(name = "turma_id"), inverseJoinColumns = @JoinColumn(name = "aluno_id"))
 	private Set<Usuario> Alunos;
-	
+
 	@ManyToMany
-	@JoinTable(
-			name = "turma_aluno_expulsos",
-			joinColumns = @JoinColumn(name = "turma_id"),
-			inverseJoinColumns = @JoinColumn(name= "aluno_expulsos_id"))
+	@JoinTable(name = "turma_aluno_expulsos", joinColumns = @JoinColumn(name = "turma_id"), inverseJoinColumns = @JoinColumn(name = "aluno_expulsos_id"))
 	private Set<Usuario> AlunosExpulsos;
-	
+
 	@OneToMany(mappedBy = "turma")
 	private List<Coreografia> coreografias;
-	
+
 	@OneToMany(mappedBy = "turma", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Postagem> Postagens;
-	
+
 	public Turma() {
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Alunos = new HashSet<Usuario>();
 		this.Postagens = new ArrayList<Postagem>();
 
 	}
-	
+
 	public Turma(Usuario professor) {
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Alunos = new HashSet<Usuario>();
@@ -140,8 +134,8 @@ public class Turma {
 	public void setPostagens(List<Postagem> postagens) {
 		Postagens = postagens;
 	}
-	
-	public Boolean  addPostagem(Postagem postagens) {
+
+	public Boolean addPostagem(Postagem postagens) {
 		return this.Postagens.add(postagens);
 	}
 
@@ -152,7 +146,5 @@ public class Turma {
 	public void setAlunosExpulsos(Set<Usuario> alunosExpulsos) {
 		AlunosExpulsos = alunosExpulsos;
 	}
-	
-	
-	
+
 }

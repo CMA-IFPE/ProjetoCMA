@@ -57,7 +57,7 @@ public class Usuario {
 
 	@ManyToMany(mappedBy = "Alunos")
 	private Set<Turma> turmasCAluno;
-	
+
 	@ManyToMany(mappedBy = "AlunosExpulsos")
 	private Set<Turma> turmasRestritas;
 
@@ -86,7 +86,7 @@ public class Usuario {
 		this.questionario = new Questionario(this);
 		this.notificacao = new ArrayList<Notificacao>();
 		this.turmasCAluno = new HashSet<Turma>();
-		this.turmasRestritas= new HashSet<Turma>();
+		this.turmasRestritas = new HashSet<Turma>();
 		this.turmasCProfessor = new HashSet<Turma>();
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Postagens = new ArrayList<Postagem>();
@@ -103,7 +103,7 @@ public class Usuario {
 		this.questionario = new Questionario(this);
 		this.notificacao = new ArrayList<Notificacao>();
 		this.turmasCAluno = new HashSet<Turma>();
-		this.turmasRestritas= new HashSet<Turma>();
+		this.turmasRestritas = new HashSet<Turma>();
 		this.turmasCProfessor = new HashSet<Turma>();
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Postagens = new ArrayList<Postagem>();
@@ -112,20 +112,24 @@ public class Usuario {
 		this.genero = usuario.genero();
 	}
 
-	
 	public String formatarData() {
 		String data = "";
-		
-		if(dataNascimento.getDayOfMonth() <10) data += "0"+dataNascimento.getDayOfMonth() + "/";
-		else data += dataNascimento.getDayOfMonth() + "/";
-		
-		if(dataNascimento.getMonthValue() <10) data += "0"+dataNascimento.getMonthValue() + "/";
-		else data += dataNascimento.getMonthValue() + "/";
-		
-		data+= dataNascimento.getYear();
-		
+
+		if (dataNascimento.getDayOfMonth() < 10)
+			data += "0" + dataNascimento.getDayOfMonth() + "/";
+		else
+			data += dataNascimento.getDayOfMonth() + "/";
+
+		if (dataNascimento.getMonthValue() < 10)
+			data += "0" + dataNascimento.getMonthValue() + "/";
+		else
+			data += dataNascimento.getMonthValue() + "/";
+
+		data += dataNascimento.getYear();
+
 		return data;
 	}
+
 	public Long getId() {
 		return id;
 	}

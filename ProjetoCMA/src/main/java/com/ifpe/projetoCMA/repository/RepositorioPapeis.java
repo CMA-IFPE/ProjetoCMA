@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.ifpe.projetoCMA.entity.Papel;
 
 @Repository
-public interface PapelRepository extends JpaRepository<Papel, Long> {
+public interface RepositorioPapeis extends JpaRepository<Papel, Long> {
     // Método para buscar o Papel pelo campo autoridade
     Optional<Papel> findByAutoridade(String autoridade);
 }

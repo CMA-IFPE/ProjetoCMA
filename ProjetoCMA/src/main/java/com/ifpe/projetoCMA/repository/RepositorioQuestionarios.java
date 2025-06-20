@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ifpe.projetoCMA.entity.Questionario;
 
-public interface QuestionarioRepositorio extends JpaRepository<Questionario, Long> {
+public interface RepositorioQuestionarios extends JpaRepository<Questionario, Long> {
 
 	Optional<Questionario> findByAutorId(Long userId);
 

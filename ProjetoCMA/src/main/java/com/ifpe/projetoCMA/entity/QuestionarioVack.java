@@ -8,7 +8,7 @@ import java.util.Set;
 import com.ifpe.projetoCMA.controller.dto.request.QuestãoVackRequest;
 import com.ifpe.projetoCMA.controller.dto.request.VackRequest;
 import com.ifpe.projetoCMA.controller.dto.response.VackResponse;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -22,7 +22,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tb_questvack")
-public class QuestVack {
+public class QuestionarioVack {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -34,53 +34,72 @@ public class QuestVack {
 	private boolean respondido;
 
 	@OneToMany(mappedBy = "qVack", orphanRemoval = true, cascade = CascadeType.ALL)
-	Set<QuestãoVack> questoes;
+	Set<VackQuestao> questoes;
 
 	@OneToOne
 	@JoinColumn(name = "questionario_id")
 	private Questionario questionario;
 
-	public QuestVack() {
+	public QuestionarioVack() {
 		super();
-		this.questoes = new LinkedHashSet<QuestãoVack>();
+		this.questoes = new LinkedHashSet<VackQuestao>();
 
 	};
 
-	public QuestVack(Questionario questionario) {
+	public QuestionarioVack(Questionario questionario) {
 		super();
 		this.questionario = questionario;
-		this.questoes = new LinkedHashSet<QuestãoVack>();
+		this.questoes = new LinkedHashSet<VackQuestao>();
 		this.respondido = false;
 
 	}
 
-	public QuestVack(VackRequest vack, Questionario questionario) {
+	public QuestionarioVack(VackRequest vack, Questionario questionario) {
 		this.preecher(vack);
 		this.questionario = questionario;
-		this.questoes = new LinkedHashSet<QuestãoVack>();
+		this.questoes = new LinkedHashSet<VackQuestao>();
 
 	}
 
-	public void preecher(VackRequest vack) {
-		this.auditivo = vack.auditivo();
-		this.cinestesico = vack.cinestesico();
-		this.visuak = vack.visuak();
-		this.leituraEscrita = vack.leituraEscrita();
+	public void preecher(VackRequest dadosRequeridos) {
+		this.auditivo = dadosRequeridos.auditivo();
+		this.cinestesico = dadosRequeridos.cinestesico();
+		this.visuak = dadosRequeridos.visuak();
+		this.leituraEscrita = dadosRequeridos.leituraEscrita();
 		this.respondido = true;
+		
+		this.getQuestoes().clear();
+
+		this.addQuestao(dadosRequeridos.questao1());
+		this.addQuestao(dadosRequeridos.questao2());
+		this.addQuestao(dadosRequeridos.questao3());
+		this.addQuestao(dadosRequeridos.questao4());
+		this.addQuestao(dadosRequeridos.questao5());
+		this.addQuestao(dadosRequeridos.questao6());
+		this.addQuestao(dadosRequeridos.questao7());
+		this.addQuestao(dadosRequeridos.questao8());
+		this.addQuestao(dadosRequeridos.questao9());
+		this.addQuestao(dadosRequeridos.questao10());
+		this.addQuestao(dadosRequeridos.questao11());
+		this.addQuestao(dadosRequeridos.questao12());
+		this.addQuestao(dadosRequeridos.questao13());
+		this.addQuestao(dadosRequeridos.questao14());
+		this.addQuestao(dadosRequeridos.questao15());
+		this.addQuestao(dadosRequeridos.questao16());
 
 	}
 
 	public void addQuestao(QuestãoVackRequest vack) {
 		if (vack.numeroQuestao() > 16 || vack.numeroQuestao() < 1)
-			throw new operacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 16");
+			throw new OperacaoNaoPermitidaException("O numero de questão deve estar entre 1 e 16");
 		if (vack.A() == null || vack.B() == null || vack.C() == null || vack.D() == null)
-			throw new operacaoNaoPermitidaException(
+			throw new OperacaoNaoPermitidaException(
 					"Algumas das letras da questões " + vack.numeroQuestao() + " estão nulas.");
 
-		QuestãoVack novo = new QuestãoVack(vack, this);
+		VackQuestao novo = new VackQuestao(vack, this);
 
 		if (questoes.add(novo) == false)
-			throw new operacaoNaoPermitidaException(
+			throw new OperacaoNaoPermitidaException(
 					"O numero de questão deve ser unico e estar entre os numeros 1 e 16, tentativa de entrar com duas questões "
 							+ vack.numeroQuestao());
 
@@ -208,11 +227,11 @@ public class QuestVack {
 
 	}
 
-	public Set<QuestãoVack> getQuestoes() {
+	public Set<VackQuestao> getQuestoes() {
 		return questoes;
 	}
 
-	public void setQuestoes(Set<QuestãoVack> questoes) {
+	public void setQuestoes(Set<VackQuestao> questoes) {
 		this.questoes = questoes;
 	}
 

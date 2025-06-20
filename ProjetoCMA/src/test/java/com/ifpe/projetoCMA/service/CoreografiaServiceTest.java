@@ -33,19 +33,19 @@ import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.outrasRespostas.CredenciaisInvalidasException;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.CamposBrancosOuNulosException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.CoreoRepository;
-import com.ifpe.projetoCMA.repository.UsuarioRepository;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
+import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
 @SpringBootTest
 @ActiveProfiles("test")
 class CoreografiaServiceTest {
 
 	@Mock
-	private UsuarioRepository userRepo;
+	private RepositorioUsuarios userRepo;
 	
 	@Mock
-	private CoreoRepository coreoRepo;
+	private RepositorioCoreografia coreoRepo;
 	
 	@Mock
 	 private BCryptPasswordEncoder bCryptPasswordEncoder;

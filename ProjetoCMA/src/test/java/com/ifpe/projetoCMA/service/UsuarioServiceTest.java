@@ -38,8 +38,8 @@ import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta400.AcessoNegadoException;
 import com.ifpe.projetoCMA.exception.resposta422.CadastroNedadoException;
-import com.ifpe.projetoCMA.repository.PapelRepository;
-import com.ifpe.projetoCMA.repository.UsuarioRepository;
+import com.ifpe.projetoCMA.repository.RepositorioPapeis;
+import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
 
 @SpringBootTest
@@ -60,7 +60,7 @@ class UsuarioServiceTest {
 	private UsuarioService service;
 	
 	@Mock
-	private UsuarioRepository userRepo;
+	private RepositorioUsuarios userRepo;
 	
 	@Mock
 	private BCryptPasswordEncoder bCryptPasswordEncoder;
@@ -69,7 +69,7 @@ class UsuarioServiceTest {
 	private JwtEncoder jwtCodificador;	
 	
 	@Mock
-	private PapelRepository papelRepo;
+	private RepositorioPapeis papelRepo;
 	
 	static Usuario user =new Usuario();
 	@BeforeEach

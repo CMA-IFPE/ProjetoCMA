@@ -18,30 +18,28 @@ public class Comentario {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String mensagem;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "autor_id")
 	private Usuario autor;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "coreografia_id")
 	private Coreografia coreografia;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "comentarioPai_id")
 	private Comentario comentariopai;
-	
+
 	@OneToMany(mappedBy = "comentariopai", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Comentario> comentariosfilhos;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "postagem_id")
 	private Postagem postagempai;
 
-	
-	
 	public Comentario() {
 		this.comentariosfilhos = new ArrayList<Comentario>();
 	}
@@ -101,6 +99,5 @@ public class Comentario {
 	public void setPostagempai(Postagem postagemPai) {
 		this.postagempai = postagemPai;
 	}
-	
-	
+
 }

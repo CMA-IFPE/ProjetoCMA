@@ -10,7 +10,7 @@ import com.ifpe.projetoCMA.entity.Atividades;
 import com.ifpe.projetoCMA.entity.Coreografia;
 import com.ifpe.projetoCMA.entity.Usuario;
 
-public interface CoreoRepository extends JpaRepository<Coreografia, Long> {
+public interface RepositorioCoreografia extends JpaRepository<Coreografia, Long> {
 
 	Optional<Coreografia> findByIdAndAutorId(Long coreoID, Long userID);
 

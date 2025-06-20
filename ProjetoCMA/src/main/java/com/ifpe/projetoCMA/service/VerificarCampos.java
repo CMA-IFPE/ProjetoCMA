@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.ifpe.projetoCMA.exception.resposta400.verificacaoCamposNulosException;
+import com.ifpe.projetoCMA.exception.resposta400.VerificacaoCamposNulosException;
 
 public class VerificarCampos {
 
@@ -33,7 +33,7 @@ public class VerificarCampos {
 			}
 
 		} catch (Exception e) {
-			throw new verificacaoCamposNulosException(cla); // coletando a classe do obj que gerol o erro.
+			throw new VerificacaoCamposNulosException(cla); // coletando a classe do obj que gerol o erro.
 		}
 		return false;
 
