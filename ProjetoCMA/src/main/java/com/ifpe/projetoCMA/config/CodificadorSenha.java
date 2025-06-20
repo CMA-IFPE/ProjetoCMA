@@ -6,10 +6,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Configuration
 public class CodificadorSenha {
-	
+
 	@Bean
 	public BCryptPasswordEncoder senhaCodificador() {
 		return new BCryptPasswordEncoder();
 	}
-	
+
 }

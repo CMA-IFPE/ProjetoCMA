@@ -21,27 +21,22 @@ public class JwtConfig {
 
 	@Value("${jwt.publica.key}")
 	private RSAPublicKey chavePu;
-	
+
 	@Value("${jwt.privada.key}")
 
 	private RSAPrivateKey chavePri;
-	
+
 	@Bean
 	public JwtDecoder decodificador() {
-		return NimbusJwtDecoder
-				.withPublicKey(chavePu)
-				.build();
+		return NimbusJwtDecoder.withPublicKey(chavePu).build();
 	}
-	
+
 	@Bean
 	public JwtEncoder codificador() {
-		JWK jwk = new RSAKey
-				.Builder(chavePu)
-				.privateKey(chavePri)
-				.build();
-	var jwks = new ImmutableJWKSet<>(new JWKSet(jwk));
-	
-	return new NimbusJwtEncoder(jwks);
+		JWK jwk = new RSAKey.Builder(chavePu).privateKey(chavePri).build();
+		var jwks = new ImmutableJWKSet<>(new JWKSet(jwk));
+
+		return new NimbusJwtEncoder(jwks);
 	}
-	
+
 }

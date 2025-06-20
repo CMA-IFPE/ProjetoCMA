@@ -31,19 +31,21 @@ public class AtividadeController {
 
 	@Autowired
 	private AtividadeService service;
-	
-	public AtividadeController(){}
-	
+
+	public AtividadeController() {
+	}
+
 	@Operation(summary = "Rota de criação de atividades para uma coreografia", description = " Recebe uma lista de atividade, que é composta por um nome e uma lista de conteudos e vincula a uma coreografia")
 	@ApiResponse(responseCode = "200", description = "criação bem sucedido")
 	@ApiResponse(responseCode = "406", description = "já existe uma atividade com este nome para este coreografia")
 	@ApiResponse(responseCode = "422", description = "id da coreografia nulo")
 	@ApiResponse(responseCode = "404", description = "Usuario ou coreografia não foram encontrados")
 	@PostMapping("/{coreoId}")
-	public ResponseEntity<AtividadeResponse> criarAtividades(JwtAuthenticationToken token, @PathVariable Long coreoId, @RequestBody AtividadeRequest atividades){
-		
-		AtividadeResponse response = service.criarAtividades(ExtratorId.extrair(token),coreoId, atividades);
-		
+	public ResponseEntity<AtividadeResponse> criarAtividades(JwtAuthenticationToken token, @PathVariable Long coreoId,
+			@RequestBody AtividadeRequest atividades) {
+
+		AtividadeResponse response = service.criarAtividades(ExtratorId.extrair(token), coreoId, atividades);
+
 		return ResponseEntity.ok(response);
 	}
 
@@ -52,26 +54,29 @@ public class AtividadeController {
 	@ApiResponse(responseCode = "422", description = "ID da atividade ou da coreografia podem estaar nulos, coreografia com este id pode não pertencer ao usuário ")
 	@ApiResponse(responseCode = "404", description = "Usuario ou coreografia não foram encontrados")
 	@PostMapping("/{coreoId}/{atividadeId}")
-	public ResponseEntity<AtividadeResponse> adicionarConteudo(JwtAuthenticationToken token, @PathVariable Long coreoId,@PathVariable Long atividadeId, @RequestBody List<String> conteudo ){
-		
-		AtividadeResponse response = service.adicionarConteudo(ExtratorId.extrair(token),coreoId, atividadeId, conteudo);
-		
+	public ResponseEntity<AtividadeResponse> adicionarConteudo(JwtAuthenticationToken token, @PathVariable Long coreoId,
+			@PathVariable Long atividadeId, @RequestBody List<String> conteudo) {
+
+		AtividadeResponse response = service.adicionarConteudo(ExtratorId.extrair(token), coreoId, atividadeId,
+				conteudo);
+
 		return ResponseEntity.ok(response);
 	}
-	
+
 	@Operation(summary = "Rota de deleção atividade", description = " Recebe a senha do usuário para confirmar a deleção")
 	@ApiResponse(responseCode = "200", description = "deleção bem sucedido")
 	@ApiResponse(responseCode = "422", description = "ID da atividade ou da coreografia podem estaar nulos, ")
 	@ApiResponse(responseCode = "404", description = "Atividade não foi encontrados")
 	@ApiResponse(responseCode = "401", description = "senha incorreta")
 	@DeleteMapping("/{coreoId}/{atividadeId}")
-	public ResponseEntity<Void> excluirAtividade(JwtAuthenticationToken token, @PathVariable Long coreoId,@PathVariable Long atividadeId, @RequestBody String senha ){
-		
-		 service.excluirAtividade(ExtratorId.extrair(token),coreoId, atividadeId, senha);
-		
+	public ResponseEntity<Void> excluirAtividade(JwtAuthenticationToken token, @PathVariable Long coreoId,
+			@PathVariable Long atividadeId, @RequestBody String senha) {
+
+		service.excluirAtividade(ExtratorId.extrair(token), coreoId, atividadeId, senha);
+
 		return ResponseEntity.ok().build();
 	}
-	
+
 	@Operation(summary = "Rota de listargem de Coreografias", description = "retorna uma lista paginada de coreografia")
 	@ApiResponse(responseCode = "200", description = "consulta bem sucedida  ")
 	@ApiResponse(responseCode = "422", description = "Id da coreografia está nula")
@@ -80,12 +85,12 @@ public class AtividadeController {
 			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
 			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
 			@RequestParam(value = "ordarPor", defaultValue = "nome") String ordarPor,
-			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem,
-			JwtAuthenticationToken token, @PathVariable Long coreoId ){
-		
+			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem, JwtAuthenticationToken token,
+			@PathVariable Long coreoId) {
+
 		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);
 
-		Page<AtividadeResponse> resultado = service.listarAtividades( ExtratorId.extrair(token), pagi, coreoId);
+		Page<AtividadeResponse> resultado = service.listarAtividades(ExtratorId.extrair(token), pagi, coreoId);
 
 		return ResponseEntity.ok(resultado);
 	}

@@ -138,7 +138,6 @@ public class ComentarioService {
 		return repositorio.findAllByPostagempai_Id(idPostagem);
 	}
 
-	
 	public List<Comentario> ConsultarComentarioComentario(Long idcomentario) {
 		return repositorio.findAllByComentariopai_Id(idcomentario);
 	}

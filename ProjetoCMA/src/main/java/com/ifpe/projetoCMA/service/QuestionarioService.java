@@ -28,18 +28,18 @@ public class QuestionarioService {
 	}
 
 	@Transactional
-	public HonneyResponse responderHonney(HonneyRequest requisicao, long userId) {
+	public HonneyResponse responderHonney(HonneyRequest dadosRequeridos, long userId) {
 
-		if (VerificarCampos.verificarTemCamposNulos(requisicao))
+		if (VerificarCampos.verificarTemCamposNulos(dadosRequeridos))
 			throw new OperacaoNaoPermitidaException("nenhum campo pode ser nulo");
 
 		Questionario questionario = retornarQuest(userId);
 
-		QuestionarioHonney questHonney = questionario.getQuestHonney();
+		QuestionarioHonney questionarioHonney = questionario.getQuestHonney();
 
-		questHonney.preecher(requisicao);
+		questionarioHonney.preecher(dadosRequeridos);
 
-		questionario.setQuestHonney(questHonney);
+		questionario.setQuestHonney(questionarioHonney);
 
 		questionario = questRepo.save(questionario);
 
@@ -82,20 +82,20 @@ public class QuestionarioService {
 	public HonneyResponse deletarHonney(String senha, long userId) {
 		if (senha == null || senha.isBlank())
 			throw new OperacaoNaoPermitidaException("senha incorreta");
-		Questionario quest = retornarQuest(userId);
+		Questionario questionario = retornarQuest(userId);
 
-		if (codSenha.matches(senha, quest.getAutor().getSenha()) == false)
+		if (codSenha.matches(senha, questionario.getAutor().getSenha()) == false)
 			throw new OperacaoNaoPermitidaException("senha incorreta");
 
-		QuestionarioHonney honney = quest.getQuestHonney();
+		QuestionarioHonney questionarioHonney = questionario.getQuestHonney();
 
-		honney.serar();
+		questionarioHonney.serar();
 
-		quest.setQuestHonney(honney);
+		questionario.setQuestHonney(questionarioHonney);
 
-		quest = questRepo.save(quest);
+		questionario = questRepo.save(questionario);
 
-		return quest.getQuestHonney().toHonneyResponse();
+		return questionario.getQuestHonney().toHonneyResponse();
 	};
 
 	@Transactional
@@ -103,19 +103,19 @@ public class QuestionarioService {
 		if (senha == null || senha.isBlank())
 			throw new OperacaoNaoPermitidaException("senha em blanco ou nula");
 
-		Questionario quest = retornarQuest(userId);
-		if (codSenha.matches(senha, quest.getAutor().getSenha()) == false)
+		Questionario questionario = retornarQuest(userId);
+		if (codSenha.matches(senha, questionario.getAutor().getSenha()) == false)
 			throw new OperacaoNaoPermitidaException("senha incorreta");
 
-		QuestionarioVack vack = quest.getVack();
+		QuestionarioVack questionarioVack = questionario.getVack();
 
-		vack.serar();
+		questionarioVack.serar();
 
-		quest.setVack(vack);
+		questionario.setVack(questionarioVack);
 
-		quest = questRepo.save(quest);
+		questionario = questRepo.save(questionario);
 
-		return quest.getVack().toVackResponse();
+		return questionario.getVack().toVackResponse();
 	};
 
 }

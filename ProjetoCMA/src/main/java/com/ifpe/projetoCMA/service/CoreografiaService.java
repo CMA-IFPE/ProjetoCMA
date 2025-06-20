@@ -13,7 +13,6 @@ import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.outrasRespostas.CredenciaisInvalidasException;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.CamposBrancosOuNulosException;
-import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
 import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
 import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
