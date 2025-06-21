@@ -14,9 +14,10 @@ import { LayoutComponent } from './features/components/layout/layout.component';
 import { HomeComponent } from './features/components/home/home.component';
 import { LobbyComponent } from './features/components/lobby/lobby.component';
 import { TokenInterceptor } from './features/auth/services/interceptors/token.interceptor';
+import { EntrarTurmaComponent } from './features/components/entrar-turma/entrar-turma.component';
 
 @NgModule({
-  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent],
+  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent, EntrarTurmaComponent],
   imports: [
     BrowserModule,
     HttpClientModule,

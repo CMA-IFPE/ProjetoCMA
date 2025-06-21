@@ -10,21 +10,38 @@ import { PaginacaoTurmasResponse } from '../interfaces/paginacao-turmas-response
   providedIn: 'root',
 })
 export class LobbyService {
-    public urlBase = environment.urlBase;
+  public urlBase = environment.urlBase;
 
-    constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {}
 
-     criarTurma(nome: string): Observable<TurmaResponse> {
-    return this.http.post<TurmaResponse>(
-      `${this.urlBase}/api/v1/turma/criar`, {
+  criarTurma(nome: string): Observable<TurmaResponse> {
+    return this.http.post<TurmaResponse>(`${this.urlBase}/api/v1/turma/criar`, {
       nome,
     });
   }
-
 
   getTurmasProfessor(pagina = 0): Observable<PaginacaoTurmasResponse> {
     return this.http.get<PaginacaoTurmasResponse>(
       `${this.urlBase}/api/v1/turma/minhasturmas?pagina=${pagina}&linhas=6&ordenarPor=nome&ordem=ASC`
     );
+  }
+
+  getTurmasAluno(pagina = 0): Observable<PaginacaoTurmasResponse> {
+    return this.http.get<PaginacaoTurmasResponse>(
+      `${this.urlBase}/api/v1/turma/?pagina=${pagina}&linhas=6&ordenarPor=nome&ordem=ASC`
+    );
+  }
+
+  entrarNaTurmaPorId(id: number): Observable<void> {
+    return this.http.post<void>(
+      `${this.urlBase}/api/v1/turma/entrar/${id}`,
+      {}
+    );
+  }
+
+  entrarNaTurmaPorNome(nome: string): Observable<void> {
+    return this.http.post<void>(`${this.urlBase}/api/v1/turma/entrar`, {
+      nome,
+    });
   }
 }

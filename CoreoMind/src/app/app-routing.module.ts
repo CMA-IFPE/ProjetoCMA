@@ -14,6 +14,7 @@ import { MetaLearningComponent } from './features/choreographies/components/meta
 import { DidacticsComponent } from './features/choreographies/components/didactics/didactics.component';
 
 import { authGuard } from './features/auth/services/guards/auth.guard';
+import { EntrarTurmaComponent } from './features/components/entrar-turma/entrar-turma.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -32,6 +33,7 @@ const routes: Routes = [
       { path: 'meta-aprendizagem', component: MetaLearningComponent },
       { path: 'didatica', component: DidacticsComponent },
       { path: 'lobby', component: LobbyComponent },
+      { path: 'entrar-turma/:id', component: EntrarTurmaComponent },
       { path: '', redirectTo: '/client/lobby', pathMatch: 'full' },
     ],
   },

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { AuthService } from '../../auth/services/auth.service';
 import { LobbyService } from '../services/lobby.service';
 
@@ -15,6 +15,7 @@ import { NgForm } from '@angular/forms';
 export class LobbyComponent {
   role: 'aluno' | 'professor' | null = null;
   codigoTurma: string = '';
+  nomeTurma: string = '';
   mensagemTurma: string = '';
   novaTurmaNome = '';
   paginaAtual = 0;
@@ -22,6 +23,27 @@ export class LobbyComponent {
   mensagemErroCriarTurma = '';
 
   turmas: TurmaResponse[] = [];
+
+  turmaAbertaId: number | null = null;
+  dropdownTop: number = 0;
+  dropdownLeft: number = 0;
+
+  @ViewChild('dropdownRef', { read: ElementRef }) dropdownRef!: ElementRef;
+
+  alternarMenu(turmaId: number, event?: MouseEvent) {
+    if (this.turmaAbertaId === turmaId) {
+      this.turmaAbertaId = null;
+      return;
+    }
+
+    this.turmaAbertaId = turmaId;
+
+    if (event) {
+      const rect = (event.target as HTMLElement).getBoundingClientRect();
+      this.dropdownTop = rect.bottom + 5;
+      this.dropdownLeft = rect.right - 150;
+    }
+  }
 
   constructor(
     private authService: AuthService,
@@ -36,7 +58,7 @@ export class LobbyComponent {
       this.carregarTurmasProfessor(); // busca real
     } else if (roles.includes('aluno')) {
       this.role = 'aluno';
-      // Em breve: carregarTurmasAluno()
+      this.carregarTurmasAluno();
     }
   }
 
@@ -49,6 +71,19 @@ export class LobbyComponent {
       },
       error: (err) => {
         console.error('Erro ao buscar turmas do professor:', err);
+      },
+    });
+  }
+
+  carregarTurmasAluno(pagina: number = 0) {
+    this.lobbyService.getTurmasAluno(pagina).subscribe({
+      next: (res) => {
+        this.turmas = res.content;
+        this.paginaAtual = res.number;
+        this.totalPaginas = res.totalPages;
+      },
+      error: (err) => {
+        console.error('Erro ao buscar turmas do aluno:', err);
       },
     });
   }
@@ -74,15 +109,20 @@ export class LobbyComponent {
     }
 
     this.lobbyService.criarTurma(this.novaTurmaNome).subscribe({
-      next: (novaTurma) => {
-        this.turmas.push(novaTurma);
-
+      next: () => {
         this.novaTurmaNome = '';
         this.mensagemErroCriarTurma = '';
+
+        // Fecha o modal
         bootstrap.Modal.getInstance(
           document.getElementById('modalCriarTurma')!
         )?.hide();
+
+        // Reseta o formulário
         form.resetForm();
+
+        // Recarrega as turmas (atualiza a lista)
+        this.carregarTurmasProfessor();
       },
       error: (err) => {
         if (err.status === 422 && err.error?.message) {
@@ -94,24 +134,63 @@ export class LobbyComponent {
     });
   }
 
-  entrarNaTurma() {
-    if (!this.codigoTurma.trim()) {
-      this.mensagemTurma = 'Por favor, digite um código válido.';
-      return;
+  entrarNaTurmaComModal() {
+    this.mensagemTurma = ''; // Limpa mensagens anteriores
+
+    if (this.codigoTurma) {
+      this.lobbyService.entrarNaTurmaPorId(Number(this.codigoTurma)).subscribe({
+        next: () => {
+          this.mensagemTurma = 'Você entrou na turma com sucesso!';
+          this.carregarTurmasAluno();
+          this.fecharModal('modalParticiparTurma');
+        },
+        error: (err) => {
+          if (err.status === 404) {
+            this.mensagemTurma = 'Turma não encontrada.';
+          } else if (err.status === 422) {
+            this.mensagemTurma =
+              'Um Aluno não pode entrar em uma turma em que ele já é aluno.';
+          } else {
+            this.mensagemTurma = 'Erro ao entrar na turma.';
+          }
+          console.error(err);
+        },
+      });
+    } else if (this.nomeTurma) {
+      this.lobbyService.entrarNaTurmaPorNome(this.nomeTurma).subscribe({
+        next: () => {
+          this.mensagemTurma = 'Você entrou na turma com sucesso!';
+          this.carregarTurmasAluno();
+          this.fecharModal('modalParticiparTurma');
+        },
+        error: (err) => {
+          if (err.status === 404) {
+            this.mensagemTurma = 'Turma não encontrada.';
+          } else if (err.status === 422) {
+            this.mensagemTurma =
+              'Um Aluno não pode entrar em uma turma em que ele já é aluno.';
+          } else {
+            this.mensagemTurma = 'Erro ao entrar na turma.';
+          }
+          console.error(err);
+        },
+      });
     }
+  }
 
-    // Aqui vai a lógica de chamada à API
-    // Por enquanto, simulando:
-    const turmaEncontrada = {
-      codigo: 333,
-      nome: 'professor',
-      professor: 'Professor Simulado',
-    };
-
-    // Adiciona à lista de turmas (você pode trocar pela resposta da API depois)
-    this.turmas.push(turmaEncontrada);
-    this.mensagemTurma = `Você entrou na turma: ${turmaEncontrada.nome}`;
+  abrirModalParticiparTurma() {
+    this.mensagemTurma = '';
     this.codigoTurma = '';
+    this.nomeTurma = '';
+    const modal = new bootstrap.Modal(
+      document.getElementById('modalParticiparTurma')!
+    );
+    modal.show();
+  }
+
+  fecharModal(id: string) {
+    const modalEl = document.getElementById(id);
+    if (modalEl) bootstrap.Modal.getInstance(modalEl)?.hide();
   }
 
   copiarCodigo(turmaId: number) {
@@ -122,7 +201,7 @@ export class LobbyComponent {
 
   copiarLinkConvite(turmaId: number) {
     const baseUrl = window.location.origin;
-    const link = `${baseUrl}/entrar-turma/${turmaId}`;
+    const link = `${baseUrl}/client/entrar-turma/${turmaId}`;
     navigator.clipboard.writeText(link).then(() => {
       alert('Link de convite copiado!');
     });
