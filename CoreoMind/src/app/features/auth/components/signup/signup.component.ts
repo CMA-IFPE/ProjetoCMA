@@ -9,32 +9,52 @@ import { Router } from '@angular/router';
   styleUrls: ['./signup.component.css'],
 })
 export class SignupComponent implements OnInit {
-  name: string;
-  email: string;
-  user: string;
-  password: string;
-  confirmPassword: string;
-  birthdate: string;
-  gender: string;
-  role: string;
+  name: string = '';
+  email: string = '';
+  user: string = '';
+  password: string = '';
+  confirmPassword: string = '';
+  birthdate: string = '';
+  gender: string = '';
+  role: string = '';
 
+  showPassword: boolean = false;
+  showConfirmPassword: boolean = false;
   passwordsNoEquals: boolean = false;
   createdAccount: boolean = false;
   allDontFilled: boolean = false;
+  passwordInvalid: boolean = false;
+  backendErrorMessage: string = '';
+
   today: string;
 
   constructor(private service: AuthService, private router: Router) {}
 
   ngOnInit() {
-    this.today = new Date().toISOString().split('T')[0]; // para limitar a data no input
+    this.today = new Date().toISOString().split('T')[0];
+  }
+
+  validatePassword(password: string): boolean {
+    const minLength = /.{8,}/;
+    const hasNumber = /[0-9]/;
+    const hasSpecialChar = /[@#$%^&*!.,;:?~<>_\-+=]/;
+
+    return (
+      minLength.test(password) &&
+      hasNumber.test(password) &&
+      hasSpecialChar.test(password)
+    );
   }
 
   onSubmit(form: NgForm) {
+    this.backendErrorMessage = '';
+
     if (form.invalid) {
-      form.control.markAllAsTouched(); // <<< Isso força os campos a "tocarem"
+      form.control.markAllAsTouched();
       this.allDontFilled = true;
+      this.passwordsNoEquals = false;
       this.createdAccount = false;
-      return; // evita requisição se o formulário for inválido
+      return;
     }
 
     if (this.password !== this.confirmPassword) {
@@ -44,14 +64,16 @@ export class SignupComponent implements OnInit {
       return;
     }
 
-    if (this.role == 'aluno') {
-      this.role = 'A';
-    } else {
-      this.role = 'P';
+    if (!this.validatePassword(this.password)) {
+      this.passwordInvalid = true;
+      this.passwordsNoEquals = false;
+      this.allDontFilled = false;
+      this.createdAccount = false;
+      return;
     }
 
-
-    let nas="2025-06-05T19:45:19.269Z"
+    const papelFormatado = this.role === 'Aluno' ? 'A' : 'P';
+    const nascimentoFormatado = new Date(this.birthdate).toISOString();
 
     this.service
       .signup({
@@ -59,9 +81,9 @@ export class SignupComponent implements OnInit {
         email: this.email,
         senha: this.password,
         usuario: this.user,
-        dataNascimento: nas,
+        dataNascimento: nascimentoFormatado,
         genero: this.gender,
-        papel: this.role,
+        papel: papelFormatado,
       })
       .subscribe({
         next: (response) => {
@@ -69,11 +91,33 @@ export class SignupComponent implements OnInit {
           this.createdAccount = true;
           this.passwordsNoEquals = false;
           this.allDontFilled = false;
-          this.router.navigate(['/login']);
+          this.passwordInvalid = false;
+          this.backendErrorMessage = '';
+
+          // Resetar o formulário e seus estados
+          form.resetForm();
+
+          // Redirecionar após um tempo, se quiser
+          setTimeout(() => {
+            this.router.navigate(['/login']);
+          }, 1500);
         },
+
         error: (error) => {
-          console.error('Signup error:', error);
+          console.log('Erro completo:', error);
+
           this.createdAccount = false;
+
+          // Tratamento de erros vindos do backend
+          if (error.status === 422 && error.error && error.error.message) {
+            this.backendErrorMessage = error.error.message;
+          } else if (error.status >= 500) {
+            this.backendErrorMessage =
+              'Erro interno do servidor. Tente novamente mais tarde.';
+          } else {
+            this.backendErrorMessage =
+              'Erro ao criar a conta. Verifique os dados e tente novamente.';
+          }
         },
       });
   }

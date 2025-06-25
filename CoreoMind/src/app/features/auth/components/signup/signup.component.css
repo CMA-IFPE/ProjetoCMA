@@ -115,6 +115,16 @@ select.ng-invalid.ng-touched {
   margin-top: 4px;
 }
 
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+  text-align: center;
+}
+
 /* Estilo para inputs inválidos e tocados */
 input.ng-invalid.ng-touched {
   border: 1px solid red;

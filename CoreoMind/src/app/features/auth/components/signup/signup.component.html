@@ -33,6 +33,7 @@
   >
     <h1 class="cadastro-title">Cadastro</h1>
 
+    <!-- Nome -->
     <div class="cadastro-field">
       <label for="name">Nome completo:</label>
       <input
@@ -49,6 +50,7 @@
       </div>
     </div>
 
+    <!-- Email -->
     <div class="cadastro-field">
       <label for="email">Email:</label>
       <input
@@ -65,6 +67,7 @@
       </div>
     </div>
 
+    <!-- Nome de usuário -->
     <div class="cadastro-field">
       <label for="user">Nome de usuário:</label>
       <input
@@ -121,7 +124,7 @@
       </div>
     </div>
 
-    <!-- Perfil (Professor ou Aluno) -->
+    <!-- Perfil -->
     <div class="cadastro-field">
       <label for="role">Perfil:</label>
       <select
@@ -140,10 +143,11 @@
       </div>
     </div>
 
-    <div class="cadastro-field">
+    <!-- Senha -->
+    <div class="cadastro-field" style="position: relative">
       <label for="senha">Senha:</label>
       <input
-        type="password"
+        [type]="showPassword ? 'text' : 'password'"
         id="password"
         name="password"
         placeholder="Digite sua Senha"
@@ -151,15 +155,64 @@
         required
         #passwordRef="ngModel"
       />
+
+      <!--Botão de ver senha-->
+      <button
+        type="button"
+        (click)="showPassword = !showPassword"
+        style="
+          position: absolute;
+          right: 10px;
+          top: 30px;
+          background: none;
+          border: none;
+          cursor: pointer;
+        "
+      >
+        <svg
+          *ngIf="!showPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg
+          *ngIf="showPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye-off"
+        >
+          <path
+            d="M17.94 17.94A10.66 10.66 0 0112 20c-7 0-11-8-11-8a21.27 21.27 0 014.09-6.35M1 1l22 22"
+          />
+          <path d="M9.53 9.53a3 3 0 014.24 4.24" />
+        </svg>
+      </button>
+
       <div class="error-msg" *ngIf="passwordRef.invalid && passwordRef.touched">
         A senha é obrigatória.
       </div>
     </div>
 
-    <div class="cadastro-field">
+    <!-- Confirmar senha -->
+    <div class="cadastro-field" style="position: relative">
       <label for="password">Confirmar Senha:</label>
       <input
-        type="confirmPassword"
+        [type]="showConfirmPassword ? 'text' : 'password'"
         id="confirmPassword"
         name="confirmPassword"
         placeholder="Confirme sua Senha"
@@ -167,27 +220,89 @@
         required
         #confirmPasswordRef="ngModel"
       />
+
+      <!--Botão de ver confirmação de senha-->
+      <button
+        type="button"
+        (click)="showConfirmPassword = !showConfirmPassword"
+        style="
+          position: absolute;
+          right: 10px;
+          top: 30px;
+          background: none;
+          border: none;
+          cursor: pointer;
+        "
+      >
+        <svg
+          *ngIf="!showConfirmPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg
+          *ngIf="showConfirmPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye-off"
+        >
+          <path
+            d="M17.94 17.94A10.66 10.66 0 0112 20c-7 0-11-8-11-8a21.27 21.27 0 014.09-6.35M1 1l22 22"
+          />
+          <path d="M9.53 9.53a3 3 0 014.24 4.24" />
+        </svg>
+      </button>
       <div
         class="error-msg"
         *ngIf="confirmPasswordRef.invalid && confirmPasswordRef.touched"
       >
-        A confirmacao de senha é obrigatória.
+        A confirmação de senha é obrigatória.
+      </div>
+
+      <div
+        class="error-msg"
+        *ngIf="confirmPasswordRef.invalid && confirmPasswordRef.touched"
+      >
+        A confirmação de senha é obrigatória.
       </div>
     </div>
 
+    <!-- Mensagens de erro -->
     <div class="d-flex flex-column align-items-center">
       <div class="alert alert-danger" *ngIf="passwordsNoEquals">
-        As Senhas não são iguais.
+        As senhas não são iguais.
       </div>
-    </div>
 
-    <div class="d-flex flex-column align-items-center">
       <div class="alert alert-danger" *ngIf="allDontFilled">
         Preencha todos os campos acima.
       </div>
-    </div>
 
-    <div class="d-flex flex-column align-items-center">
+      <div class="alert alert-danger" *ngIf="passwordInvalid">
+        A senha deve ter no mínimo 8 caracteres, 1 número e 1 caractere
+        especial.
+      </div>
+
+      <!-- Mensagem de erro vinda do backend -->
+      <div class="alert alert-danger" *ngIf="backendErrorMessage">
+        {{ backendErrorMessage }}
+      </div>
+
+      <!-- Mensagem de sucesso -->
       <div class="alert alert-success" *ngIf="createdAccount">
         Conta criada com sucesso.
       </div>

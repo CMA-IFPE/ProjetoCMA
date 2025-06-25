@@ -10,7 +10,7 @@ import { delay } from 'rxjs/operators';
   styleUrls: ['./login.component.css'],
 })
 export class LoginComponent implements OnInit {
-  email: string = '';
+  username: string = '';
   password: string = '';
   loginError: boolean = false;
   isLoading: boolean = false;
@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit {
 
     this.isLoading = true;
 
-    this.service.login(this.email, this.password).subscribe({
+    this.service.login(this.username, this.password).subscribe({
       next: () => {
         this.loginError = false;
         this.isLoading = false;
