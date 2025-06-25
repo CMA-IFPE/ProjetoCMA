@@ -108,9 +108,19 @@ export class SignupComponent implements OnInit {
 
           this.createdAccount = false;
 
-          // Tratamento de erros vindos do backend
           if (error.status === 422 && error.error && error.error.message) {
-            this.backendErrorMessage = error.error.message;
+            const msg = error.error.message.toLowerCase();
+
+            if (msg.includes('email já cadastrado')) {
+              this.backendErrorMessage = 'Este e-mail já está em uso.';
+            } else if (
+              msg.includes('usuario já cadastrado') ||
+              msg.includes('nome de usuário já cadastrado')
+            ) {
+              this.backendErrorMessage = 'Este nome de usuário já está em uso.';
+            } else {
+              this.backendErrorMessage = error.error.message;
+            }
           } else if (error.status >= 500) {
             this.backendErrorMessage =
               'Erro interno do servidor. Tente novamente mais tarde.';
