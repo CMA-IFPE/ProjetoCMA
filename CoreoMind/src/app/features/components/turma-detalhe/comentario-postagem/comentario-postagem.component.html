@@ -1,0 +1,22 @@
+<!-- Comentários existentes -->
+<div *ngFor="let comentario of comentarios" class="border-top pt-2">
+  <strong>{{ comentario.autor }}:</strong> {{ comentario.texto }}
+</div>
+
+<!-- Novo comentário -->
+<div class="mt-2">
+  <input
+    type="text"
+    [(ngModel)]="novoComentario"
+    [ngModelOptions]="{standalone: true}"
+    class="form-control"
+    placeholder="Escreva um comentário..."
+  />
+  <button
+    class="btn btn-sm btn-primary mt-2"
+    (click)="comentar()"
+    [disabled]="!novoComentario"
+  >
+    Comentar
+  </button>
+</div>

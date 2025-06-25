@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h3>{{ turma.nome }}</h3>
+  <small>Professor: {{ turma.professor }}</small>
+
+  <!-- Botão de sair da turma -->
+  <div *ngIf="isAluno" class="mt-2">
+    <button class="btn btn-outline-danger btn-sm" (click)="sairDaTurma()">
+      Sair da turma
+    </button>
+  </div>
+
+  <hr />
+
+  <!-- TABS -->
+  <ul class="nav nav-tabs mt-4">
+    <li class="nav-item" (click)="abaAtiva = 'mural'">
+      <a class="nav-link" [class.active]="abaAtiva === 'mural'">Mural</a>
+    </li>
+    <li class="nav-item" (click)="abaAtiva = 'alunos'">
+      <a class="nav-link" [class.active]="abaAtiva === 'alunos'">Alunos</a>
+    </li>
+    <li class="nav-item" (click)="abaAtiva = 'atividades'">
+      <a class="nav-link" [class.active]="abaAtiva === 'atividades'">Atividades</a>
+    </li>
+  </ul>
+
+  <div class="tab-content mt-3">
+    <ng-container [ngSwitch]="abaAtiva">
+      <app-mural-postagens
+        *ngSwitchCase="'mural'"
+        [turmaId]="turmaId"
+        [isAluno]="isAluno"
+        [isProfessor]="isProfessor">
+      </app-mural-postagens>
+
+      <app-alunos-tab
+        *ngSwitchCase="'alunos'"
+        [turmaId]="turmaId"
+      ></app-alunos-tab>
+    </ng-container>
+  </div>
+</div>

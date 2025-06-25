@@ -15,9 +15,14 @@ import { HomeComponent } from './features/components/home/home.component';
 import { LobbyComponent } from './features/components/lobby/lobby.component';
 import { TokenInterceptor } from './features/auth/services/interceptors/token.interceptor';
 import { EntrarTurmaComponent } from './features/components/entrar-turma/entrar-turma.component';
+import { TurmaDetalheComponent } from './features/components/turma-detalhe/turma-detalhe/turma-detalhe.component';
+import { AlunosTabComponent } from './features/components/turma-detalhe/alunos-tab/alunos-tab.component';
+import { AtividadesTabComponent } from './features/components/turma-detalhe/atividades-tab/atividades-tab.component';
+import { MuralPostagensComponent } from './features/components/turma-detalhe/mural-postagens/mural-postagens.component';
+import { ComentarioPostagemComponent } from './features/components/turma-detalhe/comentario-postagem/comentario-postagem.component';
 
 @NgModule({
-  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent, EntrarTurmaComponent],
+  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent, EntrarTurmaComponent, TurmaDetalheComponent, AlunosTabComponent, AtividadesTabComponent, MuralPostagensComponent, ComentarioPostagemComponent],
   imports: [
     BrowserModule,
     HttpClientModule,

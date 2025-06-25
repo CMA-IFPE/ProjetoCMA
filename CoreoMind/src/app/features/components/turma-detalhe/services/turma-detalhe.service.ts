@@ -1,0 +1,32 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+
+import { environment } from 'src/environments/environment.dev';
+import { Observable } from 'rxjs';
+import { PostagemPage } from '../interfaces/postagem-page.interface';
+import { AlunoPage } from '../interfaces/aluno-page.interface';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class TurmaDetalheService {
+  public urlBase = environment.urlBase;
+
+  constructor(private http: HttpClient) {}
+
+  getPostagens(turmaId: number, pagina = 0): Observable<PostagemPage> {
+    return this.http.get<PostagemPage>(`${this.urlBase}/api/v1/postar/turma/${turmaId}?pagina=${pagina}&linhas=6&ordenarPor=nome&ordem=DESC`);
+  }
+
+  comentarPostagem(postagemId: number, texto: string): Observable<any> {
+    return this.http.post(`${this.urlBase}/api/v1/postar/${postagemId}/comentar`, { texto });
+  }
+
+  publicarPostagem(turmaId: number, data: { titulo: string; conteudo: string }): Observable<any> {
+    return this.http.post(`${this.urlBase}/api/v1/postar/turma/${turmaId}`, data);
+  }
+
+  getAlunosDaTurma(turmaId: number, pagina = 0, linhas = 10) {
+    return this.http.get<AlunoPage>(`${this.urlBase}/api/v1/turma/${turmaId}/alunos?pagina=${pagina}&linhas=${linhas}&ordarPor=nome&ordem=ASC`);
+  }
+}
