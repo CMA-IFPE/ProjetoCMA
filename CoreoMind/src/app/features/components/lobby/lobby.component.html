@@ -133,7 +133,11 @@
 
   <div class="row">
     <div class="col-md-4" *ngFor="let turma of turmas">
-      <div class="card turma-card shadow-sm mb-4 position-relative">
+      <div
+        class="card turma-card shadow-sm mb-4 position-relative"
+        (click)="irParaDetalhes(turma.codigo)"
+        style="cursor: pointer"
+      >
         <div
           class="turma-card-header text-white d-flex justify-content-between align-items-start"
           style="background-color: #007bff"
@@ -147,7 +151,9 @@
           <div class="position-relative ms-2" *ngIf="isProfessor">
             <button
               class="btn btn-sm btn-light text-dark p-1"
-              (click)="alternarMenu(turma.codigo, $event)"
+              (click)="
+                alternarMenu(turma.codigo, $event); $event.stopPropagation()
+              "
               style="
                 line-height: 1;
                 height: 30px;
@@ -181,28 +187,32 @@
             >
               <button
                 class="dropdown-item"
-                (click)="copiarCodigo(turma.codigo)"
+                (click)="copiarCodigo(turma.codigo); $event.stopPropagation()"
               >
                 Copiar código da turma
               </button>
               <button
                 class="dropdown-item"
-                (click)="copiarLinkConvite(turma.codigo)"
+                (click)="
+                  copiarLinkConvite(turma.codigo); $event.stopPropagation()
+                "
               >
                 Copiar link de convite
               </button>
               <button
                 class="dropdown-item"
-                (click)="abrirModalAdicionarAluno(turma.codigo)"
+                (click)="
+                  abrirModalAdicionarAluno(turma.codigo);
+                  $event.stopPropagation()
+                "
               >
                 Adicionar aluno manualmente
               </button>
             </div>
           </div>
-
-          <div class="card-body">
-            <!-- Conteúdo da turma (pode colocar mais coisas aqui depois) -->
-          </div>
+        </div>
+        <div class="card-body">
+          <!-- Conteúdo da turma (pode colocar mais coisas aqui depois) -->
         </div>
       </div>
     </div>
@@ -213,7 +223,11 @@
       <button
         class="btn btn-outline-primary btn-sm"
         [disabled]="paginaAtual === 0"
-        (click)="isProfessor ? carregarTurmasProfessor(paginaAtual - 1) : carregarTurmasAluno(paginaAtual - 1)"
+        (click)="
+          isProfessor
+            ? carregarTurmasProfessor(paginaAtual - 1)
+            : carregarTurmasAluno(paginaAtual - 1)
+        "
       >
         Página anterior
       </button>
@@ -221,7 +235,11 @@
       <button
         class="btn btn-outline-primary btn-sm"
         [disabled]="paginaAtual >= totalPaginas - 1"
-        (click)="isProfessor ? carregarTurmasProfessor(paginaAtual + 1) : carregarTurmasAluno(paginaAtual + 1) "
+        (click)="
+          isProfessor
+            ? carregarTurmasProfessor(paginaAtual + 1)
+            : carregarTurmasAluno(paginaAtual + 1)
+        "
       >
         Próxima página
       </button>

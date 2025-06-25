@@ -6,6 +6,7 @@ import * as bootstrap from 'bootstrap';
 import { TurmaResponse } from '../interfaces/turma-response.interface';
 
 import { NgForm } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-lobby',
@@ -47,7 +48,8 @@ export class LobbyComponent {
 
   constructor(
     private authService: AuthService,
-    private lobbyService: LobbyService
+    private lobbyService: LobbyService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -60,6 +62,10 @@ export class LobbyComponent {
       this.role = 'aluno';
       this.carregarTurmasAluno();
     }
+  }
+
+  irParaDetalhes(codigoTurma: number) {
+    this.router.navigate(['/client/turma', codigoTurma]);
   }
 
   carregarTurmasProfessor(pagina: number = 0) {

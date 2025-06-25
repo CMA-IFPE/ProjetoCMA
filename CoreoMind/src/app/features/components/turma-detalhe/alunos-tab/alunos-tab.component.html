@@ -1,0 +1,29 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Alunos da turma</h5>
+
+    <ul class="list-group">
+      <li class="list-group-item" *ngFor="let aluno of alunos">
+        {{ aluno.nome }}
+      </li>
+    </ul>
+
+    <div *ngIf="totalPaginas > 1" class="d-flex justify-content-center gap-2 mt-3">
+      <button
+        class="btn btn-outline-primary btn-sm"
+        [disabled]="paginaAtual === 0"
+        (click)="mudarPagina(-1)"
+      >
+        Página anterior
+      </button>
+
+      <button
+        class="btn btn-outline-primary btn-sm"
+        [disabled]="paginaAtual >= totalPaginas - 1"
+        (click)="mudarPagina(1)"
+      >
+        Próxima página
+      </button>
+    </div>
+  </div>
+</div>

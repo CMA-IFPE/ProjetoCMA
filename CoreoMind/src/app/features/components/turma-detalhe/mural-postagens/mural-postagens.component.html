@@ -1,0 +1,74 @@
+<!-- FORMULÁRIO DE NOVA POSTAGEM (apenas professor) -->
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Nova postagem</h5>
+
+    <div class="mb-3">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Título"
+        [(ngModel)]="novaPostagem.titulo"
+        [ngModelOptions]="{ standalone: true }"
+      />
+    </div>
+    <div class="mb-3">
+      <textarea
+        class="form-control"
+        placeholder="Conteúdo"
+        rows="4"
+        [(ngModel)]="novaPostagem.conteudo"
+        [ngModelOptions]="{ standalone: true }"
+      ></textarea>
+    </div>
+    <button
+      class="btn btn-primary"
+      (click)="publicarPostagem()"
+      [disabled]="!novaPostagem.titulo || !novaPostagem.conteudo"
+    >
+      Publicar
+    </button>
+  </div>
+</div>
+
+<!-- MURAL DE POSTAGENS -->
+<div *ngFor="let postagem of postagens" class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">{{ postagem.titulo }}</h5>
+    <p class="card-text">{{ postagem.conteudo }}</p>
+    <div class="text-muted mb-2">
+      Postado por {{ postagem.autor }} em {{ postagem.data }} {{ postagem.hora }}
+    </div>
+
+    <!-- Comentários da postagem -->
+    <div *ngFor="let comentario of postagem.comentarios" class="border-top pt-2">
+      <strong>{{ comentario.autor }}:</strong> {{ comentario.texto }}
+    </div>
+
+    <!-- Novo comentário -->
+    <app-comentario-postagem
+      [postagemId]="postagem.id"
+      [comentarios]="postagem.comentarios">
+    </app-comentario-postagem>
+  </div>
+</div>
+
+<!-- Paginação -->
+<div *ngIf="totalPaginas > 1" class="d-flex justify-content-center gap-2 mt-3 mb-4">
+  <button
+    class="btn btn-outline-primary btn-sm"
+    [disabled]="paginaAtual === 0"
+    (click)="mudarPagina(-1)"
+  >
+    Página anterior
+  </button>
+
+  <button
+    class="btn btn-outline-primary btn-sm"
+    [disabled]="paginaAtual >= totalPaginas - 1"
+    (click)="mudarPagina(1)"
+  >
+    Próxima página
+  </button>
+</div>
+

@@ -15,6 +15,7 @@ import { DidacticsComponent } from './features/choreographies/components/didacti
 
 import { authGuard } from './features/auth/services/guards/auth.guard';
 import { EntrarTurmaComponent } from './features/components/entrar-turma/entrar-turma.component';
+import { TurmaDetalheComponent } from './features/components/turma-detalhe/turma-detalhe/turma-detalhe.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -34,6 +35,7 @@ const routes: Routes = [
       { path: 'didatica', component: DidacticsComponent },
       { path: 'lobby', component: LobbyComponent },
       { path: 'entrar-turma/:id', component: EntrarTurmaComponent },
+      { path: 'turma/:codigo', component: TurmaDetalheComponent },
       { path: '', redirectTo: '/client/lobby', pathMatch: 'full' },
     ],
   },
