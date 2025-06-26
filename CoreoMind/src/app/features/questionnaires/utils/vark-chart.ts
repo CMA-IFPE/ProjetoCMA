@@ -13,7 +13,7 @@ export function renderVarkChart(
   return new Chart(ctx, {
     type: 'doughnut',
     data: {
-      labels: ['Visual', 'Auditivo', 'Sinestésico', 'Leitura e Escrita'],
+      labels: ['Visual', 'Auditivo', 'Cinestesico', 'Leitura e Escrita'],
       datasets: [
         {
           data: [

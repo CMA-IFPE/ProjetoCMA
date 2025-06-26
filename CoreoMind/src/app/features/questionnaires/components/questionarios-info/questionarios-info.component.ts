@@ -5,11 +5,13 @@ import { QuestionnairesService } from '../../services/questionnaires.service';
 import { ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { estilosVarkInfo } from '../../utils/vark-info';
 import { renderVarkChart } from '../../utils/vark-chart';
 
-import { estilosHonneyInfo } from './../../utils/honney-info';
 import { renderHonneyChart } from '../../utils/honney-chart';
+
+import { estilosVarkInfo as estilosVarkInfoBase } from '../../utils/vark-info';
+import { estilosHonneyInfo as estilosHonneyInfoBase } from './../../utils/honney-info';
+import { completarCombinacoes } from './../../utils/completar-combinacoes';
 
 @Component({
   selector: 'app-questionarios-info',
@@ -25,8 +27,8 @@ export class QuestionariosInfoComponent implements OnInit {
   estiloHonneyNome = '';
   infoSelecionado = '';
 
-  readonly estilosVarkInfo = estilosVarkInfo;
-  readonly estilosHonneyInfo = estilosHonneyInfo;
+  readonly estilosVarkInfo = completarCombinacoes(estilosVarkInfoBase);
+  readonly estilosHonneyInfo = completarCombinacoes(estilosHonneyInfoBase);
 
   @ViewChild('varkMiniChart') varkMiniChart!: ElementRef<HTMLCanvasElement>;
   varkMiniChartInstance: any;
@@ -56,9 +58,9 @@ export class QuestionariosInfoComponent implements OnInit {
         visual: res.questVack.visual ?? res.questVack.visuak, // fallback
       };
       this.varkDados = {
-        visual: res.questVack.visual,
+        visual: res.questVack.Visual,
         auditivo: res.questVack.auditivo,
-        cinestesico: res.questVack.cinestesico,
+        cinestesico: res.questVack.Cinestesico,
         leituraEscrita: res.questVack.leituraEscrita,
       };
 
@@ -105,6 +107,7 @@ export class QuestionariosInfoComponent implements OnInit {
       return estilosEmpatados[0];
     } else if (estilosEmpatados.length >= 2 && estilosEmpatados.length <= 3) {
       const chaveComposta = estilosEmpatados.sort().join('-');
+      console.log(chaveComposta);
       return estilosInfo[chaveComposta] ? chaveComposta : 'Multimodal';
     } else {
       return 'Multimodal';
