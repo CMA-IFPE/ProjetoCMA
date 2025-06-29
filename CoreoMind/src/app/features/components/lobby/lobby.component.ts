@@ -64,8 +64,10 @@ export class LobbyComponent {
     }
   }
 
-  irParaDetalhes(codigoTurma: number) {
-    this.router.navigate(['/client/turma', codigoTurma]);
+  irParaDetalhes(turma: TurmaResponse) {
+    this.router.navigate(['/client/turma', turma.codigo], {
+      state: { nome: turma.nome, professor: turma.professor },
+    });
   }
 
   carregarTurmasProfessor(pagina: number = 0) {

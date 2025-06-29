@@ -15,7 +15,9 @@ export class TurmaDetalheService {
   constructor(private http: HttpClient) {}
 
   getPostagens(turmaId: number, pagina = 0): Observable<PostagemPage> {
-    return this.http.get<PostagemPage>(`${this.urlBase}/api/v1/postar/turma/${turmaId}?pagina=${pagina}&linhas=6&ordenarPor=nome&ordem=DESC`);
+    return this.http.get<PostagemPage>(
+      `${this.urlBase}/api/v1/postar/turma/${turmaId}?pagina=${pagina}&linhas=6&ordarPor=datapublicacao&ordem=DESC`
+    );
   }
 
   comentarPostagem(postagemId: number, texto: string): Observable<any> {

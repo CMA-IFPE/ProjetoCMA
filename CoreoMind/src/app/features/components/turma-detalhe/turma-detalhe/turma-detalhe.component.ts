@@ -29,11 +29,19 @@ export class TurmaDetalheComponent implements OnInit {
       this.role = 'aluno';
     }
 
-    this.route.paramMap.subscribe((params) => {
-      this.turmaId = Number(params.get('codigo'));
-      // Opcional: buscar detalhes da turma
-      // this.carregarTurma();
-    });
+   this.route.paramMap.subscribe((params) => {
+     this.turmaId = Number(params.get('codigo'));
+
+     // Pegando os dados passados via router state
+     const navigation = history.state;
+     if (navigation.nome && navigation.professor) {
+       this.turma.nome = navigation.nome;
+       this.turma.professor = navigation.professor;
+     } else {
+       // Fallback: fazer requisição se não tiver os dados
+       // this.carregarTurma();
+     }
+   });
   }
 
   get isAluno(): boolean {
