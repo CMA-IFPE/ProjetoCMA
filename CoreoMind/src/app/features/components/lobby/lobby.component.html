@@ -115,7 +115,10 @@
 </div>
 
 <!-- MENSAGEM PARA ESTUDANTE -->
-<p *ngIf="isAluno" class="lobby-student">
+<p
+  class="lobby-student"
+  *ngIf="isAluno && (!questVarkRespondido || !questHonneyRespondido)"
+>
   Bem-vindo(a)! Responda aos questionários para descobrir seu estilo de
   aprendizagem e melhorar sua jornada de estudos.
 </p>
@@ -127,8 +130,14 @@
   </button>
 </div>
 
+<div class="d-flex justify-content-center mt-5" *ngIf="carregando">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Carregando...</span>
+  </div>
+</div>
+
 <!-- LISTA DE COREOGRAFIAS / TURMAS -->
-<div class="turmas-lista mx-3">
+<div class="turmas-lista mx-3" *ngIf="!carregando">
   <h5>Suas turmas</h5>
 
   <div class="row">

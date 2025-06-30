@@ -44,4 +44,8 @@ export class LobbyService {
       nome,
     });
   }
+
+  getQuestionarios(): Observable<any> {
+    return this.http.get<any>(`${this.urlBase}/api/v1/questionario/`);
+  }
 }

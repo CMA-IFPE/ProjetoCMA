@@ -22,6 +22,9 @@ export class LobbyComponent {
   paginaAtual = 0;
   totalPaginas = 1;
   mensagemErroCriarTurma = '';
+  questVarkRespondido = false;
+  questHonneyRespondido = false;
+  carregando = false;
 
   turmas: TurmaResponse[] = [];
 
@@ -55,13 +58,28 @@ export class LobbyComponent {
   ngOnInit(): void {
     const roles = this.authService.getRoles();
 
+    this.carregando = true;
+
     if (roles.includes('professor')) {
       this.role = 'professor';
       this.carregarTurmasProfessor(); // busca real
     } else if (roles.includes('aluno')) {
       this.role = 'aluno';
       this.carregarTurmasAluno();
+      this.carregarStatusQuestionarios();
     }
+  }
+
+  carregarStatusQuestionarios() {
+    this.lobbyService.getQuestionarios().subscribe({
+      next: (res) => {
+        this.questVarkRespondido = res.questVack.respondido;
+        this.questHonneyRespondido = res.questHonney.respondido;
+      },
+      error: (err) => {
+        console.error('Erro ao buscar status dos questionários:', err);
+      },
+    });
   }
 
   irParaDetalhes(turma: TurmaResponse) {
@@ -80,6 +98,9 @@ export class LobbyComponent {
       error: (err) => {
         console.error('Erro ao buscar turmas do professor:', err);
       },
+      complete: () => {
+        this.carregando = false;
+      },
     });
   }
 
@@ -92,6 +113,9 @@ export class LobbyComponent {
       },
       error: (err) => {
         console.error('Erro ao buscar turmas do aluno:', err);
+      },
+      complete: () => {
+        this.carregando = false;
       },
     });
   }
