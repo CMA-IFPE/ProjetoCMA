@@ -1,14 +1,40 @@
 <div class="card shadow-sm mb-4">
   <div class="card-body">
-    <h5 class="card-title">Alunos da turma</h5>
+    <h5 class="card-title">Colegas de turma</h5>
+    <p class="text-muted mb-3">{{ totalAlunos }} estudante{{ totalAlunos !== 1 ? 's' : '' }}</p>
 
-    <ul class="list-group">
-      <li class="list-group-item" *ngFor="let aluno of alunos">
-        {{ aluno.nome }}
-      </li>
-    </ul>
+    <div class="list-group">
+      <div
+        class="list-group-item d-flex align-items-center"
+        *ngFor="let aluno of alunos"
+      >
+        <div
+          class="rounded-circle d-flex align-items-center justify-content-center me-3"
+          [style.backgroundColor]="gerarCor(aluno.nome)"
+          style="width: 40px; height: 40px; color: white; font-weight: bold;"
+        >
+          {{ aluno.nome.charAt(0).toUpperCase() }}
+        </div>
+          <div class="d-flex justify-content-between align-items-center flex-grow-1">
+            <span>{{ aluno.nome }}</span>
+            <button
+              *ngIf="isProfessor"
+              class="btn btn-sm btn-outline-danger"
+              (click)="abrirModalExpulsao(aluno)"
+            >
+              <i class="bi bi-x-circle"></i>
+              Expulsar
+            </button>
+          </div>
+      </div>
 
-    <div *ngIf="totalPaginas > 1" class="d-flex justify-content-center gap-2 mt-3">
+    </div>
+
+    <!-- Paginação -->
+    <div
+      *ngIf="totalPaginas > 1"
+      class="d-flex justify-content-center gap-2 mt-4"
+    >
       <button
         class="btn btn-outline-primary btn-sm"
         [disabled]="paginaAtual === 0"
@@ -24,6 +50,48 @@
       >
         Próxima página
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO DE EXPULSÃO -->
+<div
+  class="modal fade"
+  id="modalConfirmarExpulsao"
+  tabindex="-1"
+  aria-labelledby="modalConfirmarExpulsaoLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalConfirmarExpulsaoLabel">Confirmar expulsão</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fechar"
+        ></button>
+      </div>
+      <div class="modal-body">
+        Tem certeza que deseja expulsar <strong>{{ alunoParaExpulsar?.nome }}</strong> da turma?
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="confirmarExpulsao()"
+        >
+          Expulsar
+        </button>
+      </div>
     </div>
   </div>
 </div>

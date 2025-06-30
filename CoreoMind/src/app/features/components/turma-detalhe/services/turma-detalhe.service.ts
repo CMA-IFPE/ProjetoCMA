@@ -21,14 +21,32 @@ export class TurmaDetalheService {
   }
 
   comentarPostagem(postagemId: number, texto: string): Observable<any> {
-    return this.http.post(`${this.urlBase}/api/v1/postar/${postagemId}/comentar`, { texto });
+    return this.http.post(
+      `${this.urlBase}/api/v1/postar/${postagemId}/comentar`,
+      { texto }
+    );
   }
 
-  publicarPostagem(turmaId: number, data: { titulo: string; conteudo: string }): Observable<any> {
-    return this.http.post(`${this.urlBase}/api/v1/postar/turma/${turmaId}`, data);
+  publicarPostagem(
+    turmaId: number,
+    data: { titulo: string; conteudo: string }
+  ): Observable<any> {
+    return this.http.post(
+      `${this.urlBase}/api/v1/postar/turma/${turmaId}`,
+      data
+    );
   }
 
   getAlunosDaTurma(turmaId: number, pagina = 0, linhas = 10) {
-    return this.http.get<AlunoPage>(`${this.urlBase}/api/v1/turma/${turmaId}/alunos?pagina=${pagina}&linhas=${linhas}&ordarPor=nome&ordem=ASC`);
+    return this.http.get<AlunoPage>(
+      `${this.urlBase}/api/v1/turma/${turmaId}/alunos?pagina=${pagina}&linhas=${linhas}&ordarPor=nome&ordem=ASC`
+    );
+  }
+
+  expulsarAluno(turmaId: number, alunoId: number) {
+    return this.http.post(
+      `${this.urlBase}/api/v1/turma/${turmaId}/expulsar/${alunoId}`,
+      {}
+    );
   }
 }
