@@ -39,6 +39,30 @@ export class QuestionariosInfoComponent implements OnInit {
   honneyDados = { pragmatico: 0, teorico: 0, ativo: 0, reflexivo: 0 };
   varkDados = { visual: 0, auditivo: 0, cinestesico: 0, leituraEscrita: 0 };
 
+  private mapaAcentosHonney: { [key: string]: string } = {
+    Ativo: 'Ativo',
+    Teorico: 'Teórico',
+    Pragmatico: 'Pragmático',
+    Reflexivo: 'Reflexivo',
+  };
+
+  private mapaAcentosVark: { [key: string]: string } = {
+    Visual: 'Visual',
+    Auditivo: 'Auditivo',
+    'Leitura e Escrita': 'Leitura e Escrita',
+    Cinestesico: 'Cinestésico',
+  };
+
+  formatarNomeEstiloHonney(estilo: string): string {
+    const partes = estilo.split('-');
+    return partes.map((p) => this.mapaAcentosHonney[p] || p).join('-');
+  }
+
+  formatarNomeEstiloVark(estilo: string): string {
+    const partes = estilo.split('-');
+    return partes.map((p) => this.mapaAcentosVark[p] || p).join(' - ');
+  }
+
   constructor(
     private questionarioService: QuestionnairesService,
     private router: Router

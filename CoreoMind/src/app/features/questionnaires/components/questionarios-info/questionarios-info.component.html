@@ -71,7 +71,7 @@
     <!-- Modal de Estilo VARK -->
   <div class="modal-overlay" *ngIf="mostrarModalVark">
     <div class="modal-conteudo">
-      <h3>Seu Estilo VARK: {{ estiloVarkNome }}</h3>
+      <h3>Seu Estilo VARK: {{ formatarNomeEstiloVark(estiloVarkNome) }}</h3>
        <p>
         {{
           estilosVarkInfo[estiloVarkNome] ||
@@ -85,7 +85,7 @@
    <!-- Modal de Estilo Honney Alonso -->
   <div class="modal-overlay" *ngIf="mostrarModalHonney">
     <div class="modal-conteudo">
-      <h3>Seu Estilo Honey-Alonso: {{ estiloHonneyNome }}</h3>
+      <h3>Seu Estilo Honey-Alonso: {{ formatarNomeEstiloHonney(estiloHonneyNome) }}</h3>
       <p>
         {{ estilosHonneyInfo[estiloHonneyNome] || 'Informações não disponíveis.' }}
       </p>
