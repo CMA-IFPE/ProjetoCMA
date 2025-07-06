@@ -8,9 +8,38 @@
       <p class="mb-0 text-muted">Professor: <strong>{{ turma.professor }}</strong></p>
     </div>
 
-    <div *ngIf="isAluno" class="mt-3 mt-md-0">
-      <button class="btn btn-outline-danger btn-sm" (click)="sairDaTurma()">
+    <div class="mt-3 mt-md-0">
+     <button class="btn btn-outline-danger btn-sm" (click)="abrirModalConfirmacao()">
         <i class="bi bi-box-arrow-right me-1"></i> Sair da turma
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="mostrarConfirmacaoSaida">
+  <div class="modal-conteudo">
+    <h5>Confirme a saída da turma</h5>
+    <p>Digite sua senha para confirmar:</p>
+
+    <input
+      type="password"
+      class="form-control mb-2"
+      [(ngModel)]="senhaConfirmacao"
+      placeholder="Sua senha"
+    />
+
+    <div *ngIf="erroSaida" class="text-danger mb-2">{{ erroSaida }}</div>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-secondary me-2" (click)="fecharModalConfirmacao()">
+        Cancelar
+      </button>
+      <button
+        class="btn btn-danger"
+        [disabled]="processandoSaida || !senhaConfirmacao"
+        (click)="confirmarSaidaDaTurma()"
+      >
+        Confirmar
       </button>
     </div>
   </div>

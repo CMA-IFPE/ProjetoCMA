@@ -49,4 +49,14 @@ export class TurmaDetalheService {
       {}
     );
   }
+
+  sairDaTurma(turmaId: number, senha: string) {
+    return this.http.request(
+      'DELETE',
+      `${this.urlBase}/api/v1/turma/${turmaId}/sair`,
+      {
+        body: senha,
+      }
+    );
+  }
 }
