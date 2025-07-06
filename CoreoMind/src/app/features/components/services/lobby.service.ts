@@ -48,4 +48,14 @@ export class LobbyService {
   getQuestionarios(): Observable<any> {
     return this.http.get<any>(`${this.urlBase}/api/v1/questionario/`);
   }
+
+  excluirTurma(turmaId: number, senha: string) {
+    return this.http.request(
+      'DELETE',
+      `${this.urlBase}/api/v1/turma/${turmaId}`,
+      {
+        body: senha,
+      }
+    );
+  }
 }

@@ -217,6 +217,15 @@
               >
                 Adicionar aluno manualmente
               </button>
+              <button
+                class="dropdown-item"
+                (click)="
+                  abrirModalExcluirTurma(turma.codigo);
+                  $event.stopPropagation()
+                "
+              >
+                Excluir turma
+              </button>
             </div>
           </div>
         </div>
@@ -319,6 +328,35 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="mostrarConfirmacaoExclusao">
+  <div class="modal-conteudo">
+    <h5>Confirme a saída da turma</h5>
+    <p>Digite sua senha para confirmar:</p>
+
+    <input
+      type="password"
+      class="form-control mb-2"
+      [(ngModel)]="senhaConfirmacao"
+      placeholder="Sua senha"
+    />
+
+    <div *ngIf="erroExclusao" class="text-danger mb-2">{{ erroExclusao }}</div>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-secondary me-2" (click)="fecharModalExcluirTurma()">
+        Cancelar
+      </button>
+      <button
+        class="btn btn-danger"
+        [disabled]="processandoExclusao || !senhaConfirmacao"
+        (click)="confirmarExclusaoDaTurma()"
+      >
+        Confirmar
+      </button>
     </div>
   </div>
 </div>

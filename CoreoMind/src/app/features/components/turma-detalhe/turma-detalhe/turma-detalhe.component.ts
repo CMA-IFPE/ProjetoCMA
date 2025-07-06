@@ -81,8 +81,6 @@ export class TurmaDetalheComponent implements OnInit {
     this.processandoSaida = true;
     this.erroSaida = '';
 
-    console.log(this.senhaConfirmacao);
-
     this.turmaService
       .sairDaTurma(this.turmaId, this.senhaConfirmacao)
       .subscribe({

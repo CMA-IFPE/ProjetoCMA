@@ -32,6 +32,12 @@ export class LobbyComponent {
   dropdownTop: number = 0;
   dropdownLeft: number = 0;
 
+  mostrarConfirmacaoExclusao = false;
+  senhaConfirmacao = '';
+  processandoExclusao = false;
+  erroExclusao = '';
+  turmaIdParaExcluir: number | null = null;
+
   @ViewChild('dropdownRef', { read: ElementRef }) dropdownRef!: ElementRef;
 
   alternarMenu(turmaId: number, event?: MouseEvent) {
@@ -242,5 +248,47 @@ export class LobbyComponent {
   abrirModalAdicionarAluno(turmaId: number) {
     console.log('Abrindo modal para adicionar aluno à turma:', turmaId);
     // Lógica futura para abrir modal ou componente
+  }
+
+  abrirModalExcluirTurma(turmaId: number) {
+    this.turmaIdParaExcluir = turmaId;
+    this.senhaConfirmacao = '';
+    this.erroExclusao = '';
+    this.mostrarConfirmacaoExclusao = true;
+  }
+
+  fecharModalExcluirTurma() {
+    this.mostrarConfirmacaoExclusao = false;
+    this.turmaIdParaExcluir = null;
+  }
+
+  confirmarExclusaoDaTurma() {
+    if (!this.senhaConfirmacao.trim()) {
+      this.erroExclusao = 'A senha é obrigatória.';
+      return;
+    }
+
+    if (!this.turmaIdParaExcluir) {
+      this.erroExclusao = 'Erro interno: turma não selecionada.';
+      return;
+    }
+
+    this.processandoExclusao = true;
+    this.erroExclusao = '';
+
+    this.lobbyService
+      .excluirTurma(this.turmaIdParaExcluir, this.senhaConfirmacao)
+      .subscribe({
+        next: () => {
+          alert('Turma excluída com sucesso.');
+          this.fecharModalExcluirTurma();
+          this.carregarTurmasProfessor();
+        },
+        error: (err) => {
+          console.error(err);
+          this.erroExclusao = 'Senha incorreta ou erro ao excluir a turma.';
+          this.processandoExclusao = false;
+        },
+      });
   }
 }
