@@ -84,7 +84,7 @@ public class UsuarioService {
 					.orElseThrow(() -> new AusenciaDeDadosException("houve um problema interno"));
 		else
 			throw new CadastroNedadoException(
-					"A variavel papel deve ser preenchida com P para representar um Professor e U para representar um Aluno");
+					"A variavel papel deve ser preenchida com P para representar um Professor e A para representar um Aluno");
 
 		papel.addUsuario(entidadeUsuario);
 
@@ -134,7 +134,7 @@ public class UsuarioService {
 	public LoginResponse gerarToken(Usuario usuario) {
 
 		Instant now = Instant.now();
-		Long expiresIn = 300L;
+		Long expiresIn = 3000L;
 
 		var scopes = usuario.getPapeis().stream().map(papel -> papel.toString()).collect(Collectors.joining(" "));
 

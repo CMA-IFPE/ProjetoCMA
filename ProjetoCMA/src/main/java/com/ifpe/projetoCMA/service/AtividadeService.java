@@ -40,7 +40,7 @@ public class AtividadeService {
 		if (coreoID == null)
 			throw new CamposBrancosOuNulosException("Id da coreografia se encontra nulo");
 
-		Coreografia entidadeCoreografia = coreoRepo.findByIdAndAutorId(coreoID, userID).orElseThrow(
+		Coreografia entidadeCoreografia = coreoRepo.findByIdAndAutor_Id(coreoID, userID).orElseThrow(
 				() -> new EntidadeNaoEncontradaException("Coreografia não existe ou não pertence a esse usuário"));
 
 		if (dadosRequeridos.nome() == null || dadosRequeridos.nome().isBlank())

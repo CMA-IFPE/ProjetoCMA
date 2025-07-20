@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ifpe.projetoCMA.controller.dto.request.TurmaRequest;
 import com.ifpe.projetoCMA.controller.dto.response.AlunoResponse;
 import com.ifpe.projetoCMA.controller.dto.response.TurmaResponse;
+import com.ifpe.projetoCMA.entity.Coreografia;
 import com.ifpe.projetoCMA.entity.Turma;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
@@ -277,9 +278,9 @@ public class TurmaService {
 	public Page<AlunoResponse> retornarAlunos(Long idProfessor, Long idTurma, PageRequest pagina) {
 
 		Turma entidadeTurma = resgatarTurma(idProfessor, idTurma);
-
+ 
 		List<AlunoResponse> listaAlunos = entidadeTurma.getAlunos().stream()
-				.map(x -> new AlunoResponse(x.getId(), x.getNome())).collect(Collectors.toList());
+				.map(x -> new AlunoResponse(x.getId(), x.getNome(), checarCoreografia(entidadeTurma, x))).collect(Collectors.toList());
 
 		return paginateList(listaAlunos, pagina);
 
@@ -290,7 +291,7 @@ public class TurmaService {
 		Turma entidadeTurma = resgatarTurma(idProfessor, idTurma);
 
 		List<AlunoResponse> listaAlunos = entidadeTurma.getAlunosExpulsos().stream()
-				.map(x -> new AlunoResponse(x.getId(), x.getNome())).collect(Collectors.toList());
+				.map(x -> new AlunoResponse(x.getId(), x.getNome(), false)).collect(Collectors.toList());
 
 		return paginateList(listaAlunos, pagina);
 
@@ -322,5 +323,17 @@ public class TurmaService {
 		List<T> subList = lista.subList(começo, fim);
 
 		return new PageImpl<>(subList, page, lista.size());
+	}
+	
+	private Boolean checarCoreografia(Turma turma, Usuario aluno) {
+		
+		for(Coreografia coreo : turma.getCoreografias()) {
+			if(coreo.getAutor().equals(aluno)) {
+				if(coreo.getAtividades().size()>0) return true;
+			}
+			
+		}	
+		
+		return false;
 	}
 }

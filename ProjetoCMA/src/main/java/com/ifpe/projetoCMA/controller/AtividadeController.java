@@ -49,7 +49,7 @@ public class AtividadeController {
 		return ResponseEntity.ok(response);
 	}
 
-	@Operation(summary = "Rota de adição de conteudo para uma atividade atividades", description = " Recebe uma lista de conteudo,")
+	@Operation(summary = "Rota de adição de conteudo para uma atividade atividades", description = " Recebe uma lista de conteudo, cada conteudo é expressado como uma string")
 	@ApiResponse(responseCode = "200", description = "criação bem sucedido")
 	@ApiResponse(responseCode = "422", description = "ID da atividade ou da coreografia podem estaar nulos, coreografia com este id pode não pertencer ao usuário ")
 	@ApiResponse(responseCode = "404", description = "Usuario ou coreografia não foram encontrados")
