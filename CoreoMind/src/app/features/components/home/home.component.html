@@ -1,13 +1,13 @@
 <section class="navbar">
     <div class="container">
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
-            <div class="container-fluid w-100"> 
+            <div class="container-fluid w-100">
                 <a class="navbar-brand" routerLink="/home">
                     <img src="../../assets/images/CoreoMind-img.png" alt="">
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
-                    data-bs-target="#navbarSupportedContent" 
-                    aria-controls="navbarSupportedContent" aria-expanded="false" 
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false"
                     aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -25,8 +25,9 @@
                         <li class="nav-item mx-2">
                             <a class="nav-link active" aria-current="page" routerLink="/home" fragment="about">Sobre</a>
                         </li>
-                        <li class="nav-item mx-2">
-                            <a class="nav-link active" aria-current="page" routerLink="/login">Entrar</a>
+                        <li class="nav-item mx-2" >
+                            <a class="nav-link active" aria-current="page" routerLink="/login" *ngIf="!isAuthenticated()">Entrar</a>
+                            <a class="nav-link active" routerLink="/client/lobby" *ngIf="isAuthenticated()">Área do Aluno</a>
                         </li>
                     </ul>
                 </div>
@@ -97,7 +98,7 @@
                 <i class="fa fa-users" aria-hidden="true"></i>
                 <h3>Trabalho em Equipe</h3>
                 <p>
-                    O CoreoMind pode ser utilizado em grupos! Chame os seus colegas e inicie coreografias, 
+                    O CoreoMind pode ser utilizado em grupos! Chame os seus colegas e inicie coreografias,
                     potencializando o aprendizado de cada um.
                 </p>
             </div>
@@ -120,7 +121,7 @@
 <section class="projects" id="projects">
     <div class="container">
 
-        
+
         <div class="project-item">
             <div class="visual">
                 <img src="../../assets/images/pic5.jpg" alt="Imagem Coreografia Didática">
@@ -132,13 +133,13 @@
                     de ensino e aprendizagem, criando uma conexão entre ambos e proporcionando um modelo didático inovador.
                 </p>
                 <p>
-                    Em um ambiente de aprendizagem colaborativa e ativa, as coreografias podem facilitar o engajamento dos  
+                    Em um ambiente de aprendizagem colaborativa e ativa, as coreografias podem facilitar o engajamento dos
                     alunos e promover a construção de conhecimento de maneira dinâmica e contextualizada.
                 </p>
             </div>
         </div>
 
-        
+
         <div class="project-item flex-row-reverse">
             <div class="visual">
                 <img src="../../assets/images/pic4.jpg" alt="Imagem Coreografia de Meta-Aprendizagem">
@@ -146,13 +147,13 @@
             <div class="text">
                 <h3>Coreografia de Meta-Aprendizagem</h3>
                 <p>
-                    As coreografias de meta-aprendizagem são estratégias que coordenam múltiplos modelos para otimizar o aprendizado 
-                    em tarefas complexas. Elas promovem colaboração e adaptação entre os modelos, utilizando técnicas como aprendizado 
+                    As coreografias de meta-aprendizagem são estratégias que coordenam múltiplos modelos para otimizar o aprendizado
+                    em tarefas complexas. Elas promovem colaboração e adaptação entre os modelos, utilizando técnicas como aprendizado
                     federado e multi-agente para melhorar a generalização e eficiência.
                 </p>
                 <p>
-                    Essas abordagens evoluem por meio da construção de representações, troca de conhecimentos e adaptação contínua ao ambiente. 
-                    Aplicadas em áreas como saúde e visão computacional, elas destacam o potencial do aprendizado colaborativo em superar os 
+                    Essas abordagens evoluem por meio da construção de representações, troca de conhecimentos e adaptação contínua ao ambiente.
+                    Aplicadas em áreas como saúde e visão computacional, elas destacam o potencial do aprendizado colaborativo em superar os
                     limites do aprendizado tradicional.
                 </p>
             </div>
