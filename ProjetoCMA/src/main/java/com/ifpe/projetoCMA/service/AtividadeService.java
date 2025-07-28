@@ -58,8 +58,7 @@ public class AtividadeService {
 		entidadeAtividade.setCoreografia(entidadeCoreografia);
 		entidadeAtividade = repositorio.save(entidadeAtividade);
 
-		return new AtividadeResponse(entidadeAtividade.getId(), entidadeAtividade.getNome(),
-				entidadeAtividade.getConteudo());
+		return entidadeAtividade.toResponse();
 	}
 
 	public AtividadeResponse adicionarConteudo(Long userID, Long coreoId, Long atividadeId, List<String> conteudos) {
@@ -80,8 +79,8 @@ public class AtividadeService {
 		}
 		entidadeAtividade = repositorio.save(entidadeAtividade);
 
-		return new AtividadeResponse(entidadeAtividade.getId(), entidadeAtividade.getNome(),
-				entidadeAtividade.getConteudo());
+		return entidadeAtividade.toResponse();
+
 	}
 
 	public void excluirAtividade(Long userID, Long coreoId, Long atividadeId, String senha) {
@@ -112,7 +111,7 @@ public class AtividadeService {
 
 		Page<Atividades> resposta = repositorio.findAllByCoreografiaId(coreoId, pagina);
 
-		return resposta.map(x -> new AtividadeResponse(x.getId(), x.getNome(), x.getConteudo()));
+		return resposta.map(x -> x.toResponse());
 	}
 
 }

@@ -3,6 +3,8 @@ package com.ifpe.projetoCMA.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.ifpe.projetoCMA.controller.dto.response.ComentarioResponse;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -100,4 +102,7 @@ public class Comentario {
 		this.postagempai = postagemPai;
 	}
 
+	public ComentarioResponse toResponse(){
+		return new ComentarioResponse(id, mensagem, autor.getNome());
+	}
 }

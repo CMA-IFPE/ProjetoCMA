@@ -109,7 +109,7 @@ public class Postagem {
 		String hora = datapublicacao.getHour() + ":";
 		hora += datapublicacao.getMinute();
 
-		return new PostagemResponse(titulo, conteudo, autor.getNome(), data, hora);
+		return new PostagemResponse(id, titulo, conteudo, autor.getNome(), data, hora);
 
 	}
 }

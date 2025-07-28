@@ -13,7 +13,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
@@ -27,6 +26,8 @@ public class Atividades {
 
 	@Column()
 	private String nome;
+	
+	private String emocao;
 
 	@ElementCollection
 	private List<String> conteudo;
@@ -64,7 +65,7 @@ public class Atividades {
 
 	public AtividadeResponse toResponse() {
 
-		return new AtividadeResponse(id, nome, conteudo);
+		return new AtividadeResponse(id, nome, conteudo, emocao);
 	}
 
 	public long getId() {
@@ -97,6 +98,14 @@ public class Atividades {
 
 	public void setCoreografia(Coreografia coreografia) {
 		this.coreografia = coreografia;
+	}
+
+	public String getEmocao() {
+		return emocao;
+	}
+
+	public void setEmocao(String emocao) {
+		this.emocao = emocao;
 	}
 
 }
