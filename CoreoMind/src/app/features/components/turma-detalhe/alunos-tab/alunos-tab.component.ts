@@ -32,6 +32,7 @@ export class AlunosTabComponent implements OnInit {
         this.alunos = res.content.map((a: any) => ({
           id: a.AlonoID,
           nome: a.ALunoNome,
+          possuiCoreografia: a.temCoreografia
         }));
         this.paginaAtual = res.number;
         this.totalPaginas = res.totalPages;
