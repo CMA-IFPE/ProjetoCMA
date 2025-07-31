@@ -7,9 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,7 +25,6 @@ import com.ifpe.projetoCMA.controller.dto.response.CoreoDidaticaResponse;
 import com.ifpe.projetoCMA.service.CoreoDidaticaService;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 @RestController
@@ -161,7 +162,7 @@ public class CoreografiaDidaticaController {
 	@ApiResponse(responseCode = "404", description = "Coreografia didatica não encontrada.")
 	@ApiResponse(responseCode = "422", description = "Professor não é o dono da coreografia e a turma não é a turma ao qual a coreografia pertence..")
 	@PreAuthorize("hasAuthority('SCOPE_professor')")
-	@DeleteMapping("/permitir/acesso/{didaticaId}")
+	@PutMapping("/permitir/acesso/{didaticaId}")
 	public ResponseEntity<Void> permitirCoreografia(@PathVariable Long turmaid, @PathVariable Long didaticaId, JwtAuthenticationToken token) {
 
 		service.permitirCoreografia(turmaid, didaticaId, Long.parseLong(token.getName()));
@@ -171,9 +172,8 @@ public class CoreografiaDidaticaController {
 
 	@Operation(summary = "Listar todas as coreografias didaticas de uma turma ", description = "caso a coreografia esteja visivel o aluno tera acesso a ela.")
 	@ApiResponse(responseCode = "200", description = "operação bem sucedido")
-	@DeleteMapping(value = "/listar")
-	public ResponseEntity<List<CoreoDidaticaResponse>> excluirPostagens(@PathVariable Long turmaid,
-			@PathVariable Long didaticaId, JwtAuthenticationToken token) {
+	@GetMapping(value = "/listar")
+	public ResponseEntity<List<CoreoDidaticaResponse>> excluirPostagens(@PathVariable Long turmaid, JwtAuthenticationToken token) {
 
 		List<CoreoDidaticaResponse> response = service.listar(turmaid, Long.parseLong(token.getName()));
 

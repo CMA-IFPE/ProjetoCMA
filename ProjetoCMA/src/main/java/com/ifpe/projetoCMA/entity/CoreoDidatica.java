@@ -12,6 +12,7 @@ import com.ifpe.projetoCMA.controller.dto.RecursosIndividuaDTO;
 import com.ifpe.projetoCMA.controller.dto.request.CoreoDidaticaRequest;
 import com.ifpe.projetoCMA.controller.dto.response.CoreoDidaticaResponse;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -55,19 +56,19 @@ public class CoreoDidatica {
 	
 	private OffsetDateTime dataCricao;
 	
-	@OneToMany(mappedBy = "coreodidatica")
+	@OneToMany(mappedBy = "coreodidatica", cascade = CascadeType.ALL)
 	private List<Materiais> materiais;
 
-	@OneToMany(mappedBy = "coreodidatica")
+	@OneToMany(mappedBy = "coreodidatica", cascade = CascadeType.ALL)
 	private List<Plataforma> prataformasdigitais;
 
-	@OneToMany(mappedBy = "coreodidatica")
+	@OneToMany(mappedBy = "coreodidatica", cascade = CascadeType.ALL)
 	private List<Momento> momentos;
 
-	@OneToMany(mappedBy = "coreodidatica")
+	@OneToMany(mappedBy = "coreodidatica", cascade = CascadeType.ALL)
 	private List<RecursosIndividua> recursosIndividua;
 
-	@OneToMany(mappedBy = "coreodidatica")
+	@OneToMany(mappedBy = "coreodidatica", cascade = CascadeType.ALL)
 	private List<Aspectos> aspectos;
 
 	public CoreoDidatica() {
@@ -84,6 +85,7 @@ public class CoreoDidatica {
 		this.duracaoaula = request.duracaoaula();
 		this.modalidadeaula = request.modalidadeaula();
 		this.opsfpip = request.opsfpip();
+		this.permissaoacesso = false;
 
 	}
 
@@ -97,20 +99,26 @@ public class CoreoDidatica {
 	}
 	
 	public CoreoDidaticaResponse toResponse() {
-		List<MaterialDTO> materiaisdto = materiais.stream().map(x -> x.toResponse()).collect(Collectors.toList());
+		
+		List<MaterialDTO> materiaisdto = null;
+		if(materiais != null)materiaisdto = materiais.stream().map(x -> x.toResponse()).collect(Collectors.toList());
 
-		List<PlataformaDTO> prataformasdigitaisdto = prataformasdigitais.stream().map(x -> x.toResponse())
+		List<PlataformaDTO> prataformasdigitaisdto = null;
+		if(prataformasdigitais != null) prataformasdigitaisdto = prataformasdigitais.stream().map(x -> x.toResponse())
 				.collect(Collectors.toList());
 
-		List<MomentoDTO> momentosdto = momentos.stream().map(x -> x.toResponse()).collect(Collectors.toList());
+		List<MomentoDTO> momentosdto = null;
+		if(momentos != null) momentosdto = momentos.stream().map(x -> x.toResponse()).collect(Collectors.toList());
 		;
 
-		List<RecursosIndividuaDTO> recursosIndividuadto = recursosIndividua.stream().map(x -> x.toResponse())
+		List<RecursosIndividuaDTO> recursosIndividuadto = null;
+		if(recursosIndividua != null) recursosIndividuadto = recursosIndividua.stream().map(x -> x.toResponse())
 				.collect(Collectors.toList());
 
-		List<AspectosDTO> aspectosdto = aspectos.stream().map(x -> x.toResponse()).collect(Collectors.toList());
+		List<AspectosDTO> aspectosdto = null;
+		if(aspectos != null) aspectosdto = aspectos.stream().map(x -> x.toResponse()).collect(Collectors.toList());
 
-		return new CoreoDidaticaResponse(this.metaaprendizagem, this.metodologiaativa, this.conteudo,
+		return new CoreoDidaticaResponse(this.id, this.metaaprendizagem, this.metodologiaativa, this.conteudo,
 				this.quantidadeaulas, this.duracaoaula, this.modalidadeaula, this.opsfpip,
 				this.turmaproprietaria.getAlunos().size(), this.professor.getNome(), this.nomeDisciplina, materiaisdto,
 				prataformasdigitaisdto, momentosdto, recursosIndividuadto, aspectosdto, formatarTempo());

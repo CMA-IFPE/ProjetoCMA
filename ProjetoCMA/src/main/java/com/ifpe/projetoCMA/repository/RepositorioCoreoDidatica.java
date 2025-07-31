@@ -9,6 +9,6 @@ import com.ifpe.projetoCMA.entity.Turma;
 
 public interface RepositorioCoreoDidatica extends JpaRepository<CoreoDidatica, Long> {
 
-	List<CoreoDidatica> findAllByTurmaproprietaria_Id(Turma turma);
+	List<CoreoDidatica> findAllByTurmaproprietaria(Turma turma);
 
 }

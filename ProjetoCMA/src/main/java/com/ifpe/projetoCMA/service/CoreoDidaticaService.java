@@ -177,7 +177,7 @@ public class CoreoDidaticaService {
 
 		for (MaterialDTO m : request) {
 
-			if (VerificarCampos.verificarTemCamposNulos(request))
+			if (VerificarCampos.verificarTemCamposNulos(m))
 				throw new OperacaoNaoPermitidaException(
 						"Nenhum Campo das Informação de Nenhum dos Materiais Deve ser Nulo.");
 
@@ -204,7 +204,7 @@ public class CoreoDidaticaService {
 
 		for (PlataformaDTO m : request) {
 
-			if (VerificarCampos.verificarTemCamposNulos(request))
+			if (VerificarCampos.verificarTemCamposNulos(m))
 				throw new OperacaoNaoPermitidaException(
 						"Nenhum Campo das Informação de Nenhum das Plataformas digitais Deve ser Nulo.");
 
@@ -231,7 +231,7 @@ public class CoreoDidaticaService {
 
 		for (MomentoDTO m : request) {
 
-			if (VerificarCampos.verificarTemCamposNulos(request))
+			if (VerificarCampos.verificarTemCamposNulos(m))
 				throw new OperacaoNaoPermitidaException(
 						"Nenhum Campo das Informação de Nenhum das Momentos Deve ser Nulo.");
 
@@ -258,7 +258,7 @@ public class CoreoDidaticaService {
 
 		for (RecursosIndividuaDTO m : request) {
 
-			if (VerificarCampos.verificarTemCamposNulos(request))
+			if (VerificarCampos.verificarTemCamposNulos(m))
 				throw new OperacaoNaoPermitidaException(
 						"Nenhum Campo das Informação de Nenhum das Momentos Deve ser Nulo.");
 
@@ -286,7 +286,7 @@ public class CoreoDidaticaService {
 
 		for (AspectosDTO m : request) {
 
-			if (VerificarCampos.verificarTemCamposNulos(request))
+			if (VerificarCampos.verificarTemCamposNulos(m))
 				throw new OperacaoNaoPermitidaException(
 						"Nenhum Campo das Informação de Nenhum das Momentos Deve ser Nulo.");
 
@@ -321,9 +321,9 @@ public class CoreoDidaticaService {
 				.orElseThrow(() -> new EntidadeNaoEncontradaException("Turma não foi encontrada."));
 
 		if (turma.getProfessor().getId().equals(professorID))
-			return repositorio.findAllByTurmaproprietaria_Id(turma).stream().map(x -> x.toResponse()).collect(Collectors.toList());
+			return repositorio.findAllByTurmaproprietaria(turma).stream().map(x -> x.toResponse()).collect(Collectors.toList());
 		else
-			return repositorio.findAllByTurmaproprietaria_Id(turma).stream().map(x -> {
+			return repositorio.findAllByTurmaproprietaria(turma).stream().map(x -> {
 				if (x.getPermissaoacesso()) {
 					return x.toResponse();
 				} else {

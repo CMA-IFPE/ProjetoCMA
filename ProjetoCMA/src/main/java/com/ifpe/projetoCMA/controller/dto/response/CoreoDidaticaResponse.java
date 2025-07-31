@@ -9,6 +9,7 @@ import com.ifpe.projetoCMA.controller.dto.PlataformaDTO;
 import com.ifpe.projetoCMA.controller.dto.RecursosIndividuaDTO;
 
 public record CoreoDidaticaResponse(
+		Long id,
 		String metaaprendizagem,
 		String metodologiaativa,
 		String conteudo,
