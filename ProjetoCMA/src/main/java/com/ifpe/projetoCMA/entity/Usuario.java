@@ -72,6 +72,9 @@ public class Usuario {
 
 	@OneToMany(mappedBy = "autor", cascade = CascadeType.ALL, orphanRemoval = true)
 	List<Coreografia> coreografias;
+	
+	@OneToMany(mappedBy = "professor", cascade = CascadeType.ALL, orphanRemoval = true)
+	List<CoreoDidatica> coreoDidaticas;
 
 	@OneToMany(mappedBy = "autor", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Comentario> comentarios;
@@ -284,6 +287,14 @@ public class Usuario {
 
 	public void setTurmasRestritas(Set<Turma> turmasRestritas) {
 		this.turmasRestritas = turmasRestritas;
+	}
+
+	public List<CoreoDidatica> getCoreoDidaticas() {
+		return coreoDidaticas;
+	}
+
+	public void setCoreoDidaticas(List<CoreoDidatica> coreoDidaticas) {
+		this.coreoDidaticas = coreoDidaticas;
 	}
 
 }

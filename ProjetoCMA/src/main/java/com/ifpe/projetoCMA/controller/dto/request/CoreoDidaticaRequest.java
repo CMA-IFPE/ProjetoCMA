@@ -1,11 +1,11 @@
 package com.ifpe.projetoCMA.controller.dto.request;
 
 public record CoreoDidaticaRequest(
-		String metaaprendizagem,
-		String metodologiaativa,
-		String conteudo,
-		int quantidadeaulas,
-		int duracaoaula,
+		String metaaprendizagem,//
+		String metodologiaativa,//
+		String conteudo,//
+		Integer quantidadeaulas,
+		Integer duracaoaula,//
 		String modalidadeaula,
 		String opsfpip
 		

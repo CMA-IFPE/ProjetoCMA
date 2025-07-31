@@ -24,9 +24,9 @@ public class Materiais {
 	@JoinColumn(name = "coreodidatica_id")
 	private CoreoDidatica coreodidatica;
 	
-	private Materiais() {}
+	public Materiais() {}
 	
-	private Materiais(MaterialDTO dto, CoreoDidatica coreodidatica) {
+	public Materiais(MaterialDTO dto, CoreoDidatica coreodidatica) {
 		this.nome = dto.nome();
 		this.descricao = dto.descricao();
 		this.coreodidatica = coreodidatica;

@@ -1,5 +1,6 @@
 package com.ifpe.projetoCMA.entity;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,7 +28,7 @@ public class CoreoDidatica {
 	private Long id;
 
 	@ManyToOne
-	@JoinColumn(name = "autor_id")
+	@JoinColumn(name = "professor_id")
 	private Usuario professor;
 
 	@ManyToOne
@@ -51,6 +52,8 @@ public class CoreoDidatica {
 	private String modalidadeaula;
 
 	private String opsfpip;
+	
+	private OffsetDateTime dataCricao;
 	
 	@OneToMany(mappedBy = "coreodidatica")
 	private List<Materiais> materiais;
@@ -84,6 +87,15 @@ public class CoreoDidatica {
 
 	}
 
+	public String formatarTempo() {
+		
+		String data = dataCricao.getDayOfMonth() + "/";
+		data += dataCricao.getMonth() + "/";
+		data += dataCricao.getYear();
+		
+		return data;
+	}
+	
 	public CoreoDidaticaResponse toResponse() {
 		List<MaterialDTO> materiaisdto = materiais.stream().map(x -> x.toResponse()).collect(Collectors.toList());
 
@@ -101,7 +113,7 @@ public class CoreoDidatica {
 		return new CoreoDidaticaResponse(this.metaaprendizagem, this.metodologiaativa, this.conteudo,
 				this.quantidadeaulas, this.duracaoaula, this.modalidadeaula, this.opsfpip,
 				this.turmaproprietaria.getAlunos().size(), this.professor.getNome(), this.nomeDisciplina, materiaisdto,
-				prataformasdigitaisdto, momentosdto, recursosIndividuadto, aspectosdto);
+				prataformasdigitaisdto, momentosdto, recursosIndividuadto, aspectosdto, formatarTempo());
 	}
 
 	
@@ -239,6 +251,14 @@ public class CoreoDidatica {
 
 	public void setAspectos(List<Aspectos> aspectos) {
 		this.aspectos = aspectos;
+	}
+
+	public OffsetDateTime getDataCricao() {
+		return dataCricao;
+	}
+
+	public void setDataCricao(OffsetDateTime dataCricao) {
+		this.dataCricao = dataCricao;
 	}
 
 }

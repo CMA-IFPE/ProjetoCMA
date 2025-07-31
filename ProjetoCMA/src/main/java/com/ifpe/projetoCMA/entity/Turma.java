@@ -40,6 +40,9 @@ public class Turma {
 
 	@OneToMany(mappedBy = "turma")
 	private List<Coreografia> coreografias;
+	
+	@OneToMany(mappedBy = "turmaproprietaria")
+	private List<CoreoDidatica> coreografiasDidatica;
 
 	@OneToMany(mappedBy = "turma", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Postagem> Postagens;
@@ -145,6 +148,14 @@ public class Turma {
 
 	public void setAlunosExpulsos(Set<Usuario> alunosExpulsos) {
 		AlunosExpulsos = alunosExpulsos;
+	}
+
+	public List<CoreoDidatica> getCoreografiasDidatica() {
+		return coreografiasDidatica;
+	}
+
+	public void setCoreografiasDidatica(List<CoreoDidatica> coreografiasDidatica) {
+		this.coreografiasDidatica = coreografiasDidatica;
 	}
 
 }

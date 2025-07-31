@@ -28,9 +28,9 @@ public class Aspectos {
 	private CoreoDidatica coreodidatica;
 	
 	
-	private Aspectos() {}
+	public Aspectos() {}
 	
-	private Aspectos(AspectosDTO dto,  CoreoDidatica coreodidatica) {
+	public Aspectos(AspectosDTO dto,  CoreoDidatica coreodidatica) {
 		this.nome = dto.nome();
 		this.descricao = dto.descricao();
 		this.coreodidatica = coreodidatica;

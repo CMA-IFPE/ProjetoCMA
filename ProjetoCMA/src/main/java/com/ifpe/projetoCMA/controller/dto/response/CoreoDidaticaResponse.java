@@ -23,7 +23,8 @@ public record CoreoDidaticaResponse(
 		List<PlataformaDTO> prataformasdigitaisdto,
 		List<MomentoDTO> momentosdto,
 		List<RecursosIndividuaDTO> recursosIndividuadto,
-		List<AspectosDTO> aspectosdto
+		List<AspectosDTO> aspectosdto,
+		String dataCriacao
 		) {
 
 }

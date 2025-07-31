@@ -25,9 +25,9 @@ public class Plataforma {
 	@JoinColumn(name = "coreodidatica_id")
 	private CoreoDidatica coreodidatica;
 	
-	private Plataforma() {}
+	public Plataforma() {}
 	
-	private Plataforma(PlataformaDTO dto, CoreoDidatica coreodidatica) {
+	public Plataforma(PlataformaDTO dto, CoreoDidatica coreodidatica) {
 		this.nome = dto.nome();
 		this.descricao = dto.descricao();
 		this.coreodidatica = coreodidatica;

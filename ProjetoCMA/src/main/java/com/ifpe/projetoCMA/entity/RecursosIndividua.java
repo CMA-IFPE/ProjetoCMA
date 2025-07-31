@@ -26,9 +26,9 @@ public class RecursosIndividua {
 	private CoreoDidatica coreodidatica;
 	
 	
-	private RecursosIndividua() {}
+	public RecursosIndividua() {}
 	
-	private RecursosIndividua(RecursosIndividuaDTO dto, CoreoDidatica coreodidatica) {
+	public RecursosIndividua(RecursosIndividuaDTO dto, CoreoDidatica coreodidatica) {
 		this.nome = dto.nome();
 		this.descricao = dto.descricao();
 		this.coreodidatica = coreodidatica;
