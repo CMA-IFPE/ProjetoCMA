@@ -14,10 +14,11 @@ public class VerificarCampos {
 
 		if (obj == null)
 			return true; // primeiro verifica se o obj é nulo
-
+		
+		
 		Class<?> classe = obj.getClass(); // depois coleta a classe do objeto
 
-		cla = classe.toString();
+		cla = classe.getName();
 
 		Field[] campos = classe.getDeclaredFields(); // coleta os campos do objeto
 
@@ -26,6 +27,7 @@ public class VerificarCampos {
 							// campos seja confirmado como "objeto sem campos nulos";
 		try {
 			for (Field campo : campos) {
+				
 				campo.setAccessible(true); // permitir acesso a atributos privados
 				if (campo.get(obj) == null) // acessar o conteudo da variavel e comparar praver se é null.
 					return true;
