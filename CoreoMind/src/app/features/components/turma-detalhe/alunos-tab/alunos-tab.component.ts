@@ -20,6 +20,12 @@ export class AlunosTabComponent implements OnInit {
   alunoParaExpulsar: Aluno | null = null;
   modalInstance: bootstrap.Modal | null = null;
 
+  // Novas propriedades para exibir coreografias e atividades
+  alunoSelecionado: Aluno | null = null;
+  coreografiasAluno: any[] = [];
+  atividadesDaCoreografia: any[] = [];
+  coreografiaSelecionadaId: number | null = null;
+
   constructor(private turmaService: TurmaDetalheService) {}
 
   ngOnInit(): void {
@@ -32,7 +38,8 @@ export class AlunosTabComponent implements OnInit {
         this.alunos = res.content.map((a: any) => ({
           id: a.AlonoID,
           nome: a.ALunoNome,
-          possuiCoreografia: a.temCoreografia
+          possuiCoreografia: a.temCoreografia,
+          temCoreografia: a.temCoreografia ?? false,
         }));
         this.paginaAtual = res.number;
         this.totalPaginas = res.totalPages;
@@ -118,5 +125,34 @@ export class AlunosTabComponent implements OnInit {
           console.error('Erro ao expulsar aluno:', err);
         },
       });
+  }
+  // NOVA FUNÇÃO: ao clicar no aluno, carregar suas coreografias
+  selecionarAluno(aluno: Aluno): void {
+    this.alunoSelecionado = aluno;
+    this.coreografiaSelecionadaId = null;
+    this.atividadesDaCoreografia = [];
+
+    this.turmaService.getCoreografiasPorAluno(aluno.id).subscribe({
+      next: (coreos) => {
+        this.coreografiasAluno = coreos;
+      },
+      error: (err) => {
+        console.error('Erro ao carregar coreografias do aluno:', err);
+      },
+    });
+  }
+
+  // NOVA FUNÇÃO: ao clicar em uma coreografia, carregar atividades
+  selecionarCoreografia(coreoId: number): void {
+    this.coreografiaSelecionadaId = coreoId;
+
+    this.turmaService.getAtividadesPorCoreografia(coreoId).subscribe({
+      next: (ativs) => {
+        this.atividadesDaCoreografia = ativs;
+      },
+      error: (err) => {
+        console.error('Erro ao carregar atividades da coreografia:', err);
+      },
+    });
   }
 }

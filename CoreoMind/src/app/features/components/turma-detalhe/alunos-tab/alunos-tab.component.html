@@ -6,27 +6,31 @@
     </p>
 
     <div class="list-group">
+      <!-- Lista de alunos -->
       <div
-        class="list-group-item d-flex align-items-center"
+        class="list-group-item d-flex align-items-center justify-content-between"
         *ngFor="let aluno of alunos"
+        [ngClass]="{
+          'com-coreografia': aluno.possuiCoreografia,
+          'sem-coreografia': !aluno.possuiCoreografia
+        }"
+        (click)="selecionarAluno(aluno)"
       >
-        <div
-          class="rounded-circle d-flex align-items-center justify-content-center me-3"
-          [style.backgroundColor]="gerarCor(aluno.nome)"
-          style="width: 40px; height: 40px; color: white; font-weight: bold"
-        >
-          {{ aluno.nome.charAt(0).toUpperCase() }}
-        </div>
-        <div
-          class="d-flex justify-content-between align-items-center flex-grow-1"
-        >
-          <span>{{ aluno.nome }}</span>
-          <button
-            *ngIf="isProfessor"
-            class="btn btn-sm btn-outline-danger"
-            (click)="abrirModalExpulsao(aluno)"
+        <div class="d-flex align-items-center">
+          <div
+            class="rounded-circle d-flex align-items-center justify-content-center me-3"
+            [style.backgroundColor]="gerarCor(aluno.nome)"
+            style="width: 40px; height: 40px; color: white"
           >
-            <i class="bi bi-x-circle"></i>
+            {{ aluno.nome.charAt(0) }}
+          </div>
+          <span>{{ aluno.nome }}</span>
+        </div>
+        <div *ngIf="isProfessor">
+          <button
+            class="btn btn-outline-danger btn-sm"
+            (click)="abrirModalExpulsao(aluno); $event.stopPropagation()"
+          >
             Expulsar
           </button>
         </div>
@@ -34,43 +38,57 @@
     </div>
 
     <!-- Paginação -->
-    <div
-      *ngIf="totalPaginas > 1"
-      class="d-flex justify-content-center gap-2 mt-4"
-    >
+    <div class="d-flex justify-content-between mt-3">
       <button
-        class="btn btn-outline-primary btn-sm"
+        class="btn btn-outline-primary"
         [disabled]="paginaAtual === 0"
         (click)="mudarPagina(-1)"
       >
-        Página anterior
+        Anterior
       </button>
-
+      <span>Página {{ paginaAtual + 1 }} de {{ totalPaginas }}</span>
       <button
-        class="btn btn-outline-primary btn-sm"
-        [disabled]="paginaAtual >= totalPaginas - 1"
+        class="btn btn-outline-primary"
+        [disabled]="paginaAtual + 1 >= totalPaginas"
         (click)="mudarPagina(1)"
       >
-        Próxima página
+        Próxima
       </button>
+    </div>
+
+    <!-- EXIBIR COREOGRAFIAS DO ALUNO SELECIONADO -->
+    <div *ngIf="alunoSelecionado" class="mt-4">
+      <h5>Coreografias de {{ alunoSelecionado.nome }}</h5>
+      <ul class="list-group">
+        <li
+          class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let coreo of coreografiasAluno"
+          (click)="selecionarCoreografia(coreo.id)"
+          [class.active]="coreografiaSelecionadaId === coreo.id"
+          style="cursor: pointer"
+        >
+          {{ coreo.nome }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- EXIBIR ATIVIDADES DA COREOGRAFIA SELECIONADA -->
+    <div *ngIf="atividadesDaCoreografia.length > 0" class="mt-3">
+      <h6>Atividades da coreografia selecionada:</h6>
+      <ul class="list-group">
+        <li
+          class="list-group-item"
+          *ngFor="let atividade of atividadesDaCoreografia"
+        >
+          <strong>{{ atividade.nome }}</strong>
+          <p class="mb-0 text-muted">{{ atividade.descricao }}</p>
+        </li>
+      </ul>
     </div>
   </div>
 </div>
 
-<!--DIFERENCIANDO ALUNOS QUE POSSUEM OU NÃO COREOGRAFIA-->
-<div
-  *ngFor="let aluno of alunos"
-  [ngClass]="{
-    'com-coreografia': aluno.possuiCoreografia,
-    'sem-coreografia': !aluno.possuiCoreografia
-  }"
-  class="aluno-item"
->
-  {{ aluno.nome }}
-</div>
-
-
-<!-- MODAL DE CONFIRMAÇÃO DE EXPULSÃO -->
+<!-- Modal de confirmação de expulsão -->
 <div
   class="modal fade"
   id="modalConfirmarExpulsao"
@@ -92,8 +110,7 @@
         ></button>
       </div>
       <div class="modal-body">
-        Tem certeza que deseja expulsar
-        <strong>{{ alunoParaExpulsar?.nome }}</strong> da turma?
+        Tem certeza que deseja expulsar o aluno {{ alunoParaExpulsar?.nome }}?
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
