@@ -5,10 +5,8 @@
 </div>
 
 <!-- Botão "Ver mais..." -->
-<div *ngIf="comentarios.length > 1 && !mostrarTodos" class="mt-2">
-  <button class="btn btn-sm btn-link p-0" (click)="mostrarMais()">
-    Ver mais...
-  </button>
+<div *ngIf="comentariosExibidos < comentarios.length" class="mt-2">
+  <button class="btn btn-sm btn-link p-0" (click)="mostrarMais()">Ver mais...</button>
 </div>
 
 <!-- Novo comentário -->

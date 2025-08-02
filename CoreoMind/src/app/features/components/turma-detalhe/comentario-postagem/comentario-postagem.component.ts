@@ -12,6 +12,7 @@ export class ComentarioPostagemComponent implements OnInit {
 
   comentarios: Comentario[] = [];
   comentariosVisiveis: Comentario[] = [];
+  comentariosExibidos = 1;
   mostrarTodos = false;
   comentarioFocado: boolean = false;
 
@@ -36,13 +37,13 @@ export class ComentarioPostagemComponent implements OnInit {
   }
 
   atualizarComentariosVisiveis() {
-    this.comentariosVisiveis = this.mostrarTodos
-      ? this.comentarios
-      : this.comentarios.slice(-1);
+    const total = this.comentarios.length;
+    const inicio = Math.max(0, total - this.comentariosExibidos);
+    this.comentariosVisiveis = this.comentarios.slice(inicio);
   }
 
   mostrarMais() {
-    this.mostrarTodos = true;
+    this.comentariosExibidos += 2;
     this.atualizarComentariosVisiveis();
   }
 
