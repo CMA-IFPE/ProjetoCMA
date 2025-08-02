@@ -38,7 +38,7 @@ export class ComentarioPostagemComponent implements OnInit {
   atualizarComentariosVisiveis() {
     this.comentariosVisiveis = this.mostrarTodos
       ? this.comentarios
-      : this.comentarios.slice(0, 1);
+      : this.comentarios.slice(-1);
   }
 
   mostrarMais() {
@@ -51,9 +51,8 @@ export class ComentarioPostagemComponent implements OnInit {
     if (!mensagem) return;
 
     this.turmaService.comentarPostagem(this.postagemId, mensagem).subscribe({
-      next: () => {
-        const novo: Comentario = { id: 0, mensagem, nomeAutor: 'Você' };
-        this.comentarios.push(novo);
+      next: (comentariosAtualizados) => {
+        this.comentarios = comentariosAtualizados;
         this.novoComentario = '';
         this.atualizarComentariosVisiveis();
       },

@@ -47,3 +47,82 @@
   text-decoration: underline;
   color: #5a33a5;
 }
+
+.nova-postagem-card {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  cursor: text;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 1.5rem;
+}
+.nova-postagem-card.expandida {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #6f42c1;
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-right: 16px;
+}
+
+.conteudo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.textarea-postagem {
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.acoes-postagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.icones-formatacao i {
+  font-size: 20px;
+  color: #6c757d;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.icones-formatacao i:hover {
+  color: #5a33a5;
+}
+
+.botoes .btn-link {
+  color: #6c757d;
+}
+.botoes .btn-primary {
+  background-color: #6f42c1;
+  border: none;
+  padding: 6px 18px;
+  font-weight: 500;
+  border-radius: 20px;
+}
+.botoes .btn-primary:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.titulo-postagem {
+  font-weight: 500;
+  font-size: 15px;
+}

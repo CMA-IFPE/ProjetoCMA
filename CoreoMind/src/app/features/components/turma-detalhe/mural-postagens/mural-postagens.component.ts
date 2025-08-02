@@ -18,6 +18,8 @@ export class MuralPostagensComponent implements OnInit {
   totalPaginas = 1;
   temMaisPostagens = true;
 
+  postagemExpandida = false;
+
   novaPostagem = {
     titulo: '',
     conteudo: '',
@@ -110,7 +112,17 @@ export class MuralPostagensComponent implements OnInit {
 
       return `${dia} de ${mesPt} de ${anoStr} às ${horaFormatada}`;
     } catch (err) {
-      return `${data} ${hora}`; // fallback
+      return `${data} ${hora}`;
     }
   }
+
+  cancelarPostagem() {
+    this.novaPostagem.conteudo = '';
+    this.postagemExpandida = false;
+  }
+
+  expandirPostagem(event: Event) {
+  event.stopPropagation(); // evita conflitos
+  this.postagemExpandida = true;
+}
 }

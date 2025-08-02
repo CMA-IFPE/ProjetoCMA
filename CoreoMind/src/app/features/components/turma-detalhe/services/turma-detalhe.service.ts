@@ -21,18 +21,17 @@ export class TurmaDetalheService {
     );
   }
 
+  comentarPostagem(postagemId: number, mensagem: string) {
+    const url = `${this.urlBase}/api/v1/comentar/postagem/${postagemId}`;
+    return this.http.post<Comentario[]>(url, mensagem, {
+      responseType: 'json',
+    });
+  }
+
   // Busca postagens de uma turma com paginação
   getPostagens(turmaId: number, pagina = 0): Observable<PostagemPage> {
     return this.http.get<PostagemPage>(
       `${this.urlBase}/api/v1/postar/turma/${turmaId}?pagina=${pagina}&linhas=6&ordarPor=datapublicacao&ordem=DESC`
-    );
-  }
-
-  // Comenta em uma postagem específica
-  comentarPostagem(postagemId: number, texto: string): Observable<any> {
-    return this.http.post(
-      `${this.urlBase}/api/v1/postar/${postagemId}/comentar`,
-      { texto }
     );
   }
 
