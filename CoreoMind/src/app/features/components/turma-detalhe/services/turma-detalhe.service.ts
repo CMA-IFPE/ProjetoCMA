@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment.dev';
 import { Observable } from 'rxjs';
 import { PostagemPage } from '../interfaces/postagem-page.interface';
 import { AlunoPage } from '../interfaces/aluno-page.interface';
+import { Comentario } from '../interfaces/comentario.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -14,14 +15,20 @@ export class TurmaDetalheService {
 
   constructor(private http: HttpClient) {}
 
-  // 🔹 Busca postagens de uma turma com paginação
+  getComentarios(postagemId: number): Observable<Comentario[]> {
+    return this.http.get<Comentario[]>(
+      `${this.urlBase}/api/v1/comentar/postagem/${postagemId}`
+    );
+  }
+
+  // Busca postagens de uma turma com paginação
   getPostagens(turmaId: number, pagina = 0): Observable<PostagemPage> {
     return this.http.get<PostagemPage>(
       `${this.urlBase}/api/v1/postar/turma/${turmaId}?pagina=${pagina}&linhas=6&ordarPor=datapublicacao&ordem=DESC`
     );
   }
 
-  // 🔹 Comenta em uma postagem específica
+  // Comenta em uma postagem específica
   comentarPostagem(postagemId: number, texto: string): Observable<any> {
     return this.http.post(
       `${this.urlBase}/api/v1/postar/${postagemId}/comentar`,
@@ -29,7 +36,7 @@ export class TurmaDetalheService {
     );
   }
 
-  // 🔹 Publica uma nova postagem na turma
+  // Publica uma nova postagem na turma
   publicarPostagem(
     turmaId: number,
     data: { titulo: string; conteudo: string }
@@ -40,14 +47,14 @@ export class TurmaDetalheService {
     );
   }
 
-  // 🔹 Lista os alunos da turma com paginação
+  // Lista os alunos da turma com paginação
   getAlunosDaTurma(turmaId: number, pagina = 0, linhas = 10) {
     return this.http.get<AlunoPage>(
       `${this.urlBase}/api/v1/turma/${turmaId}/alunos?pagina=${pagina}&linhas=${linhas}&ordarPor=nome&ordem=ASC`
     );
   }
 
-  // 🔹 Expulsa um aluno da turma
+  // Expulsa um aluno da turma
   expulsarAluno(turmaId: number, alunoId: number) {
     return this.http.post(
       `${this.urlBase}/api/v1/turma/${turmaId}/expulsar/${alunoId}`,
@@ -55,7 +62,7 @@ export class TurmaDetalheService {
     );
   }
 
-  // 🔹 Permite ao aluno sair da turma
+  //Permite ao aluno sair da turma
   sairDaTurma(turmaId: number, senha: string) {
     return this.http.request(
       'DELETE',
@@ -66,14 +73,14 @@ export class TurmaDetalheService {
     );
   }
 
-  // 🔹 Busca as coreografias associadas a um aluno específico
+  // Busca as coreografias associadas a um aluno específico
   getCoreografiasPorAluno(alunoId: number): Observable<any[]> {
     return this.http.get<any[]>(
       `${this.urlBase}/api/v1/coreografias/aluno/${alunoId}`
     );
   }
 
-  // 🔹 Busca as atividades relacionadas a uma coreografia específica
+  // Busca as atividades relacionadas a uma coreografia específica
   getAtividadesPorCoreografia(coreografiaId: number): Observable<any[]> {
     return this.http.get<any[]>(
       `${this.urlBase}/api/v1/atividades/coreografia/${coreografiaId}`

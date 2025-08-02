@@ -1,22 +1,33 @@
-<!-- Comentários existentes -->
-<div *ngFor="let comentario of comentarios" class="border-top pt-2">
-  <strong>{{ comentario.autor }}:</strong> {{ comentario.texto }}
+<!-- Lista de comentários -->
+<div *ngFor="let comentario of comentariosVisiveis" class="comentario-bolha">
+  <div class="autor">{{ comentario.nomeAutor }}</div>
+  <div class="mensagem">{{ comentario.mensagem }}</div>
+</div>
+
+<!-- Botão "Ver mais..." -->
+<div *ngIf="comentarios.length > 1 && !mostrarTodos" class="mt-2">
+  <button class="btn btn-sm btn-link p-0" (click)="mostrarMais()">
+    Ver mais...
+  </button>
 </div>
 
 <!-- Novo comentário -->
-<div class="mt-2">
-  <input
-    type="text"
+<div class="comentario-box mt-3" [class.expandido]="comentarioFocado">
+  <textarea
     [(ngModel)]="novoComentario"
-    [ngModelOptions]="{standalone: true}"
-    class="form-control"
-    placeholder="Escreva um comentário..."
-  />
+    [ngModelOptions]="{ standalone: true }"
+    class="form-control no-border"
+    rows="1"
+    placeholder="Adicionar um comentário para a turma..."
+    (focus)="comentarioFocado = true"
+    (blur)="comentarioFocado = false"
+  ></textarea>
   <button
-    class="btn btn-sm btn-primary mt-2"
+    class="btn btn-link btn-enviar"
     (click)="comentar()"
-    [disabled]="!novoComentario"
+    [disabled]="!novoComentario.trim()"
+    title="Enviar"
   >
-    Comentar
+    <i class="material-icons">send</i>
   </button>
 </div>

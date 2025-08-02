@@ -1,5 +1,5 @@
 export interface Comentario {
   id: number;
-  texto: string;
-  autor: string;
+  mensagem: string;
+  nomeAutor: string;
 }
