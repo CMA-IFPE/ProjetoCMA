@@ -126,3 +126,7 @@
   font-weight: 500;
   font-size: 15px;
 }
+
+.botoes .espacamento {
+  margin-right: 8px;
+}
