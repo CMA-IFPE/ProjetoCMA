@@ -25,7 +25,7 @@ public class metodo {
 	
 	private metodo() {}
 	
-	private metodo(MetodoDTO dto, Momento momento) {
+	public metodo(MetodoDTO dto, Momento momento) {
 		this.nome = dto.nome();
 		this.descricao = dto.descricao();
 		this.momento = momento;

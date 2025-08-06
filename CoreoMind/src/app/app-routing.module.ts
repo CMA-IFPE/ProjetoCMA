@@ -32,7 +32,7 @@ const routes: Routes = [
       { path: 'vark', component: VarkComponent },
       { path: 'questionarios-info', component: QuestionariosInfoComponent },
       { path: 'meta-aprendizagem', component: MetaLearningComponent },
-      { path: 'didatica', component: DidacticsComponent },
+      { path: 'turma/:codigo/coreografias/didaticas', component: DidacticsComponent },
       { path: 'lobby', component: LobbyComponent },
       { path: 'entrar-turma/:id', component: EntrarTurmaComponent },
       { path: 'turma/:codigo', component: TurmaDetalheComponent },
