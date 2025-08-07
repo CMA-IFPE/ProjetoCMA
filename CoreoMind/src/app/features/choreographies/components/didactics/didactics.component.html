@@ -6,11 +6,11 @@
     <div id="historico">
 
 
-        <div class="card" *ngFor="let didatica of didaticas" (click)="navegar(didatica.id)">
-            <p>data: {{didatica.dataCriacao}} </p>
-            <p class="numero">N° Aulas: {{didatica.quantidadeaulas}} </p>
-            <p class="numero">N° Alunos: {{didatica.quantidadeAlunos}} </p>
-            <p class="diciplina">Disciplina: {{didatica.nomeDisciplina}} </p>
+        <div class="card" *ngFor="let didaticaIterada of didaticas" (click)="navegar(didaticaIterada.id, didaticaIterada)">
+            <p>data: {{didaticaIterada.dataCriacao}} </p>
+            <p class="numero">N° Aulas: {{didaticaIterada.quantidadeaulas}} </p>
+            <p class="numero">N° Alunos: {{didaticaIterada.quantidadeAlunos}} </p>
+            <p class="diciplina">Disciplina: {{didaticaIterada.nomeDisciplina}} </p>
         </div>
 
 

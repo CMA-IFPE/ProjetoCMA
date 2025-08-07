@@ -49,7 +49,9 @@ export class DidacticsComponent implements OnInit {
 
 
   }
-  navegar(idcoreo: number) {
+  navegar(idcoreo: number, didatica: DidaticaResponse) {
+
+    sessionStorage.setItem("didatica", JSON.stringify(didatica));
 
     sessionStorage.setItem("pdidatica", this.paginaAtual.toString());
 
@@ -64,29 +66,22 @@ export class DidacticsComponent implements OnInit {
   }
 
   coletar(pagina: number = 0) {
-    console.log("executado")
 
     if (pagina <= this.ultimaPagina || (pagina == 0 && this.ultimaPagina == 0)) {
 
       this.didaticaService.getDidatica(this.idturma, pagina).subscribe({
         next: (data: PaginacaoDidaticaResponse) => {
-          console.log(data)
-          console.log("sucesso")
+
 
           this.didaticas = data.content;
           this.ultimaPagina = data.totalPages - 1
           this.paginaAtual = pagina
 
-          console.log("pagina atual " + this.paginaAtual)
-          console.log("pagina ultima " + this.ultimaPagina)
-          console.log("didadita" + this.didaticas)
-
         },
         error: (erro: HttpErrorResponse) => {
           console.log(erro.status)
-          console.log(erro.error.message)
-
-          console.log("erro")
+          console.log(erro.error)
+          console.log(erro)
 
         }
       })
