@@ -1,13 +1,13 @@
-import { Component ,  ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 
 import { AuthService } from '../../../auth/services/auth.service';
 import { DidacticsService } from '../../services/didactics.service';
 
 import * as bootstrap from 'bootstrap';
-import {  DidaticaResponse } from '../interfaces/didatica-response.interface';
+import { DidaticaResponse } from '../interfaces/didatica-response.interface';
 
 import { NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PaginacaoDidaticaResponse } from '../interfaces/paginacao-didatica-response.interface';
 
@@ -17,51 +17,79 @@ import { PaginacaoDidaticaResponse } from '../interfaces/paginacao-didatica-resp
   templateUrl: './didactics.component.html',
   styleUrls: ['./didactics.component.css']
 })
-export class DidacticsComponent implements OnInit{
+export class DidacticsComponent implements OnInit {
   constructor(
-    private didaticaService: DidacticsService
+    private navegador: Router,
+    private route: ActivatedRoute,
+    private didaticaService: DidacticsService) {
 
-  ){
-    
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('codigo');
+      if (id) {
+        this.idturma = +id;
+      }
+    });
+
   }
-  idturma: number =1;
-  didaticas: DidaticaResponse[]= []
-  ultimaPagina:number =0;
-  paginaAtual:number =0;
+
+
+
+
+  idturma: number;
+  didaticas: DidaticaResponse[] = []
+  ultimaPagina: number = 0;
+  paginaAtual: number = 0;
 
   ngOnInit(): void {
-    this.coletar()
-  }
-  navegar(idcoreo: number){
-    console.log("pagina atual "+ this.paginaAtual)
-        console.log("pagina ultima "+ this.ultimaPagina)
-        console.log("didadita" + this.didaticas)
+    let a = Number(sessionStorage.getItem("pdidatica"));
+
+    if (isNaN(a)) {
+      this.coletar()
+    } else this.coletar(a);
+
 
   }
+  navegar(idcoreo: number) {
 
-  coletar(pagina:number = 0){
+    sessionStorage.setItem("pdidatica", this.paginaAtual.toString());
+
+    this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/' + idcoreo + '']);
+  }
+
+  navegar2(idcoreo: number) {
+
+    sessionStorage.setItem("pdidatica", this.paginaAtual.toString());
+
+    this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/criar']);
+  }
+
+  coletar(pagina: number = 0) {
     console.log("executado")
-    this.didaticaService.getDidatica(this.idturma, pagina).subscribe({
-      next: (data: PaginacaoDidaticaResponse) =>{
-        console.log(data)
-            console.log("sucesso")
 
-        this.didaticas = data.content;
-        this.ultimaPagina = data.totalPages
-        this.paginaAtual= data.number
+    if (pagina <= this.ultimaPagina || (pagina == 0 && this.ultimaPagina == 0)) {
 
-         console.log("pagina atual "+ this.paginaAtual)
-        console.log("pagina ultima "+ this.ultimaPagina)
-        console.log("didadita" + this.didaticas)
+      this.didaticaService.getDidatica(this.idturma, pagina).subscribe({
+        next: (data: PaginacaoDidaticaResponse) => {
+          console.log(data)
+          console.log("sucesso")
 
-      },
-      error: (erro:HttpErrorResponse) =>{
-        console.log(erro.status)
-                console.log(erro.message)
+          this.didaticas = data.content;
+          this.ultimaPagina = data.totalPages - 1
+          this.paginaAtual = pagina
 
-                    console.log("erro")
+          console.log("pagina atual " + this.paginaAtual)
+          console.log("pagina ultima " + this.ultimaPagina)
+          console.log("didadita" + this.didaticas)
 
-      }
-    })
+        },
+        error: (erro: HttpErrorResponse) => {
+          console.log(erro.status)
+          console.log(erro.error.message)
+
+          console.log("erro")
+
+        }
+      })
+    }
   }
 }

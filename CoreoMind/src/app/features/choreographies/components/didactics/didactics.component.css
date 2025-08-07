@@ -20,17 +20,19 @@
 
 button {
   background-color: #2e4ae1;
+  color: white;
 
   margin: 0;
   padding: 0;
   border: none;
-  color: white;
   line-height: 50%;
   font-weight: 600;
   border-radius: 6%;
   text-align: center;
   vertical-align: middle;
 }
+
+
 
 #historico {
   display: flex;
@@ -53,17 +55,23 @@ padding-top: 2%;
   width: 90%;
   height: 9%;
   padding-left: 1%;
+  cursor: pointer;
+
+}
+.card:hover {
+background-color: #abb5f0;
 }
 
 .card p {
   width: 15%;
   margin: 0;
+
 }
 .card .diciplina {
-  width: 46%;
+  width: 40%;
 }
 .card .numero {
-  width: 10%;
+  width: 13%;
 }
 footer {
   width: 100%;
@@ -74,7 +82,7 @@ footer {
   justify-content: center;
   align-items: center;
 
-  gap: 15%;
+  gap: 7.5%;
 }
 footer button {
   height: 100%;
@@ -86,4 +94,13 @@ height: 82%;
   width: 6%;
   margin: 0;
   padding: 0;
+}
+
+ button:hover{
+      background-color: #1e35b8;
+        color: rgba(255, 255, 255, 0.555);
+}
+.excessao button:hover{
+background-color: #2e4ae1;
+  color: white;
 }

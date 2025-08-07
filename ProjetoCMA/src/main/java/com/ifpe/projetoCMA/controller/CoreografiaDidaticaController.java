@@ -3,6 +3,9 @@ package com.ifpe.projetoCMA.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort.Direction;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ifpe.projetoCMA.controller.dto.AspectosDTO;
@@ -173,9 +177,16 @@ public class CoreografiaDidaticaController {
 	@Operation(summary = "Listar todas as coreografias didaticas de uma turma ", description = "caso a coreografia esteja visivel o aluno tera acesso a ela.")
 	@ApiResponse(responseCode = "200", description = "operação bem sucedido")
 	@GetMapping(value = "/listar")
-	public ResponseEntity<List<CoreoDidaticaResponse>> excluirPostagens(@PathVariable Long turmaid, JwtAuthenticationToken token) {
+	public ResponseEntity<Page<CoreoDidaticaResponse>> excluirPostagens(
+			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
+			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
+			@RequestParam(value = "ordarPor", defaultValue = "dataCricao") String ordarPor,
+			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem,
+			@PathVariable Long turmaid, JwtAuthenticationToken token) {
 
-		List<CoreoDidaticaResponse> response = service.listar(turmaid, Long.parseLong(token.getName()));
+		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);
+
+		Page<CoreoDidaticaResponse> response = service.listar(turmaid, Long.parseLong(token.getName()), pagi);
 
 		return ResponseEntity.ok(response);
 	}

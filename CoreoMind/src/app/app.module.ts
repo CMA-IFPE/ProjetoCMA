@@ -20,10 +20,9 @@ import { AlunosTabComponent } from './features/components/turma-detalhe/alunos-t
 import { AtividadesTabComponent } from './features/components/turma-detalhe/atividades-tab/atividades-tab.component';
 import { MuralPostagensComponent } from './features/components/turma-detalhe/mural-postagens/mural-postagens.component';
 import { ComentarioPostagemComponent } from './features/components/turma-detalhe/comentario-postagem/comentario-postagem.component';
-import { CoreodidaticaComponent } from './features/coreodidatica/coreodidatica.component';
 
 @NgModule({
-  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent, EntrarTurmaComponent, TurmaDetalheComponent, AlunosTabComponent, AtividadesTabComponent, MuralPostagensComponent, ComentarioPostagemComponent, CoreodidaticaComponent],
+  declarations: [AppComponent, LayoutComponent, HomeComponent, LobbyComponent, EntrarTurmaComponent, TurmaDetalheComponent, AlunosTabComponent, AtividadesTabComponent, MuralPostagensComponent, ComentarioPostagemComponent],
   imports: [
     BrowserModule,
     HttpClientModule,

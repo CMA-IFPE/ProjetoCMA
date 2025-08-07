@@ -7,13 +7,17 @@ import { DidacticsComponent } from './components/didactics/didactics.component';
 
 import { MetaLearningService } from './services/meta-learning.service';
 import { DidacticsService } from './services/didactics.service';
+import { ConsultarDidaticaComponent } from './components/consultar-didatica/consultar-didatica.component';
+import { CriarDidaticaComponent } from './components/criar-didatica/criar-didatica.component';
 
 
 
 @NgModule({
   declarations: [
     MetaLearningComponent,
-    DidacticsComponent
+    DidacticsComponent,
+    ConsultarDidaticaComponent,
+    CriarDidaticaComponent
   ],
   imports: [
     CommonModule,

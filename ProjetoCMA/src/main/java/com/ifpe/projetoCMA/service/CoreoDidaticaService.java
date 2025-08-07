@@ -6,6 +6,8 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -316,20 +318,15 @@ public class CoreoDidaticaService {
 	}
 
 	@Transactional(readOnly = true)
-	public List<CoreoDidaticaResponse> listar(Long turmaid, long professorID) {
+	public Page<CoreoDidaticaResponse> listar(Long turmaid, long professorID, PageRequest pagina) {
 		Turma turma = turmaRepo.findById(turmaid)
 				.orElseThrow(() -> new EntidadeNaoEncontradaException("Turma não foi encontrada."));
 
 		if (turma.getProfessor().getId().equals(professorID))
-			return repositorio.findAllByTurmaproprietaria(turma).stream().map(x -> x.toResponse()).collect(Collectors.toList());
+			return repositorio.findAllByTurmaproprietaria(turma,pagina).map(x -> x.toResponse());
 		else
-			return repositorio.findAllByTurmaproprietaria(turma).stream().map(x -> {
-				if (x.getPermissaoacesso()) {
-					return x.toResponse();
-				} else {
-					return null;
-				}
-			}).filter(Objects::nonNull).collect(Collectors.toList());
+			return repositorio.findAllByTurmaproprietariaAndPermissaoacesso(turma,true,pagina).map(x -> x.toResponse());
+
 
 	}
 

@@ -1,6 +1,6 @@
 <div id="corpo">
     <header id="cabecalho">
-        <button (click)="navegar(1)"> Adicionar Coreografia </button>
+        <button (click)="navegar2(1)"> Adicionar Coreografia </button>
     </header>
 
     <div id="historico">
@@ -19,10 +19,15 @@
 
     <footer>
         <div class="contornoBotao">
-            <button *ngIf="paginaAtual > 1 && didaticas.length > 0"> &lt; </button>
+            <button *ngIf="paginaAtual > 0 && didaticas.length > 0" (click)="coletar(paginaAtual-1)"> &lt; </button>
         </div>
+        <div class="contornoBotao excessao">
+            <button *ngIf=" (paginaAtual > 0) &&didaticas.length > 0"> {{paginaAtual}} </button>
+        </div>
+
         <div class="contornoBotao">
-            <button *ngIf="paginaAtual < ultimaPagina && didaticas.length > 0"> &gt; </button>
+            <button *ngIf="paginaAtual < ultimaPagina && didaticas.length > 0" (click)="coletar(paginaAtual+1)"> &gt;
+            </button>
         </div>
     </footer>
 </div>
