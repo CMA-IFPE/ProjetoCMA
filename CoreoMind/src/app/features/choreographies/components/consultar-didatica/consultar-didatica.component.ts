@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { DidaticaResponse } from '../interfaces/didatica-response.interface';
 
 @Component({
   selector: 'app-consultar-didatica',
@@ -6,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./consultar-didatica.component.css']
 })
 export class ConsultarDidaticaComponent {
-
+dados: DidaticaResponse = JSON.parse(sessionStorage.getItem("didatica") || '{}') as DidaticaResponse;
 }
+ 

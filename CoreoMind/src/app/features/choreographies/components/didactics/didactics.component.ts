@@ -17,7 +17,7 @@ import { PaginacaoDidaticaResponse } from '../interfaces/paginacao-didatica-resp
   templateUrl: './didactics.component.html',
   styleUrls: ['./didactics.component.css']
 })
-export class DidacticsComponent implements OnInit {
+export class DidacticsComponent {
   constructor(
     private navegador: Router,
     private route: ActivatedRoute,
@@ -30,6 +30,8 @@ export class DidacticsComponent implements OnInit {
       }
     });
 
+    this.coletar()
+
   }
 
 
@@ -40,27 +42,16 @@ export class DidacticsComponent implements OnInit {
   ultimaPagina: number = 0;
   paginaAtual: number = 0;
 
-  ngOnInit(): void {
-    let a = Number(sessionStorage.getItem("pdidatica"));
-
-    if (isNaN(a)) {
-      this.coletar()
-    } else this.coletar(a);
-
-
-  }
+ 
   navegar(idcoreo: number, didatica: DidaticaResponse) {
 
     sessionStorage.setItem("didatica", JSON.stringify(didatica));
-
-    sessionStorage.setItem("pdidatica", this.paginaAtual.toString());
-
     this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/' + idcoreo + '']);
   }
 
   navegar2(idcoreo: number) {
 
-    sessionStorage.setItem("pdidatica", this.paginaAtual.toString());
+    this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/' + idcoreo + '']);
 
     this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/criar']);
   }

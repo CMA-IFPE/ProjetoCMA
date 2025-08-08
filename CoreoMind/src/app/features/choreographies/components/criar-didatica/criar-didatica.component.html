@@ -1,1 +1,152 @@
-<p>criar-didatica works!</p>
+<header class="form-header">
+  <h2>Você está preenchendo uma coreografia didática</h2>
+  <button type="button" (click)="voltar()">Voltar</button>
+</header>
+<form #formRef="ngForm" (ngSubmit)="onSubmit()">
+
+  <label>
+    Metaaprendizagem:
+    <input name="metaaprendizagem" [(ngModel)]="formData.metaaprendizagem" required />
+  </label>
+
+  <label>
+    Metodologia Ativa:
+    <input name="metodologiaativa" [(ngModel)]="formData.metodologiaativa" required />
+  </label>
+
+  <label>
+    Nome da Disciplina:
+    <input name="nomeDisciplina" [(ngModel)]="formData.nomeDisciplina" required />
+  </label>
+
+  <label>
+    Conteúdo:
+    <textarea name="conteudo" [(ngModel)]="formData.conteudo" required></textarea>
+  </label>
+
+  <label>
+    Quantidade de Aulas:
+    <input type="number" name="quantidadeaulas" [(ngModel)]="formData.quantidadeaulas" required min="1" />
+  </label>
+
+  <label>
+    Duração da Aula (horas):
+    <input type="number" name="duracaoaula" [(ngModel)]="formData.duracaoaula" required min="1" />
+  </label>
+
+  <label>
+    Modalidade da Aula:
+    <select name="modalidadeaula" [(ngModel)]="formData.modalidadeaula" required>
+      <option value="" disabled selected>Selecione uma opção</option>
+      <option value="Presencial">Presencial</option>
+      <option value="Remoto">Remoto</option>
+      <option value="Híbrido">Híbrido</option>
+    </select>
+  </label>
+
+  <label>
+    O que pode ser feito para individualizar ou personalizar?:
+    <input name="opsfpip" [(ngModel)]="formData.opsfpip" required />
+  </label>
+  
+  <label>
+    Visível para alunos?
+    <select [(ngModel)]="formData.acesso" name="acesso" required>
+      <option [ngValue]="true">Sim</option>
+      <option [ngValue]="false">Não</option>
+    </select>
+  </label>
+
+  <section>
+
+    <h3>Materiais Didáticos</h3>
+    <input [(ngModel)]="novoMaterial.nome" name="nomeMaterial" placeholder="Nome" />
+    <input [(ngModel)]="novoMaterial.descricao" name="descricaoMaterial" placeholder="Descrição" />
+    <button type="button" (click)="adicionarMaterial()">Adicionar Material</button>
+    <ul>
+      <li *ngFor="let m of formData.materiaisdto">Nome: {{ m.nome }} - Descrição: {{ m.descricao }}</li>
+    </ul>
+  </section>
+
+  <section>
+
+    <h3>Plataformas Digitais</h3>
+    <input [(ngModel)]="novaPlataforma.nome" name="nomePlataforma" placeholder="Nome" />
+    <input [(ngModel)]="novaPlataforma.descricao" name="descricaoPlataforma" placeholder="Descrição" />
+    <button type="button" (click)="adicionarPlataforma()">Adicionar Plataforma</button>
+    <ul>
+      <li *ngFor="let p of formData.prataformasdigitaisdto">Nome: {{ p.nome }} - Descrição: {{ p.descricao }}</li>
+    </ul>
+
+  </section>
+
+  <section>
+    <h3>Recursos Individuais</h3>
+    <input [(ngModel)]="novoRecurso.nome" name="nomeRecurso" placeholder="Nome" />
+    <input [(ngModel)]="novoRecurso.descricao" name="descricaoRecurso" placeholder="Descrição" />
+    <button type="button" (click)="adicionarRecurso()">Adicionar Recurso</button>
+    <ul>
+      <li *ngFor="let r of formData.recursosIndividuadto">Nome: {{ r.nome }} - Descrição: {{ r.descricao }}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Aspectos</h3>
+    <input [(ngModel)]="novoAspecto.nome" name="nomeAspecto" placeholder="Nome" />
+    <input [(ngModel)]="novoAspecto.descricao" name="descricaoAspecto" placeholder="Descrição" />
+    <label>
+      Esse é um Aspecto possitivo?:
+      <input type="checkbox" [(ngModel)]="novoAspecto.positivo" name="positivoAspecto" />
+    </label>
+    <button type="button" (click)="adicionarAspecto()">Adicionar Aspecto</button>
+    <ul>
+      <li *ngFor="let a of formData.aspectosdto">
+        Nome: {{ a.nome }} - Descrição: {{ a.descricao }} - Tipo: ({{ a.positivo ? 'Positivo' : 'Negativo' }})
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Momento Didático</h3>
+
+    <input [(ngModel)]="novoMomento.duracao" name="duracaoMomento" type="number" placeholder="Duração" />
+    <input [(ngModel)]="novoMomento.acaoCognitiva" name="acaoCognitiva" placeholder="Ação Cognitiva" />
+    <input [(ngModel)]="novoMomento.avaliacao" name="avaliacao" placeholder="Avaliação" />
+    <input [(ngModel)]="novoMomento.criterioAvaliacao" name="criterio" placeholder="Critério de Avaliação" />
+
+    <h4>Métodos</h4>
+    <input [(ngModel)]="novoMetodo.nome" name="metodoNome" placeholder="Nome do Método" />
+    <input [(ngModel)]="novoMetodo.descricao" name="metodoDescricao" placeholder="Descrição do Método" />
+    <button type="button" (click)="adicionarMetodo()">Adicionar Método</button>
+
+    <ul>
+      <li *ngFor="let metodo of novoMomento.metodos">
+        Nome: {{ metodo.nome }} - Descrição: {{ metodo.descricao }}
+      </li>
+    </ul>
+
+    <button type="button" (click)="adicionarMomento()">Adicionar Momento</button>
+
+    <ul>
+      <li *ngFor="let m of formData.momentosdto">
+        <p>
+          <strong>Duração:</strong> {{ m.duracao }} |
+          <strong>Ação Cognitiva:</strong> {{ m.acaoCognitiva }} |
+          <strong>Avaliação:</strong> {{ m.avaliacao }}<br />
+          <strong>Critério:</strong> {{ m.criterioAvaliacao }}
+        </p>
+        <p><strong>Métodos:</strong></p>
+        <ul>
+          <li *ngFor="let metodo of m.metodos">
+            Nome: {{ metodo.nome }} - Descrição: {{ metodo.descricao }}
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+
+
+  <button id="envio" type="submit"
+    [disabled]="!formRef.valid || formData.aspectosdto.length<1 || formData.materiaisdto.length<1 || formData.momentosdto.length<1 || formData.prataformasdigitaisdto.length<1 || formData.recursosIndividuadto.length<1 ">Enviar</button>
+</form>

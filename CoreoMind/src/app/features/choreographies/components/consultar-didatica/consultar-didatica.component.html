@@ -1,1 +1,67 @@
-<p>consultar-didatica works!</p>
+<div class="didatica-container" *ngIf="dados">
+  <h2>Disciplina: {{ dados.nomeDisciplina }}</h2>
+  <p><strong>Docente:</strong> {{ dados.Docente }}</p>
+  <p><strong>Meta de Aprendizagem:</strong> {{ dados.metaaprendizagem }}</p>
+  <p><strong>Metodologia Ativa:</strong> {{ dados.metodologiaativa }}</p>
+  <p><strong>Conteúdo:</strong> {{ dados.conteudo }}</p>
+  <p><strong>Quantidade de Aulas:</strong> {{ dados.quantidadeaulas }}</p>
+  <p><strong>Duração da Aula:</strong> {{ dados.duracaoaula }} minutos</p>
+  <p><strong>Modalidade:</strong> {{ dados.modalidadeaula }}</p>
+  <p><strong>O que pode ser feito para individualizar ou personalizar?:</strong> {{ dados.opsfpip }}</p>
+  <p><strong>Quantidade de Alunos:</strong> {{ dados.quantidadeAlunos }}</p>
+  <p><strong>Data de Criação:</strong> {{ dados.dataCriacao }}</p>
+
+    <Section>
+
+  <h3>Materiais</h3>
+  <ul>
+    <li *ngFor="let m of dados.materiaisdto">
+      <strong>Nome: {{ m.nome }} : </strong>Descrição: {{ m.descricao }}
+    </li>
+  </ul>
+      </Section>
+
+<section>
+  <h3>Plataformas Digitais</h3>
+  <ul>
+    <li *ngFor="let p of dados.prataformasdigitaisdto">
+      <strong>Nome: {{ p.nome }} : </strong> Descrição: {{ p.descricao }}
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h3>Momentos</h3>
+  <div *ngFor="let momento of dados.momentosdto">
+    <p><strong>Duração:</strong> {{ momento.duracao }} minutos</p>
+    <p><strong>Ação Cognitiva:</strong> {{ momento.acaoCognitiva }}</p>
+    <p><strong>Avaliação:</strong> {{ momento.avaliacao }}</p>
+    <p><strong>Critério de Avaliação:</strong> {{ momento.criterioAvaliacao }}</p>
+    <p><strong>Métodos:</strong></p>
+    <ul>
+      <li *ngFor="let metodo of momento.metodos">
+        <strong>Nome: {{ metodo.nome }}:</strong>Descrição: {{ metodo.descricao }}
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h3>Recursos Individuais</h3>
+  <ul>
+    <li *ngFor="let r of dados.recursosIndividuadto">
+      <strong>Nome: {{ r.nome }}:</strong>Descrição: {{ r.descricao }}
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h3>Aspectos</h3>
+  <ul>
+    <li *ngFor="let a of dados.aspectosdto">
+      <strong>Nome: {{ a.nome }} Tipo: ({{ a.positivo ? 'Positivo' : 'Negativo' }}):</strong>
+      Descrição: {{ a.descricao }}
+    </li>
+  </ul>
+  </section>
+</div>
