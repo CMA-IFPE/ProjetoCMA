@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import com.ifpe.projetoCMA.controller.dto.MetodoDTO;
 import com.ifpe.projetoCMA.controller.dto.MomentoDTO;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -25,7 +26,7 @@ public class Momento {
 	@JoinColumn(name = "coreodidatica_id")
 	private CoreoDidatica coreodidatica;
 	
-	@OneToMany(mappedBy = "momento")
+	@OneToMany(mappedBy = "momento", cascade = CascadeType.ALL)
 	private List<metodo> metodos;
 	
 	private int duracao;

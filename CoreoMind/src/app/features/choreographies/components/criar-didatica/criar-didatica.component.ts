@@ -4,7 +4,6 @@ import { DidaticaRequest } from '../interfaces/didatica-request.interface';
 import { DidacticsService } from '../../services/didactics.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 
 @Component({
@@ -18,8 +17,7 @@ export class CriarDidaticaComponent {
   constructor(
     private navegador: Router,
     private route: ActivatedRoute,
-    private didaticaService: DidacticsService,
-    private location: Location) {
+    private didaticaService: DidacticsService) {
 
     this.route.paramMap.subscribe(params => {
       const id = params.get('codigo');
@@ -85,9 +83,9 @@ export class CriarDidaticaComponent {
 
   }
 
-  voltar() {
-    this.location.back();
-  }
+   voltar(){
+        this.navegador.navigate(['client/turma/'+this.idturma+'/coreografias/didaticas']);
+      }
 
   adicionarMaterial() {
     if (this.novoMaterial.nome && this.novoMaterial.descricao) {

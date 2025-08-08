@@ -1,3 +1,8 @@
+<header class="form-header">
+  <h2>Você está visualizando uma coreografia didática</h2>
+  <button type="button" (click)="voltar()">Voltar Para a Lista de Coreografias</button>
+</header>
+
 <div class="didatica-container" *ngIf="dados">
   <h2>Disciplina: {{ dados.nomeDisciplina }}</h2>
   <p><strong>Docente:</strong> {{ dados.Docente }}</p>
@@ -16,7 +21,7 @@
   <h3>Materiais</h3>
   <ul>
     <li *ngFor="let m of dados.materiaisdto">
-      <strong>Nome: {{ m.nome }} : </strong>Descrição: {{ m.descricao }}
+      <strong>Nome: </strong>{{ m.nome }} : <strong>Descrição: </strong>{{ m.descricao }}
     </li>
   </ul>
       </Section>
@@ -25,7 +30,7 @@
   <h3>Plataformas Digitais</h3>
   <ul>
     <li *ngFor="let p of dados.prataformasdigitaisdto">
-      <strong>Nome: {{ p.nome }} : </strong> Descrição: {{ p.descricao }}
+      <strong>Nome: </strong>{{ p.nome }} :  <strong>Descrição: </strong>{{ p.descricao }}
     </li>
   </ul>
 </section>
@@ -40,7 +45,7 @@
     <p><strong>Métodos:</strong></p>
     <ul>
       <li *ngFor="let metodo of momento.metodos">
-        <strong>Nome: {{ metodo.nome }}:</strong>Descrição: {{ metodo.descricao }}
+        <strong>Nome: </strong>{{ metodo.nome }} : <strong>Descrição: </strong>{{ metodo.descricao }}
       </li>
     </ul>
   </div>
@@ -50,7 +55,7 @@
   <h3>Recursos Individuais</h3>
   <ul>
     <li *ngFor="let r of dados.recursosIndividuadto">
-      <strong>Nome: {{ r.nome }}:</strong>Descrição: {{ r.descricao }}
+      <strong>Nome: </strong>{{ r.nome }} : <strong>Descrição:</strong> {{ r.descricao }}
     </li>
   </ul>
 </section>
@@ -59,8 +64,8 @@
   <h3>Aspectos</h3>
   <ul>
     <li *ngFor="let a of dados.aspectosdto">
-      <strong>Nome: {{ a.nome }} Tipo: ({{ a.positivo ? 'Positivo' : 'Negativo' }}):</strong>
-      Descrição: {{ a.descricao }}
+      <strong>Nome: </strong>{{ a.nome }} <strong>Tipo:</strong> ({{ a.positivo ? 'Positivo' : 'Negativo' }}) : <strong>
+      Descrição: </strong>{{ a.descricao }}
     </li>
   </ul>
   </section>

@@ -181,7 +181,7 @@ public class CoreografiaDidaticaController {
 			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
 			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
 			@RequestParam(value = "ordarPor", defaultValue = "dataCricao") String ordarPor,
-			@RequestParam(value = "ordem", defaultValue = "ASC") String ordem,
+			@RequestParam(value = "ordem", defaultValue = "DESC") String ordem,
 			@PathVariable Long turmaid, JwtAuthenticationToken token) {
 
 		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);

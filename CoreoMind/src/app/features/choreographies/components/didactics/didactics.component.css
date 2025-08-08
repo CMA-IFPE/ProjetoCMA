@@ -10,7 +10,8 @@
   flex-direction: row;
   align-items: end;
   justify-content: end;
-  padding-right: 10%;
+  padding-right: 5%;
+  gap: 5%;
 }
 
 #cabecalho button {
@@ -104,3 +105,5 @@ height: 82%;
 background-color: #2e4ae1;
   color: white;
 }
+
+

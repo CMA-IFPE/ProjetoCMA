@@ -35,14 +35,14 @@ export class DidacticsComponent {
   }
 
 
-
-
+  professor: string = '["professor"]'
+  papel: string | null = sessionStorage.getItem("roles")
   idturma: number;
   didaticas: DidaticaResponse[] = []
   ultimaPagina: number = 0;
   paginaAtual: number = 0;
 
- 
+
   navegar(idcoreo: number, didatica: DidaticaResponse) {
 
     this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/' + idcoreo + '']);
@@ -76,5 +76,9 @@ export class DidacticsComponent {
         }
       })
     }
+  }
+
+  voltar() {
+    this.navegador.navigate(['client/turma/' + this.idturma + '']);
   }
 }

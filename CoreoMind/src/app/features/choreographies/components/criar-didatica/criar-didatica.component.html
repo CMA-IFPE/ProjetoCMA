@@ -1,7 +1,8 @@
 <header class="form-header">
   <h2>Você está preenchendo uma coreografia didática</h2>
   <button type="button" (click)="voltar()">Voltar</button>
-</header>
+</header>     
+
 <form #formRef="ngForm" (ngSubmit)="onSubmit()">
 
   <label>
@@ -48,7 +49,7 @@
     O que pode ser feito para individualizar ou personalizar?:
     <input name="opsfpip" [(ngModel)]="formData.opsfpip" required />
   </label>
-  
+
   <label>
     Visível para alunos?
     <select [(ngModel)]="formData.acesso" name="acesso" required>

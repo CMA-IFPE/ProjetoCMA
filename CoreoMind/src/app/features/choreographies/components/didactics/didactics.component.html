@@ -1,12 +1,16 @@
 <div id="corpo">
     <header id="cabecalho">
-        <button (click)="navegar2(1)"> Adicionar Coreografia </button>
+        <button type="button" (click)="voltar()">Voltar Para a Turma</button>
+
+        <button (click)="navegar2(1)" *ngIf="papel=== professor"> Adicionar Coreografia </button>
     </header>
+
 
     <div id="historico">
 
 
-        <div class="card" *ngFor="let didaticaIterada of didaticas" (click)="navegar(didaticaIterada.id, didaticaIterada)">
+        <div class="card" *ngFor="let didaticaIterada of didaticas"
+            (click)="navegar(didaticaIterada.id, didaticaIterada)">
             <p>data: {{didaticaIterada.dataCriacao}} </p>
             <p class="numero">N° Aulas: {{didaticaIterada.quantidadeaulas}} </p>
             <p class="numero">N° Alunos: {{didaticaIterada.quantidadeAlunos}} </p>

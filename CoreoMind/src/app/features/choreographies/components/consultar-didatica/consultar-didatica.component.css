@@ -86,3 +86,38 @@ section {
     font-size: 0.95rem;
   }
 }
+
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2e4ae1;
+  color: white;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.form-header h2 {
+  margin: 0;
+    color: white;
+
+  font-size: 1.2rem;
+}
+
+.form-header button {
+  background-color: white;
+  color: #2e4ae1;
+  border: 1px solid #2e4ae1;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.form-header button:hover {
+  background-color: #e5e8ff;
+}
+

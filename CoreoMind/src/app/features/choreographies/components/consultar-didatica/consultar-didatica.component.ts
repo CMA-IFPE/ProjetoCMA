@@ -46,5 +46,9 @@ export class ConsultarDidaticaComponent {
           }
         })
       }
+
+      voltar(){
+        this.navegador.navigate(['client/turma/'+this.idturma+'/coreografias/didaticas']);
+      }
 }
  
