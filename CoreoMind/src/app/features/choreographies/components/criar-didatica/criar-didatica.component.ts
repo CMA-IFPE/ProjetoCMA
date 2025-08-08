@@ -69,7 +69,6 @@ export class CriarDidaticaComponent {
     this.didaticaService.criarDidatica(this.formData, this.idturma).subscribe({
       next: (dados: DidaticaResponse) => {
         console.log(dados)
-        sessionStorage.setItem("didatica", JSON.stringify(dados));
 
         this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/' + dados.id + '']);
 

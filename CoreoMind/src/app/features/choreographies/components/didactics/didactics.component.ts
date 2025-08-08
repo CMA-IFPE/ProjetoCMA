@@ -45,7 +45,6 @@ export class DidacticsComponent {
  
   navegar(idcoreo: number, didatica: DidaticaResponse) {
 
-    sessionStorage.setItem("didatica", JSON.stringify(didatica));
     this.navegador.navigate(['client/turma/' + this.idturma + '/coreografias/didaticas/' + idcoreo + '']);
   }
 

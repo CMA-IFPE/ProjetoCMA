@@ -1,6 +1,7 @@
 package com.ifpe.projetoCMA.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -15,6 +16,10 @@ public interface RepositorioCoreoDidatica extends JpaRepository<CoreoDidatica, L
 
 	Page<CoreoDidatica> findAllByTurmaproprietaria(Turma turma, PageRequest pagina);
 	Page<CoreoDidatica> findAllByTurmaproprietariaAndPermissaoacesso(Turma turma,Boolean permissao, PageRequest pagina);
+
+	Optional<CoreoDidatica> findByIdAndTurmaproprietaria(Long coreoid, Turma turma);
+
+	Optional<CoreoDidatica> findByIdAndTurmaproprietariaAndPermissaoacesso(Long coreoid,Turma turma, boolean acesso);
 
 
 }

@@ -27,6 +27,12 @@ export class DidacticsService {
     );
   }
 
+   buscar(idcoreo:number, turmaId: number): Observable<DidaticaResponse> {
+    return this.http.get<DidaticaResponse>(
+      `${this.urlBase}/turma/${turmaId}/didatica/buscar/${idcoreo}`
+    );
+  }
+
   addmaterial(turmaId: number, didaticaId: number, pagina = 0, material: MaterialDTO[]): Observable<PaginacaoDidaticaResponse> {
     return this.http.put<PaginacaoDidaticaResponse>(
       `${this.urlBase}/turma/${turmaId}/didatica/anexar/${didaticaId}/materiais?pagina=${pagina}`,

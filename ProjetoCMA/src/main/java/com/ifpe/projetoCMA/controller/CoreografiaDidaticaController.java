@@ -177,7 +177,7 @@ public class CoreografiaDidaticaController {
 	@Operation(summary = "Listar todas as coreografias didaticas de uma turma ", description = "caso a coreografia esteja visivel o aluno tera acesso a ela.")
 	@ApiResponse(responseCode = "200", description = "operação bem sucedido")
 	@GetMapping(value = "/listar")
-	public ResponseEntity<Page<CoreoDidaticaResponse>> excluirPostagens(
+	public ResponseEntity<Page<CoreoDidaticaResponse>> listar(
 			@RequestParam(value = "pagina", defaultValue = "0") Integer pagina,
 			@RequestParam(value = "linhas", defaultValue = "10") Integer linhas,
 			@RequestParam(value = "ordarPor", defaultValue = "dataCricao") String ordarPor,
@@ -187,6 +187,18 @@ public class CoreografiaDidaticaController {
 		PageRequest pagi = PageRequest.of(pagina, linhas, Direction.valueOf(ordem), ordarPor);
 
 		Page<CoreoDidaticaResponse> response = service.listar(turmaid, Long.parseLong(token.getName()), pagi);
+
+		return ResponseEntity.ok(response);
+	}
+	
+	@ApiResponse(responseCode = "200", description = "operação bem sucedido")
+	@ApiResponse(responseCode = "404", description = "operação bem sucedido")
+	@GetMapping(value = "/buscar/{coreoId}")
+	public ResponseEntity<CoreoDidaticaResponse> buscarCireigrafia(
+			@PathVariable Long turmaid,@PathVariable Long coreoId, JwtAuthenticationToken token) {
+
+
+		CoreoDidaticaResponse response = service.buscar(coreoId, turmaid, Long.parseLong(token.getName()));
 
 		return ResponseEntity.ok(response);
 	}
