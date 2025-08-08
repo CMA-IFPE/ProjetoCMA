@@ -81,6 +81,7 @@ public class CoreoDidatica {
 		this.metaaprendizagem = request.metaaprendizagem();
 		this.metodologiaativa = request.metodologiaativa();
 		this.conteudo = request.conteudo();
+		this.nomeDisciplina = request.nomeDisciplina();
 		this.quantidadeaulas = request.quantidadeaulas();
 		this.duracaoaula = request.duracaoaula();
 		this.modalidadeaula = request.modalidadeaula();
@@ -92,8 +93,11 @@ public class CoreoDidatica {
 	public String formatarTempo() {
 		
 		String data = dataCricao.getDayOfMonth() + "/";
-		data += dataCricao.getMonth() + "/";
-		data += dataCricao.getYear();
+		
+		if(dataCricao.getMonthValue()<10) {
+			data += "0"+ dataCricao.getMonthValue() + "/";
+		}else data += dataCricao.getMonthValue() + "/";
+			data += dataCricao.getYear();
 		
 		return data;
 	}

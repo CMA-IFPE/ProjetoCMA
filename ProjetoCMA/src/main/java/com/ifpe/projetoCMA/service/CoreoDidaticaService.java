@@ -2,10 +2,11 @@ package com.ifpe.projetoCMA.service;
 
 import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,12 +25,12 @@ import com.ifpe.projetoCMA.entity.Plataforma;
 import com.ifpe.projetoCMA.entity.RecursosIndividua;
 import com.ifpe.projetoCMA.entity.Turma;
 import com.ifpe.projetoCMA.entity.Usuario;
+import com.ifpe.projetoCMA.entity.metodo;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
 import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
 import com.ifpe.projetoCMA.repository.RepositorioCoreoDidatica;
 import com.ifpe.projetoCMA.repository.RepositorioTurmas;
 import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
-
 
 @Service
 public class CoreoDidaticaService {
@@ -60,6 +61,64 @@ public class CoreoDidaticaService {
 			throw new OperacaoNaoPermitidaException("Professor não é o professor da turma.");
 
 		CoreoDidatica entidade = new CoreoDidatica(request, professor, turma);
+
+		entidade.setPermissaoacesso(request.acesso());
+		if (request.aspectosdto() != null) {
+
+			final CoreoDidatica coreo = entidade;
+
+			List<Aspectos> aspectos = request.aspectosdto().stream().map(x -> new Aspectos(x, coreo))
+					.collect(Collectors.toList());
+
+			entidade.setAspectos(aspectos);
+		}
+
+		if (request.materiaisdto() != null) {
+
+			final CoreoDidatica coreo = entidade;
+
+			List<Materiais> materia = request.materiaisdto().stream().map(x -> new Materiais(x, coreo))
+					.collect(Collectors.toList());
+
+			entidade.setMateriais(materia);
+		}
+
+		if (request.prataformasdigitaisdto() != null) {
+
+			final CoreoDidatica coreo = entidade;
+
+			List<Plataforma> plataforma = request.prataformasdigitaisdto().stream().map(x -> new Plataforma(x, coreo))
+					.collect(Collectors.toList());
+
+			entidade.setPrataformasdigitais(plataforma);
+		}
+
+		if (request.recursosIndividuadto() != null) {
+
+			final CoreoDidatica coreo = entidade;
+
+			List<RecursosIndividua> recursos = request.recursosIndividuadto().stream()
+					.map(x -> new RecursosIndividua(x, coreo)).collect(Collectors.toList());
+
+			entidade.setRecursosIndividua(recursos);
+		}
+
+		if (request.momentosdto() != null) {
+
+			final CoreoDidatica coreo = entidade;
+
+			List<Momento> momentos = request.momentosdto().stream().map(x -> {
+
+				Momento m = new Momento(x, coreo);
+
+				List<metodo> metodos = x.metodos().stream().map(y -> new metodo(y, m)).collect(Collectors.toList());
+
+				m.setMetodos(metodos);
+				return m;
+			}).collect(Collectors.toList());
+
+			entidade.setMomentos(momentos);
+		}
 
 		entidade.setDataCricao(OffsetDateTime.now());
 
@@ -316,20 +375,34 @@ public class CoreoDidaticaService {
 	}
 
 	@Transactional(readOnly = true)
-	public List<CoreoDidaticaResponse> listar(Long turmaid, long professorID) {
+	public Page<CoreoDidaticaResponse> listar(Long turmaid, long professorID, PageRequest pagina) {
 		Turma turma = turmaRepo.findById(turmaid)
 				.orElseThrow(() -> new EntidadeNaoEncontradaException("Turma não foi encontrada."));
 
 		if (turma.getProfessor().getId().equals(professorID))
-			return repositorio.findAllByTurmaproprietaria(turma).stream().map(x -> x.toResponse()).collect(Collectors.toList());
+			return repositorio.findAllByTurmaproprietaria(turma, pagina).map(x -> x.toResponse());
 		else
-			return repositorio.findAllByTurmaproprietaria(turma).stream().map(x -> {
-				if (x.getPermissaoacesso()) {
-					return x.toResponse();
-				} else {
-					return null;
-				}
-			}).filter(Objects::nonNull).collect(Collectors.toList());
+			return repositorio.findAllByTurmaproprietariaAndPermissaoacesso(turma, true, pagina)
+					.map(x -> x.toResponse());
+
+	}
+
+	@Transactional(readOnly = true)
+	public CoreoDidaticaResponse buscar(Long coreoid, Long turmaid, long professorID) {
+		Turma turma = turmaRepo.findById(turmaid)
+				.orElseThrow(() -> new EntidadeNaoEncontradaException("Turma não foi encontrada."));
+
+		if (turma.getProfessor().getId().equals(professorID)) {
+			CoreoDidatica didatica = repositorio.findByIdAndTurmaproprietaria(coreoid, turma)
+					.orElseThrow(() -> new EntidadeNaoEncontradaException("Coreografia não foi encontrada."));
+
+			return didatica.toResponse();
+		} else {
+			CoreoDidatica didatica = repositorio.findByIdAndTurmaproprietariaAndPermissaoacesso(coreoid, turma, true)
+					.orElseThrow(() -> new EntidadeNaoEncontradaException("Coreografia não foi encontrada."));
+
+			return didatica.toResponse();
+		}
 
 	}
 

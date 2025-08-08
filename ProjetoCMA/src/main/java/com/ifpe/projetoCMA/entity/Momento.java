@@ -1,9 +1,12 @@
 package com.ifpe.projetoCMA.entity;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+import com.ifpe.projetoCMA.controller.dto.MetodoDTO;
 import com.ifpe.projetoCMA.controller.dto.MomentoDTO;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,7 +26,7 @@ public class Momento {
 	@JoinColumn(name = "coreodidatica_id")
 	private CoreoDidatica coreodidatica;
 	
-	@OneToMany(mappedBy = "momento")
+	@OneToMany(mappedBy = "momento", cascade = CascadeType.ALL)
 	private List<metodo> metodos;
 	
 	private int duracao;
@@ -37,7 +40,7 @@ public class Momento {
 	public Momento(){}
 	
 	public Momento(MomentoDTO dto, CoreoDidatica coreodidatica){
-		this.metodos = dto.metodos();
+		this.metodos = dto.metodos().stream().map(x -> new metodo(x, this)).collect(Collectors.toList());
 		this.duracao = dto.duracao();
 		this.acaoCognitiva = dto.acaoCognitiva();
 		this.avaliacao = dto.avaliacao();
@@ -46,7 +49,13 @@ public class Momento {
 	}
 	
 	public MomentoDTO toResponse() {
-		return new MomentoDTO(this.metodos,this.duracao,this.acaoCognitiva, this.avaliacao, this.criterioAvaliacao );
+		List<MetodoDTO> dto = this.metodos.stream().map(x -> x.toResponse()).collect(Collectors.toList());
+		
+		return new MomentoDTO(dto
+				,this.duracao
+				,this.acaoCognitiva
+				, this.avaliacao,
+				this.criterioAvaliacao );
 	}
 
 	public Long getId() {

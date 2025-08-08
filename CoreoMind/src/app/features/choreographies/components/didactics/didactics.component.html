@@ -1,1 +1,37 @@
-<p>didactics works!</p>
+<div id="corpo">
+    <header id="cabecalho">
+        <button type="button" (click)="voltar()">Voltar Para a Turma</button>
+
+        <button (click)="navegar2(1)" *ngIf="papel=== professor"> Adicionar Coreografia </button>
+    </header>
+
+
+    <div id="historico">
+
+
+        <div class="card" *ngFor="let didaticaIterada of didaticas"
+            (click)="navegar(didaticaIterada.id, didaticaIterada)">
+            <p>data: {{didaticaIterada.dataCriacao}} </p>
+            <p class="numero">N° Aulas: {{didaticaIterada.quantidadeaulas}} </p>
+            <p class="numero">N° Alunos: {{didaticaIterada.quantidadeAlunos}} </p>
+            <p class="diciplina">Disciplina: {{didaticaIterada.nomeDisciplina}} </p>
+        </div>
+
+
+
+    </div>
+
+    <footer>
+        <div class="contornoBotao">
+            <button *ngIf="paginaAtual > 0 && didaticas.length > 0" (click)="coletar(paginaAtual-1)"> &lt; </button>
+        </div>
+        <div class="contornoBotao excessao">
+            <button *ngIf=" (paginaAtual > 0) &&didaticas.length > 0"> {{paginaAtual}} </button>
+        </div>
+
+        <div class="contornoBotao">
+            <button *ngIf="paginaAtual < ultimaPagina && didaticas.length > 0" (click)="coletar(paginaAtual+1)"> &gt;
+            </button>
+        </div>
+    </footer>
+</div>

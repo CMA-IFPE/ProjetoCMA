@@ -31,7 +31,7 @@ import { ComentarioPostagemComponent } from './features/components/turma-detalhe
     TemplateModule,
     AuthModule,
     QuestionnairesModule,
-    ChoreographiesModule,
+    ChoreographiesModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true },

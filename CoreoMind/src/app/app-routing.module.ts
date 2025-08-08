@@ -16,6 +16,8 @@ import { DidacticsComponent } from './features/choreographies/components/didacti
 import { authGuard } from './features/auth/services/guards/auth.guard';
 import { EntrarTurmaComponent } from './features/components/entrar-turma/entrar-turma.component';
 import { TurmaDetalheComponent } from './features/components/turma-detalhe/turma-detalhe/turma-detalhe.component';
+import { CriarDidaticaComponent } from './features/choreographies/components/criar-didatica/criar-didatica.component';
+import { ConsultarDidaticaComponent } from './features/choreographies/components/consultar-didatica/consultar-didatica.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -32,7 +34,10 @@ const routes: Routes = [
       { path: 'vark', component: VarkComponent },
       { path: 'questionarios-info', component: QuestionariosInfoComponent },
       { path: 'meta-aprendizagem', component: MetaLearningComponent },
-      { path: 'didatica', component: DidacticsComponent },
+      { path: 'turma/:codigo/coreografias/didaticas/criar', component: CriarDidaticaComponent },
+      { path: 'turma/:codigo/coreografias/didaticas/:didaticaid', component: ConsultarDidaticaComponent },
+      { path: 'turma/:codigo/coreografias/didaticas', component: DidacticsComponent },
+
       { path: 'lobby', component: LobbyComponent },
       { path: 'entrar-turma/:id', component: EntrarTurmaComponent },
       { path: 'turma/:codigo', component: TurmaDetalheComponent },
@@ -50,4 +55,4 @@ const routes: Routes = [
   ],
   exports: [RouterModule],
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }
