@@ -108,20 +108,26 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 999;
 }
 
 .modal-conteudo {
-  background-color: #fff;
+ background: #fff;
   padding: 20px;
   border-radius: 8px;
-  max-width: 400px;
-  width: 90%;
+  max-width: 600px;
+  max-height: 80vh; /* Limita a altura do modal */
+  overflow-y: auto; /* Adiciona rolagem vertical */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+.modal-conteudo h3 {
+  margin-top: 0;
+}
 
 .sobre-questionarios {
   padding: 0 15px;

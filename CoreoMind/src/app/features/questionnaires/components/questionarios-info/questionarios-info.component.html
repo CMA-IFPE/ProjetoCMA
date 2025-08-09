@@ -62,25 +62,44 @@
 
     <!-- Modal de Estilo VARK -->
   <div class="modal-overlay" *ngIf="mostrarModalVark">
-    <div class="modal-conteudo">
-      <h3>Seu Estilo VARK: {{ formatarNomeEstiloVark(estiloVarkNome) }}</h3>
-       <p>
-        {{
-          estilosVarkInfo[estiloVarkNome] ||
-          'Informações não disponíveis para este estilo.'
-        }}
-      </p>
-      <button (click)="fecharModalVark()">Fechar</button>
+  <div class="modal-conteudo">
+    <h3>Seu Estilo VARK: {{ estilosVarkInfo[estiloVarkNome].nome }}</h3>
+
+    <p><strong>Abreviação:</strong> {{ estilosVarkInfo[estiloVarkNome].abreviacao }}</p>
+
+    <p><strong>Descrição: </strong> <span [innerHTML]="estilosVarkInfo[estiloVarkNome].descricao"></span></p>
+
+    <div *ngIf="estilosVarkInfo[estiloVarkNome]?.estrategias?.length">
+      <strong>Estratégias de Estudo:</strong>
+      <ul>
+        <li *ngFor="let estrategia of estilosVarkInfo[estiloVarkNome].estrategias">
+          {{ estrategia }}
+        </li>
+      </ul>
     </div>
+
+    <button (click)="fecharModalVark()">Fechar</button>
   </div>
+</div>
 
    <!-- Modal de Estilo Honney Alonso -->
   <div class="modal-overlay" *ngIf="mostrarModalHonney">
     <div class="modal-conteudo">
-      <h3>Seu Estilo Honey-Alonso: {{ formatarNomeEstiloHonney(estiloHonneyNome) }}</h3>
-      <p>
-        {{ estilosHonneyInfo[estiloHonneyNome] || 'Informações não disponíveis.' }}
-      </p>
+      <h3>Seu Estilo Honey-Alonso: {{ estilosHonneyInfo[estiloHonneyNome].nome }}</h3>
+
+      <p><strong>Abreviação:</strong> {{ estilosHonneyInfo[estiloHonneyNome].abreviacao }}</p>
+
+      <p><strong>Descrição: </strong> <span [innerHTML]="estilosHonneyInfo[estiloHonneyNome].descricao"></span></p>
+
+      <div *ngIf="estilosHonneyInfo[estiloHonneyNome]?.estrategias?.length">
+        <strong>Estratégias de Estudo:</strong>
+        <ul>
+          <li *ngFor="let estrategia of estilosHonneyInfo[estiloHonneyNome].estrategias">
+            {{ estrategia }}
+          </li>
+        </ul>
+      </div>
+
       <button (click)="fecharModalHonney()">Fechar</button>
     </div>
   </div>

@@ -11,7 +11,6 @@ import { renderHonneyChart } from '../../utils/honney-chart';
 
 import { estilosVarkInfo as estilosVarkInfoBase } from '../../utils/vark-info';
 import { estilosHonneyInfo as estilosHonneyInfoBase } from './../../utils/honney-info';
-import { completarCombinacoes } from './../../utils/completar-combinacoes';
 
 @Component({
   selector: 'app-questionarios-info',
@@ -27,8 +26,8 @@ export class QuestionariosInfoComponent implements OnInit {
   estiloHonneyNome = '';
   infoSelecionado = '';
 
-  readonly estilosVarkInfo = completarCombinacoes(estilosVarkInfoBase);
-  readonly estilosHonneyInfo = completarCombinacoes(estilosHonneyInfoBase);
+  readonly estilosVarkInfo = estilosVarkInfoBase;
+  readonly estilosHonneyInfo = estilosHonneyInfoBase;
 
   @ViewChild('varkMiniChart') varkMiniChart!: ElementRef<HTMLCanvasElement>;
   varkMiniChartInstance: any;
@@ -50,7 +49,8 @@ export class QuestionariosInfoComponent implements OnInit {
     Visual: 'Visual',
     Auditivo: 'Auditivo',
     'Leitura e Escrita': 'Leitura e Escrita',
-    Cinestesico: 'Cinestésico',
+    Cinestesico: 'Cinestésica',
+    Multimodal: 'Multimodal',
   };
 
   formatarNomeEstiloHonney(estilo: string): string {
@@ -125,14 +125,10 @@ export class QuestionariosInfoComponent implements OnInit {
 
   definirEstiloPersonalizado(
     estilosEmpatados: string[],
-    estilosInfo: { [key: string]: string }
+    estilosInfo: { [key: string]: any }
   ): string {
     if (estilosEmpatados.length === 1) {
       return estilosEmpatados[0];
-    } else if (estilosEmpatados.length >= 2 && estilosEmpatados.length <= 3) {
-      const chaveComposta = estilosEmpatados.sort().join('-');
-      console.log(chaveComposta);
-      return estilosInfo[chaveComposta] ? chaveComposta : 'Multimodal';
     } else {
       return 'Multimodal';
     }
