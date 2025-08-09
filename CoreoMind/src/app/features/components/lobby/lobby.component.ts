@@ -89,6 +89,9 @@ export class LobbyComponent {
   }
 
   irParaDetalhes(turma: TurmaResponse) {
+    sessionStorage.setItem('nomeTurma', turma.nome);
+    sessionStorage.setItem('professorTurma', turma.professor);
+
     this.router.navigate(['/client/turma', turma.codigo], {
       state: { nome: turma.nome, professor: turma.professor },
     });

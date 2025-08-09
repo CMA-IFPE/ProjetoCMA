@@ -58,6 +58,17 @@
     <li class="nav-item" (click)="abaAtiva = 'atividades'">
       <a class="nav-link" [class.active]="abaAtiva === 'atividades'">Atividades</a>
     </li>
+
+     <!-- NOVA ABA COMO BOTÃO -->
+  <li class="nav-item ms-auto">
+    <a
+      class="nav-link text-primary"
+      [routerLink]="['/client/turma', turmaId, 'coreografias', 'didaticas']"
+      routerLinkActive="active"
+    >
+      Ir para Didáticas
+    </a>
+  </li>
   </ul>
 
   <div class="tab-content mt-3">

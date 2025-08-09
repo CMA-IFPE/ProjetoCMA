@@ -38,15 +38,15 @@ export class TurmaDetalheComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       this.turmaId = Number(params.get('codigo'));
 
-      // Pegando os dados passados via router state
       const navigation = history.state;
-      if (navigation.nome && navigation.professor) {
-        this.turma.nome = navigation.nome;
-        this.turma.professor = navigation.professor;
-      } else {
-        // Fallback: fazer requisição se não tiver os dados
-        // this.carregarTurma();
-      }
+
+      this.turma.nome =
+        navigation.nome || sessionStorage.getItem('nomeTurma') || '';
+      this.turma.professor =
+        navigation.professor || sessionStorage.getItem('professorTurma') || '';
+
+      sessionStorage.setItem('nomeTurma', this.turma.nome);
+      sessionStorage.setItem('professorTurma', this.turma.professor);
     });
   }
 
