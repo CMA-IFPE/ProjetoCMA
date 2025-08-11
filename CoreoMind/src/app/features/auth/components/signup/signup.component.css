@@ -1,13 +1,13 @@
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   height: 100%;
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -46,7 +46,7 @@ html, body {
 
 .cadastro-title {
   font-size: 2rem;
-  color: #2C65F6;
+  color: #2c65f6;
   text-align: center;
   margin-bottom: 20px;
 }
@@ -68,6 +68,15 @@ html, body {
   font-size: 0.9rem;
 }
 
+.cadastro-field select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  color: #000;
+}
+
 .cadastro-button {
   background-color: #2e4ae1;
   color: white;
@@ -84,8 +93,8 @@ html, body {
   transform: scale(1.05);
 }
 
-.cadastro-arrow { 
-  margin-left: 20px; 
+.cadastro-arrow {
+  margin-left: 20px;
   align-self: flex-start;
   font-size: 1rem;
   background-color: #2e4ae1;
@@ -94,65 +103,91 @@ html, body {
   border-radius: 10px;
 }
 
+select.ng-invalid.ng-touched {
+  border: 1px solid red;
+  background-color: #ffe5e5;
+}
+
+/* Estilo da mensagem de erro */
+.error-msg {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Estilo para inputs inválidos e tocados */
+input.ng-invalid.ng-touched {
+  border: 1px solid red;
+  background-color: #ffe5e5;
+}
 
 @media (max-width: 768px) {
   .cadastro-container {
-      flex-direction: column;
-      padding: 30px;
+    flex-direction: column;
+    padding: 30px;
   }
 
   .cadastro-left {
-      display: none;
+    display: none;
   }
 
   .cadastro-right {
-      width: 100%;
+    width: 100%;
   }
 
   .cadastro-form {
-      padding: 15px;
-      width: 90%;
+    padding: 15px;
+    width: 90%;
   }
 
   .cadastro-title {
-      font-size: 1.5rem;
+    font-size: 1.5rem;
   }
 
   .cadastro-field input {
-      font-size: 0.9rem;
+    font-size: 0.9rem;
   }
 
   .cadastro-button {
-      font-size: 1rem;
+    font-size: 1rem;
   }
 
   .cadastro-arrow {
-      font-size: 1rem;
+    font-size: 1rem;
   }
 }
 
-
 @media (max-width: 480px) {
   .cadastro-container {
-      padding: 20px;
+    padding: 20px;
   }
 
   .cadastro-form {
-      padding: 10px;
-      gap: 15px;
+    padding: 10px;
+    gap: 15px;
   }
 
   .cadastro-title {
-      font-size: 1.25rem;
+    font-size: 1.25rem;
   }
 
   .cadastro-button {
-      padding: 10px;
-      font-size: 0.9rem;
+    padding: 10px;
+    font-size: 0.9rem;
   }
 
   .cadastro-arrow {
-      font-size: 0.9rem;
-      padding: 10px;
+    font-size: 0.9rem;
+    padding: 10px;
   }
 }

@@ -1,7 +1,7 @@
 package com.ifpe.projetoCMA.controller.dto.response;
 
-import com.ifpe.projetoCMA.entity.Papel;
 
-public record CadastroResponse(String nome, String mensagem) {
+
+public record CadastroResponse(String nome, String mensagem, String dataNascimento, String genero, String papel) {
 
 }

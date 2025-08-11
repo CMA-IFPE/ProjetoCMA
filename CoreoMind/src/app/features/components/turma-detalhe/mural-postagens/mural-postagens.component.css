@@ -1,0 +1,132 @@
+.card.postagem {
+    border: 1px solid #ccc;
+  border-radius: 16px;
+  padding: 20px;
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.card.postagem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(111, 66, 193, 0.1);
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #495057;
+  margin-bottom: 16px;
+  white-space: pre-line;
+}
+
+.postagem-info {
+  font-size: 0.85rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.postagem-info i {
+  font-size: 1rem;
+  color: #6f42c1;
+}
+
+.btn-link {
+  font-weight: 500;
+  color: #6f42c1;
+  padding: 0;
+}
+.btn-link:hover {
+  text-decoration: underline;
+  color: #5a33a5;
+}
+
+.nova-postagem-card {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  cursor: text;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 1.5rem;
+}
+.nova-postagem-card.expandida {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #6f42c1;
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-right: 16px;
+}
+
+.conteudo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.textarea-postagem {
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.acoes-postagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.icones-formatacao i {
+  font-size: 20px;
+  color: #6c757d;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.icones-formatacao i:hover {
+  color: #5a33a5;
+}
+
+.botoes .btn-link {
+  color: #6c757d;
+}
+.botoes .btn-primary {
+  background-color: #6f42c1;
+  border: none;
+  padding: 6px 18px;
+  font-weight: 500;
+  border-radius: 20px;
+}
+.botoes .btn-primary:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.titulo-postagem {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.botoes .espacamento {
+  margin-right: 8px;
+}

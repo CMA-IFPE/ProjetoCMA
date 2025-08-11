@@ -7,26 +7,10 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AuthService } from './services/auth.service';
 
-
-
 @NgModule({
-  declarations: [
-    LoginComponent,
-    SignupComponent,
-    ForgotComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    RouterModule
-  ],
-  exports: [
-    LoginComponent,
-    SignupComponent,
-    ForgotComponent
-  ],
-  providers: [
-    AuthService
-  ]
+  declarations: [LoginComponent, SignupComponent, ForgotComponent],
+  imports: [CommonModule, FormsModule, RouterModule],
+  exports: [LoginComponent, SignupComponent, ForgotComponent],
+  providers: [AuthService],
 })
-export class AuthModule { }
+export class AuthModule {}

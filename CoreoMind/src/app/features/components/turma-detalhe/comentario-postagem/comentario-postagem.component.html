@@ -1,0 +1,31 @@
+<!-- Lista de comentários -->
+<div *ngFor="let comentario of comentariosVisiveis" class="comentario-bolha">
+  <div class="autor">{{ comentario.nomeAutor }}</div>
+  <div class="mensagem">{{ comentario.mensagem }}</div>
+</div>
+
+<!-- Botão "Ver mais..." -->
+<div *ngIf="comentariosExibidos < comentarios.length" class="mt-2">
+  <button class="btn btn-sm btn-link p-0" (click)="mostrarMais()">Ver mais...</button>
+</div>
+
+<!-- Novo comentário -->
+<div class="comentario-box mt-3" [class.expandido]="comentarioFocado">
+  <textarea
+    [(ngModel)]="novoComentario"
+    [ngModelOptions]="{ standalone: true }"
+    class="form-control no-border"
+    rows="1"
+    placeholder="Adicionar um comentário para a turma..."
+    (focus)="comentarioFocado = true"
+    (blur)="comentarioFocado = false"
+  ></textarea>
+  <button
+    class="btn btn-link btn-enviar"
+    (click)="comentar()"
+    [disabled]="!novoComentario.trim()"
+    title="Enviar"
+  >
+    <i class="material-icons">send</i>
+  </button>
+</div>

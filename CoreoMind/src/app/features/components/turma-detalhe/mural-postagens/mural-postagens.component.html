@@ -1,0 +1,86 @@
+<!-- FORMULÁRIO DE NOVA POSTAGEM -->
+<div
+  class="nova-postagem-card"
+  [class.expandida]="postagemExpandida"
+  (click)="!postagemExpandida && expandirPostagem($event)"
+>
+
+  <div class="conteudo">
+     <input
+      *ngIf="postagemExpandida"
+      type="text"
+      class="form-control mb-2 titulo-postagem"
+      placeholder="Título da postagem (opcional)"
+      [(ngModel)]="novaPostagem.titulo"
+      [ngModelOptions]="{ standalone: true }"
+      (click)="$event.stopPropagation()"
+    />
+
+    <textarea
+      [(ngModel)]="novaPostagem.conteudo"
+      placeholder="Escreva um aviso para sua turma"
+      rows="postagemExpandida ? 4 : 1"
+      class="form-control textarea-postagem"
+      [readonly]="!postagemExpandida"
+      (focus)="postagemExpandida = true"
+    ></textarea>
+
+    <!-- Opções e botões -->
+    <div *ngIf="postagemExpandida" class="acoes-postagem">
+      <div class="icones-formatacao">
+        <!-- <i class="material-icons">format_bold</i>
+        <i class="material-icons">format_italic</i>
+        <i class="material-icons">format_underlined</i>
+        <i class="material-icons">emoji_emotions</i>
+        <i class="material-icons">attach_file</i> -->
+      </div>
+
+      <div class="botoes">
+        <button class="btn btn-link espacamento" (click)="cancelarPostagem(); $event.stopPropagation()">Cancelar</button>
+        <button
+          class="btn btn-primary"
+          [disabled]="!novaPostagem.conteudo.trim()"
+          (click)="publicarPostagem()"
+        >
+          Postar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MURAL DE POSTAGENS -->
+<div *ngFor="let postagem of postagens" class="card postagem mb-4">
+  <div class="card-body">
+    <h5 class="card-title">{{ postagem.titulo }}</h5>
+    <p class="card-text">{{ postagem.conteudo }}</p>
+
+    <div class="postagem-info mb-3">
+      <i class="material-icons">person</i> {{ postagem.autor }}
+      <i class="material-icons">schedule</i> {{ formatarDataEHora(postagem.data, postagem.hora) }}
+    </div>
+
+    <!-- Comentários e novo comentário -->
+    <app-comentario-postagem [postagemId]="postagem.id"></app-comentario-postagem>
+  </div>
+</div>
+
+<!-- Paginação (fora do *ngFor) -->
+<div *ngIf="totalPaginas > 1" class="d-flex justify-content-center gap-2 mt-3 mb-4">
+  <button
+    class="btn btn-outline-primary btn-sm"
+    [disabled]="paginaAtual === 0"
+    (click)="mudarPagina(-1)"
+  >
+    Página anterior
+  </button>
+
+  <button
+    class="btn btn-outline-primary btn-sm"
+    [disabled]="paginaAtual >= totalPaginas - 1"
+    (click)="mudarPagina(1)"
+  >
+    Próxima página
+  </button>
+</div>
+

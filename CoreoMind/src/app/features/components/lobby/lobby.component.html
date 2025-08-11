@@ -1,1 +1,363 @@
-<p>lobby works!</p>
+<!-- Só para alunos -->
+<div *ngIf="isAluno" class="d-flex justify-content-end me-3">
+  <button
+    class="btn btn-primary d-flex align-items-center gap-2 shadow-sm mt-1"
+    (click)="abrirModalParticiparTurma()"
+    style="padding: 0.5rem 1rem; font-size: 1rem; border-radius: 2rem;"
+    title="Participar de uma turma"
+  >
+    <i class="fa fa-plus"></i>
+    <span class="d-none d-md-inline">Participar de uma turma</span>
+  </button>
+</div>
+
+<!-- MODAL PARA PARTICIPAR DE TURMA -->
+<div
+  class="modal fade"
+  id="modalParticiparTurma"
+  tabindex="-1"
+  aria-labelledby="modalParticiparTurmaLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <form
+      (ngSubmit)="entrarNaTurmaComModal()"
+      #formModal="ngForm"
+      class="modal-content"
+    >
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalParticiparTurmaLabel">
+          Participar de uma turma
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fechar"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Você pode participar de uma turma informando o
+          <strong>código</strong> ou o <strong>nome</strong> da turma.
+        </p>
+
+        <!-- Campo: Código da turma -->
+        <div class="mb-3">
+          <label for="codigoModal" class="form-label">Código da turma</label>
+          <input
+            type="text"
+            id="codigoModal"
+            name="codigoModal"
+            [(ngModel)]="codigoTurma"
+            #codigoTurmaRef="ngModel"
+            class="form-control"
+            placeholder="Ex: 123"
+          />
+          <small class="text-muted"
+            >Peça ao seu professor o código da turma.</small
+          >
+          <div
+            *ngIf="codigoTurmaRef.invalid && codigoTurmaRef.touched"
+            class="text-danger mt-1"
+          >
+            Código inválido.
+          </div>
+        </div>
+
+        <div class="mb-2 text-center fw-bold">OU</div>
+
+        <!-- Campo: Nome da turma -->
+        <div class="mb-3">
+          <label for="nomeTurmaModal" class="form-label">Nome da turma</label>
+          <input
+            type="text"
+            id="nomeTurmaModal"
+            name="nomeTurmaModal"
+            [(ngModel)]="nomeTurma"
+            #nomeTurmaRef="ngModel"
+            class="form-control"
+            placeholder="Ex: Matemática - 3º Ano"
+          />
+          <small class="text-muted"
+            >Pergunte ao seu professor o nome exato da turma.</small
+          >
+          <div
+            *ngIf="nomeTurmaRef.invalid && nomeTurmaRef.touched"
+            class="text-danger mt-1"
+          >
+            Nome inválido.
+          </div>
+        </div>
+
+        <!-- Validação cruzada -->
+        <div
+          *ngIf="!codigoTurma && !nomeTurma && formModal.submitted"
+          class="text-danger text-center"
+        >
+          Você precisa preencher ao menos um dos campos.
+        </div>
+
+        <!-- Mensagem de erro -->
+        <div *ngIf="mensagemTurma" class="alert alert-danger text-center mt-3">
+          {{ mensagemTurma }}
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-success">Entrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MENSAGEM PARA ESTUDANTE -->
+<p
+  class="lobby-student"
+  *ngIf="isAluno && (!questVarkRespondido || !questHonneyRespondido)"
+>
+  Bem-vindo(a)! Responda aos questionários para descobrir seu estilo de
+  aprendizagem e melhorar sua jornada de estudos.
+</p>
+
+<!-- BOTÃO PARA PROFESSOR -->
+<div *ngIf="isProfessor" class="lobby-teacher">
+  <button class="btn btn-primary" (click)="abrirModalCriarTurma()">
+    <i class="fa fa-plus"></i> Criar nova turma
+  </button>
+</div>
+
+<div class="d-flex justify-content-center mt-5" *ngIf="carregando">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Carregando...</span>
+  </div>
+</div>
+
+<!-- LISTA DE COREOGRAFIAS / TURMAS -->
+<div class="turmas-lista mx-3" *ngIf="!carregando">
+  <h5>Suas turmas</h5>
+
+  <div class="row">
+    <div class="col-md-4" *ngFor="let turma of turmas">
+      <div
+        class="card turma-card shadow-sm mb-4 position-relative"
+        (click)="irParaDetalhes(turma)"
+        style="cursor: pointer"
+      >
+        <div
+          class="turma-card-header text-white d-flex justify-content-between align-items-start"
+          style="background-color: #007bff"
+        >
+          <div>
+            <h5 class="turma-title m-0">{{ turma.nome }}</h5>
+            <small>{{ turma.professor }}</small>
+          </div>
+
+          <!-- MENU DE OPÇÕES (custom dropdown corrigido) -->
+          <div class="position-relative ms-2" *ngIf="isProfessor">
+            <button
+              class="btn btn-sm btn-light text-dark p-1"
+              (click)="
+                alternarMenu(turma.codigo, $event); $event.stopPropagation()
+              "
+              style="
+                line-height: 1;
+                height: 30px;
+                width: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fa fa-ellipsis-v"></i>
+            </button>
+
+            <!-- DROPDOWN FIXO -->
+            <div
+              *ngIf="turmaAbertaId === turma.codigo"
+              class="dropdown-menu show"
+              style="
+                position: fixed;
+                top: auto;
+                left: auto;
+                transform: translateY(5px);
+                z-index: 9999;
+                background: white;
+                box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
+                border-radius: 6px;
+                padding: 0;
+              "
+              [style.top.px]="dropdownTop"
+              [style.left.px]="dropdownLeft"
+              #dropdownRef
+            >
+              <button
+                class="dropdown-item"
+                (click)="copiarCodigo(turma.codigo); $event.stopPropagation()"
+              >
+                Copiar código da turma
+              </button>
+              <button
+                class="dropdown-item"
+                (click)="
+                  copiarLinkConvite(turma.codigo); $event.stopPropagation()
+                "
+              >
+                Copiar link de convite
+              </button>
+              <button
+                class="dropdown-item"
+                (click)="
+                  abrirModalAdicionarAluno(turma.codigo);
+                  $event.stopPropagation()
+                "
+              >
+                Adicionar aluno manualmente
+              </button>
+              <button
+                class="dropdown-item"
+                (click)="
+                  abrirModalExcluirTurma(turma.codigo);
+                  $event.stopPropagation()
+                "
+              >
+                Excluir turma
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Conteúdo da turma (pode colocar mais coisas aqui depois) -->
+        </div>
+      </div>
+    </div>
+    <div
+      *ngIf="totalPaginas > 1"
+      class="d-flex justify-content-center gap-2 mt-3"
+    >
+      <button
+        class="btn btn-outline-primary btn-sm"
+        [disabled]="paginaAtual === 0"
+        (click)="
+          isProfessor
+            ? carregarTurmasProfessor(paginaAtual - 1)
+            : carregarTurmasAluno(paginaAtual - 1)
+        "
+      >
+        Página anterior
+      </button>
+
+      <button
+        class="btn btn-outline-primary btn-sm"
+        [disabled]="paginaAtual >= totalPaginas - 1"
+        (click)="
+          isProfessor
+            ? carregarTurmasProfessor(paginaAtual + 1)
+            : carregarTurmasAluno(paginaAtual + 1)
+        "
+      >
+        Próxima página
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CRIAÇÃO DE TURMA -->
+  <div
+    class="modal fade"
+    id="modalCriarTurma"
+    tabindex="-1"
+    aria-labelledby="modalCriarTurmaLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <form
+        #criarTurmaForm="ngForm"
+        (ngSubmit)="criarNovaTurma(criarTurmaForm)"
+        class="modal-content"
+      >
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCriarTurmaLabel">Nova Turma</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fechar"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <label for="nomeNovaTurma" class="form-label">Nome da turma</label>
+          <input
+            type="text"
+            id="nomeNovaTurma"
+            name="nomeNovaTurma"
+            [(ngModel)]="novaTurmaNome"
+            class="form-control"
+            placeholder="Ex: 3º Ano A"
+            required
+            #nomeTurmaRef="ngModel"
+          />
+          <div
+            class="text-danger mt-1"
+            *ngIf="nomeTurmaRef.invalid && nomeTurmaRef.touched"
+          >
+            O nome da turma é obrigatório.
+          </div>
+          <div *ngIf="mensagemErroCriarTurma" class="alert alert-danger mt-2">
+            {{ mensagemErroCriarTurma }}
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="criarTurmaForm.invalid"
+          >
+            Criar Turma
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="mostrarConfirmacaoExclusao">
+  <div class="modal-conteudo">
+    <h5>Confirme a saída da turma</h5>
+    <p>Digite sua senha para confirmar:</p>
+
+    <input
+      type="password"
+      class="form-control mb-2"
+      [(ngModel)]="senhaConfirmacao"
+      placeholder="Sua senha"
+    />
+
+    <div *ngIf="erroExclusao" class="text-danger mb-2">{{ erroExclusao }}</div>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-secondary me-2" (click)="fecharModalExcluirTurma()">
+        Cancelar
+      </button>
+      <button
+        class="btn btn-danger"
+        [disabled]="processandoExclusao || !senhaConfirmacao"
+        (click)="confirmarExclusaoDaTurma()"
+      >
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>

@@ -7,25 +7,12 @@ import { VarkComponent } from './components/vark/vark.component';
 
 import { HonneyService } from './services/honney.service';
 import { VarkService } from './services/vark.service';
-
-
+import { QuestionariosInfoComponent } from './components/questionarios-info/questionarios-info.component';
 
 @NgModule({
-  declarations: [
-    HonneyComponent,
-    VarkComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule
-  ],
-  exports: [
-    HonneyComponent,
-    VarkComponent
-  ],
-  providers: [
-    HonneyService,
-    VarkService
-  ]
+  declarations: [HonneyComponent, VarkComponent, QuestionariosInfoComponent],
+  imports: [CommonModule, FormsModule],
+  exports: [HonneyComponent, VarkComponent],
+  providers: [HonneyService, VarkService],
 })
-export class QuestionnairesModule { }
+export class QuestionnairesModule {}

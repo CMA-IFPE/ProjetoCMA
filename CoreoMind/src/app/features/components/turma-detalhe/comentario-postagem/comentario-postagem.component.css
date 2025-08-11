@@ -1,0 +1,97 @@
+.card {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.text-muted {
+  font-size: 0.85rem;
+}
+
+.btn-primary {
+  background-color: #6f42c1;
+  border: none;
+  padding: 6px 16px;
+  font-weight: 500;
+  border-radius: 20px;
+}
+.btn-primary:hover {
+  background-color: #5a33a5;
+}
+
+.btn-link {
+  font-weight: 500;
+  color: #6f42c1;
+}
+.btn-link:hover {
+  color: #5a33a5;
+  text-decoration: underline;
+}
+
+textarea.form-control {
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  resize: none;
+}
+
+.comentario-box {
+  display: flex;
+  align-items: center;
+  background: #f1f3f5;
+  border: none;
+  border-radius: 16px;
+  padding: 8px 12px;
+  margin-top: 1rem;
+  transition: box-shadow 0.2s ease-in-out;
+}
+.comentario-box.expandido {
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.2);
+}
+
+.btn-enviar {
+  background: none;
+  border: none;
+  color: #6f42c1;
+  font-size: 22px;
+  cursor: pointer;
+}
+.btn-enviar:disabled {
+  color: #bbb;
+  cursor: not-allowed;
+}
+
+.comentario-bolha {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.comentario-bolha .autor {
+  font-weight: 600;
+  color: #6f42c1;
+  font-size: 0.9rem;
+}
+.comentario-bolha .mensagem {
+  font-size: 0.95rem;
+  color: #444;
+  margin-top: 4px;
+}
+

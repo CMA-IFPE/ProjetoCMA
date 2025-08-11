@@ -1,0 +1,139 @@
+<div class="questionarios-container">
+  <div class="resultados-info">
+    <p *ngIf="!questVarkRespondido && !questHonneyRespondido">
+      Os resultados dos questionários serão exibidos abaixo após serem respondidos por você.
+    </p>
+    <p *ngIf="questVarkRespondido || questHonneyRespondido">
+      Seus resultados dos questionários respondidos:
+    </p>
+  </div>
+
+  <div class="questionario-grid">
+    <!-- VARK -->
+    <div class="questionario-card">
+
+      <div class="titulo-card">
+        <span *ngIf="questVarkRespondido">VARK</span>
+      </div>
+      <canvas
+        *ngIf="questVarkRespondido"
+        #varkMiniChart
+        width="100"
+        height="100"
+      ></canvas>
+
+      <div *ngIf="!questVarkRespondido" class="titulo">V</div>
+
+      <div class="botoes">
+        <button (click)="fazerQuestionario('vark')">
+          {{ questVarkRespondido ? 'Refazer' : 'Responder' }}
+        </button>
+        <button
+          [disabled]="!questVarkRespondido"
+          (click)="abrirModalVark()">
+          Info
+        </button>
+      </div>
+    </div>
+
+    <!-- Honey-Alonso -->
+    <div class="questionario-card">
+
+      <div class="titulo-card">
+        <span *ngIf="questHonneyRespondido">Honney-Alonso</span>
+      </div>
+
+      <canvas
+        *ngIf="questHonneyRespondido"
+        #honneyMiniChart
+        width="100"
+        height="100"
+      ></canvas>
+      <div *ngIf="!questHonneyRespondido" class="titulo">A</div>
+
+      <div class="botoes">
+        <button (click)="fazerQuestionario('honney-alonso')">
+          {{ questHonneyRespondido ? 'Refazer' : 'Responder' }}
+        </button>
+        <button [disabled]="!questHonneyRespondido" (click)="abrirModalHonney()">Info</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Modal de Estilo VARK -->
+  <div class="modal-overlay" *ngIf="mostrarModalVark">
+  <div class="modal-conteudo">
+    <h3>Seu Estilo VARK: {{ estilosVarkInfo[estiloVarkNome].nome }}</h3>
+
+    <p><strong>Abreviação:</strong> {{ estilosVarkInfo[estiloVarkNome].abreviacao }}</p>
+
+    <p><strong>Descrição: </strong> <span [innerHTML]="estilosVarkInfo[estiloVarkNome].descricao"></span></p>
+
+    <div *ngIf="estilosVarkInfo[estiloVarkNome]?.estrategias?.length">
+      <strong>Estratégias de Estudo:</strong>
+      <ul>
+        <li *ngFor="let estrategia of estilosVarkInfo[estiloVarkNome].estrategias">
+          {{ estrategia }}
+        </li>
+      </ul>
+    </div>
+
+    <button (click)="fecharModalVark()">Fechar</button>
+  </div>
+</div>
+
+   <!-- Modal de Estilo Honney Alonso -->
+  <div class="modal-overlay" *ngIf="mostrarModalHonney">
+    <div class="modal-conteudo">
+      <h3>Seu Estilo Honey-Alonso: {{ estilosHonneyInfo[estiloHonneyNome].nome }}</h3>
+
+      <p><strong>Abreviação:</strong> {{ estilosHonneyInfo[estiloHonneyNome].abreviacao }}</p>
+
+      <p><strong>Descrição: </strong> <span [innerHTML]="estilosHonneyInfo[estiloHonneyNome].descricao"></span></p>
+
+      <div *ngIf="estilosHonneyInfo[estiloHonneyNome]?.estrategias?.length">
+        <strong>Estratégias de Estudo:</strong>
+        <ul>
+          <li *ngFor="let estrategia of estilosHonneyInfo[estiloHonneyNome].estrategias">
+            {{ estrategia }}
+          </li>
+        </ul>
+      </div>
+
+      <button (click)="fecharModalHonney()">Fechar</button>
+    </div>
+  </div>
+
+  <div class="sobre-questionarios">
+    <h3 >Sobre os Questionários</h3>
+    <p>
+      Os questionários aplicados têm como objetivo identificar os estilos de
+      aprendizagem dos estudantes, permitindo adaptar estratégias pedagógicas mais eficazes.
+    </p>
+  </div>
+
+  <div class="questionarios-info-container">
+    <h4>VARK</h4>
+    <p>
+      O modelo VARK, desenvolvido por Neil Fleming em 1987, é uma abordagem que busca identificar as diferentes preferências sensoriais que as pessoas utilizam para aprender, processar e reter informações. A sigla VARK representa quatro estilos principais: Visual, Auditivo, Leitura/Escrita e Cinestésico. Com o tempo, o modelo passou a incluir também o estilo Multimodal, para aqueles que combinam dois ou mais estilos de aprendizagem.
+    <br/>
+    Conhecer os estilos VARK é útil tanto para educadores, ao planejar estratégias diversificadas de ensino, quanto para estudantes, que podem adaptar suas práticas de estudo conforme seu perfil predominante.
+    </p>
+
+    <strong>Importância do Modelo VARK</strong>
+    <p>
+      O modelo VARK nos mostra que cada pessoa aprende de maneira diferente, e que a aprendizagem se torna mais significativa quando respeitamos essas diferenças. Para os professores, o VARK sugere a importância de variar os métodos de ensino, a fim de atender à diversidade de estilos presentes na sala de aula. Para os estudantes, conhecer seu estilo — ou estilos — pode ajudar a escolher as estratégias de estudo mais eficazes para si mesmos.
+      Adotar uma abordagem baseada nos estilos VARK pode aumentar o engajamento, melhorar a compreensão e facilitar a retenção de conteúdo, promovendo um processo de aprendizagem mais eficaz e inclusivo.
+    </p>
+
+    <h4>Honey-Alonso</h4>
+    <p>
+      Os estilos de aprendizagem representam diferentes formas pelas quais as pessoas preferem absorver, processar e reter informações. Entender essas preferências pode ajudar tanto os estudantes quanto os educadores a tornarem o processo de ensino-aprendizagem mais eficaz e personalizado. Entre os principais estilos estão o <strong>ativo</strong>, o <strong>reflexivo</strong>, o <strong>teórico</strong> e o <strong>pragmático</strong>, categorizados pelo modelo de Peter Honey e Alan Mumford, baseado nos estudos de David Kolb sobre aprendizagem experiencial.
+    </p>
+    <p>
+      Reconhecer os diferentes estilos de aprendizagem ajuda a promover práticas pedagógicas mais inclusivas e adaptadas à diversidade dos alunos. Além disso, é importante lembrar que as pessoas podem apresentar uma combinação desses estilos, variando conforme o contexto e o tipo de conteúdo estudado.
+    </p>
+  </div>
+
+
+</div>

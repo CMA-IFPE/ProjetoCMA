@@ -13,24 +13,25 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"coreo_id", "nome"}))
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = { "coreo_id", "nome" }))
 public class Atividades {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
-	
+
 	@Column()
 	private String nome;
+	
+	private String emocao;
 
 	@ElementCollection
 	private List<String> conteudo;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "coreo_id")
 	private Coreografia coreografia;
@@ -40,31 +41,33 @@ public class Atividades {
 		this.conteudo = new ArrayList<>();
 
 	}
-	
+
 	public Atividades(Coreografia coreografia) {
 		super();
 		this.coreografia = coreografia;
 		this.conteudo = new ArrayList<>();
 	}
-	
+
 	public boolean adicionarConteudo(String conteudo) {
-		if(conteudo ==null || conteudo.isBlank()) return false;
+		if (conteudo == null || conteudo.isBlank())
+			return false;
 		this.conteudo.add(conteudo);
 		return true;
 
 	}
-	
+
 	public boolean removerConteudo(String conteudo) {
-		if(conteudo ==null || conteudo.isBlank()) return false;
+		if (conteudo == null || conteudo.isBlank())
+			return false;
 		this.conteudo.remove(conteudo);
 		return true;
-		}
+	}
 
 	public AtividadeResponse toResponse() {
-		
-		return new AtividadeResponse(id, nome, conteudo);
+
+		return new AtividadeResponse(id, nome, conteudo, emocao);
 	}
-	
+
 	public long getId() {
 		return id;
 	}
@@ -96,6 +99,13 @@ public class Atividades {
 	public void setCoreografia(Coreografia coreografia) {
 		this.coreografia = coreografia;
 	}
-	
-	
+
+	public String getEmocao() {
+		return emocao;
+	}
+
+	public void setEmocao(String emocao) {
+		this.emocao = emocao;
+	}
+
 }

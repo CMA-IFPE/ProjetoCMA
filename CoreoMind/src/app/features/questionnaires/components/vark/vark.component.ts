@@ -1,24 +1,30 @@
+import Chart from 'chart.js/auto';
 import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+
 import { varkQuestions } from './vark-questions';
 import { vark } from './vark';
 import { VarkService } from '../../services/vark.service';
-import Chart from 'chart.js/auto';
+
+import { VarkResponse } from '../../interfaces/IVarkResponse';
 
 @Component({
   selector: 'app-vark',
   templateUrl: './vark.component.html',
-  styleUrls: ['./vark.component.css']
+  styleUrls: ['./vark.component.css'],
 })
-export class VarkComponent implements AfterViewInit{
-
-  questions = varkQuestions; 
+export class VarkComponent implements AfterViewInit {
+  questions = varkQuestions;
   currentQuestionIndex = 0;
-  varkAnswers: vark = new vark(0, 0, 0, 0); 
-  answers: UserAnswer[] = []; 
-  isCompleted = false; 
+  varkAnswers: vark = new vark(0, 0, 0, 0);
+  answers: UserAnswer[] = [];
+  isCompleted = false;
+  isLoading: boolean = false;
 
-  @ViewChild('doughnutChartCanvas') doughnutChartCanvas!: ElementRef<HTMLCanvasElement>;
-  doughnutChart: any; 
+  estiloDominante: string = '';
+
+  @ViewChild('doughnutChartCanvas')
+  doughnutChartCanvas!: ElementRef<HTMLCanvasElement>;
+  doughnutChart: any;
 
   constructor(private varkService: VarkService) {}
 
@@ -30,14 +36,33 @@ export class VarkComponent implements AfterViewInit{
       this.currentQuestionIndex++;
     } else {
       this.isCompleted = true;
-      setTimeout(() => this.showResults(), 0); 
+      setTimeout(() => this.showResults(), 0);
     }
   }
 
   showResults() {
     const resultCounts = this.varkService.calculateResults(this.answers);
-    this.varkAnswers = this.varkService.createVarkInstance(resultCounts);
-    this.renderDoughnutChart(resultCounts);
+    this.isLoading = true;
+
+    this.varkService.enviarQuestionario(this.answers, resultCounts).subscribe({
+      next: (response: VarkResponse) => {
+        this.estiloDominante = response.estilo;
+        this.varkAnswers = this.varkService.createVarkInstance(resultCounts);
+        this.renderDoughnutChart(resultCounts);
+        this.isLoading = false;
+
+        // TODO: Estudar se vale a pena trocar esse alert por `MatSnackBar` do Angular Material
+        //alert('Questionário enviado com sucesso!');
+        console.log('Questionário VARK enviado com sucesso!');
+        console.log('Resultado recebido do backend:', response);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        console.error('Erro ao enviar questionário VARK:', err);
+        // TODO: Estudar se vale a pena trocar esse alert por `MatSnackBar` do Angular Material
+        alert('Erro ao enviar o questionário. Tente novamente mais tarde.');
+      },
+    });
   }
 
   renderDoughnutChart(resultCounts: any) {
@@ -47,17 +72,19 @@ export class VarkComponent implements AfterViewInit{
 
     const data = {
       labels: ['Visual', 'Auditivo', 'Sinestésico', 'Leitura/Escrita'],
-      datasets: [{
-        label: 'Estilos de Aprendizagem',
-        data: [
-          resultCounts.Visual,
-          resultCounts.Auditivo,
-          resultCounts.Sinestesico,
-          resultCounts.LeituraEscrita
-        ],
-        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'],
-        hoverOffset: 4
-      }]
+      datasets: [
+        {
+          label: 'Estilos de Aprendizagem',
+          data: [
+            resultCounts.Visual,
+            resultCounts.Auditivo,
+            resultCounts.Sinestesico,
+            resultCounts.LeituraEscrita,
+          ],
+          backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'],
+          hoverOffset: 4,
+        },
+      ],
     };
 
     const context = this.doughnutChartCanvas.nativeElement.getContext('2d');
@@ -68,9 +95,9 @@ export class VarkComponent implements AfterViewInit{
         options: {
           responsive: true,
           plugins: {
-            legend: { position: 'top' }
-          }
-        }
+            legend: { position: 'top' },
+          },
+        },
       });
     } else {
       console.error('Não foi possível obter o contexto do canvas.');
@@ -88,4 +115,3 @@ interface UserAnswer {
   questionId: number;
   selectedOption: string;
 }
-

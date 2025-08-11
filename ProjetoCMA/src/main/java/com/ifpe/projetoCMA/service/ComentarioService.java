@@ -1,43 +1,45 @@
 package com.ifpe.projetoCMA.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ifpe.projetoCMA.controller.dto.response.ComentarioResponse;
 import com.ifpe.projetoCMA.entity.Comentario;
 import com.ifpe.projetoCMA.entity.Coreografia;
 import com.ifpe.projetoCMA.entity.Postagem;
 import com.ifpe.projetoCMA.entity.Usuario;
 import com.ifpe.projetoCMA.exception.responta404.EntidadeNaoEncontradaException;
-import com.ifpe.projetoCMA.exception.resposta422.operacaoNaoPermitidaException;
-import com.ifpe.projetoCMA.repository.ComentarioRepository;
-import com.ifpe.projetoCMA.repository.CoreoRepository;
-import com.ifpe.projetoCMA.repository.PostahemRepository;
-import com.ifpe.projetoCMA.repository.UsuarioRepository;
+import com.ifpe.projetoCMA.exception.resposta422.OperacaoNaoPermitidaException;
+import com.ifpe.projetoCMA.repository.RepositorioComentario;
+import com.ifpe.projetoCMA.repository.RepositorioCoreografia;
+import com.ifpe.projetoCMA.repository.RepositorioPostagens;
+import com.ifpe.projetoCMA.repository.RepositorioUsuarios;
 
 @Service
 public class ComentarioService {
 
 	@Autowired
-	private ComentarioRepository repositorio;
+	private RepositorioComentario repositorio;
 
 	@Autowired
-	private UsuarioRepository userRepo;
+	private RepositorioUsuarios userRepo;
 
 	@Autowired
-	private CoreoRepository coreoRepo;
+	private RepositorioCoreografia coreoRepo;
 
 	@Autowired
-	private PostahemRepository postRepo;
+	private RepositorioPostagens postRepo;
 
 	public ComentarioService() {
 	}
 
-	public List<Comentario> ResponderComentario(Long idcomentario, String mensagem, Long idAutor) {
+	public List<ComentarioResponse> ResponderComentario(Long idcomentario, String mensagem, Long idAutor) {
 
 		if (mensagem.isBlank() || mensagem == null)
-			throw new operacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
+			throw new OperacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
 
 		// criando comentario
 		Comentario comentario = new Comentario();
@@ -59,13 +61,16 @@ public class ComentarioService {
 		comentar(idAutor, comentario);
 
 		// retornando lista atualizada
-		return repositorio.findAllByComentariopai_Id(idcomentario);
+		return repositorio.findAllByComentariopai_Id(idcomentario)
+				.stream()
+				.map(x -> x.toResponse())
+				.collect(Collectors.toList());
 	}
 
-	public List<Comentario> comentarCoreografia(Long idCoreografia, String mensagem, Long idAutor) {
+	public List<ComentarioResponse> comentarCoreografia(Long idCoreografia, String mensagem, Long idAutor) {
 
 		if (mensagem.isBlank() || mensagem == null)
-			throw new operacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
+			throw new OperacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
 
 		// criando comentario
 		Comentario comentario = new Comentario();
@@ -85,14 +90,17 @@ public class ComentarioService {
 		comentar(idAutor, comentario);
 
 		// retornando lista atualizada
-		return repositorio.findAllByCoreografia_Id(idCoreografia);
+		return repositorio.findAllByCoreografia_Id(idCoreografia)
+				.stream()
+				.map(x -> x.toResponse())
+				.collect(Collectors.toList());
 
 	}
 
-	public List<Comentario> comentarPostagem(Long idPostagem, String mensagem, Long idAutor) {
+	public List<ComentarioResponse> comentarPostagem(Long idPostagem, String mensagem, Long idAutor) {
 
 		if (mensagem.isBlank() || mensagem == null)
-			throw new operacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
+			throw new OperacaoNaoPermitidaException("Mensagem não pode ser branca ou nula");
 
 		// criando comentario
 		Comentario comentario = new Comentario();
@@ -112,7 +120,11 @@ public class ComentarioService {
 		comentar(idAutor, comentario);
 
 		// retornando lista atualizada
-		return repositorio.findAllByPostagempai_Id(idPostagem);
+		return repositorio.findAllByPostagempai_Id(idPostagem)
+				.stream()
+				.map(x -> x.toResponse())
+				.collect(Collectors.toList());
+
 	}
 
 	private void comentar(long idAutor, Comentario comentario) {
@@ -133,19 +145,30 @@ public class ComentarioService {
 
 	}
 
-	public List<Comentario> ConsultarComentarioPostagem(Long idPostagem) {
+	public List<ComentarioResponse> ConsultarComentarioPostagem(Long idPostagem) {
 		// TODO Auto-generated method stub
-		return repositorio.findAllByPostagempai_Id(idPostagem);
+		return repositorio.findAllByPostagempai_Id(idPostagem)
+				.stream()
+				.map(x -> x.toResponse())
+				.collect(Collectors.toList());
+
 	}
 
-	
-	public List<Comentario> ConsultarComentarioComentario(Long idcomentario) {
-		return repositorio.findAllByComentariopai_Id(idcomentario);
+	public List<ComentarioResponse> ConsultarComentarioComentario(Long idcomentario) {
+		return repositorio.findAllByComentariopai_Id(idcomentario)
+				.stream()
+				.map(x -> x.toResponse())
+				.collect(Collectors.toList());
+
 	}
 
-	public List<Comentario> ConsultarComentarioCoreografia(Long idCoreografia) {
+	public List<ComentarioResponse> ConsultarComentarioCoreografia(Long idCoreografia) {
 		// TODO Auto-generated method stub
-		return repositorio.findAllByCoreografia_Id(idCoreografia);
+		return repositorio.findAllByCoreografia_Id(idCoreografia)
+				.stream()
+				.map(x -> x.toResponse())
+				.collect(Collectors.toList());
+
 	}
 
 }

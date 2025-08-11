@@ -1,5 +1,6 @@
 package com.ifpe.projetoCMA.entity;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -15,11 +16,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "tb_usuario")
@@ -28,63 +29,74 @@ public class Usuario {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
-	@NotBlank(message ="Usuario nao deve ser nulo")
+
+	@NotBlank(message = "Usuario não deve ser nulo")
 	@Column(unique = true)
 	private String usuario;
-	
-	@NotBlank(message ="Email nao deve ser nulo")
+
+	@NotBlank(message = "Email não deve ser nulo")
 	@Column(unique = true)
 	private String email;
-	
-	@NotBlank(message ="Nome nao deve ser nula")
-	private String nome;
-	
-	@NotBlank(message ="Senha nao deve ser nula")
-	private String senha;
-	
-	// mapeamento de entidades 
-	
-	@OneToMany(mappedBy = "professor")
-	private List<Turma> turmasCProfessor;
-	
-	@ManyToMany(mappedBy = "Alunos")
-	private List<Turma> turmasCAluno;
 
-	
+	@NotBlank(message = "Nome não deve ser nula")
+	private String nome;
+
+	@NotBlank(message = "Senha não deve ser nula")
+	private String senha;
+
+	@NotNull(message = "Data de nascimento nao deve ser nula")
+	private OffsetDateTime dataNascimento;
+
+	@NotBlank(message = "Gênero não deve ser nula")
+	private String genero;
+
+	// mapeamento de entidades
+
+	@OneToMany(mappedBy = "professor")
+	private Set<Turma> turmasCProfessor;
+
+	@ManyToMany(mappedBy = "Alunos")
+	private Set<Turma> turmasCAluno;
+
+	@ManyToMany(mappedBy = "AlunosExpulsos")
+	private Set<Turma> turmasRestritas;
+
 	@ManyToMany(mappedBy = "usuarios")
 	Set<Papel> Papeis;
-	
+
 	@OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
 	List<Notificacao> notificacao;
 
-	@OneToOne(mappedBy = "autor", cascade = CascadeType.ALL,  orphanRemoval = true )
-	private Questionario  questionario;
-	
+	@OneToOne(mappedBy = "autor", cascade = CascadeType.ALL, orphanRemoval = true)
+	private Questionario questionario;
+
 	@OneToMany(mappedBy = "autor", cascade = CascadeType.ALL, orphanRemoval = true)
 	List<Coreografia> coreografias;
 	
+	@OneToMany(mappedBy = "professor", cascade = CascadeType.ALL, orphanRemoval = true)
+	List<CoreoDidatica> coreoDidaticas;
+
 	@OneToMany(mappedBy = "autor", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Comentario> comentarios;
-	
+
 	@OneToMany(mappedBy = "autor", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Postagem> Postagens;
-	
+
 	public Usuario() {
 		super();
-		
+
 		this.Papeis = new HashSet<Papel>();
 		this.questionario = new Questionario(this);
 		this.notificacao = new ArrayList<Notificacao>();
-		this.turmasCAluno = new ArrayList<Turma>();
-		this.turmasCProfessor = new  ArrayList<Turma>();
+		this.turmasCAluno = new HashSet<Turma>();
+		this.turmasRestritas = new HashSet<Turma>();
+		this.turmasCProfessor = new HashSet<Turma>();
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Postagens = new ArrayList<Postagem>();
 		this.comentarios = new ArrayList<Comentario>();
 
-		
 	}
-	
+
 	public Usuario(CadastroRequest usuario) {
 		this.usuario = usuario.usuario();
 		this.nome = usuario.nome();
@@ -93,11 +105,32 @@ public class Usuario {
 		this.Papeis = new HashSet<Papel>();
 		this.questionario = new Questionario(this);
 		this.notificacao = new ArrayList<Notificacao>();
-		this.turmasCAluno = new ArrayList<Turma>();
-		this.turmasCProfessor = new  ArrayList<Turma>();
+		this.turmasCAluno = new HashSet<Turma>();
+		this.turmasRestritas = new HashSet<Turma>();
+		this.turmasCProfessor = new HashSet<Turma>();
 		this.coreografias = new ArrayList<Coreografia>();
 		this.Postagens = new ArrayList<Postagem>();
 		this.comentarios = new ArrayList<Comentario>();
+		this.dataNascimento = usuario.dataNascimento();
+		this.genero = usuario.genero();
+	}
+
+	public String formatarData() {
+		String data = "";
+
+		if (dataNascimento.getDayOfMonth() < 10)
+			data += "0" + dataNascimento.getDayOfMonth() + "/";
+		else
+			data += dataNascimento.getDayOfMonth() + "/";
+
+		if (dataNascimento.getMonthValue() < 10)
+			data += "0" + dataNascimento.getMonthValue() + "/";
+		else
+			data += dataNascimento.getMonthValue() + "/";
+
+		data += dataNascimento.getYear();
+
+		return data;
 	}
 
 	public Long getId() {
@@ -107,7 +140,8 @@ public class Usuario {
 	public void setId(Long id) {
 		this.id = id;
 	}
-	public Boolean  addPapel(Papel papel) {
+
+	public Boolean addPapel(Papel papel) {
 		return this.Papeis.add(papel);
 	}
 
@@ -169,8 +203,7 @@ public class Usuario {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(Papeis, coreografias, email, id, nome, notificacao, questionario, senha, turmasCAluno,
-				turmasCProfessor, usuario);
+		return Objects.hash(Papeis, dataNascimento, email, genero, id, nome, senha, usuario);
 	}
 
 	@Override
@@ -182,27 +215,25 @@ public class Usuario {
 		if (getClass() != obj.getClass())
 			return false;
 		Usuario other = (Usuario) obj;
-		return Objects.equals(Papeis, other.Papeis) && Objects.equals(coreografias, other.coreografias)
-				&& Objects.equals(email, other.email) && Objects.equals(id, other.id)
-				&& Objects.equals(nome, other.nome) && Objects.equals(notificacao, other.notificacao)
-				&& Objects.equals(questionario, other.questionario) && Objects.equals(senha, other.senha)
-				&& Objects.equals(turmasCAluno, other.turmasCAluno)
-				&& Objects.equals(turmasCProfessor, other.turmasCProfessor) && Objects.equals(usuario, other.usuario);
+		return Objects.equals(Papeis, other.Papeis) && Objects.equals(dataNascimento, other.dataNascimento)
+				&& Objects.equals(email, other.email) && Objects.equals(genero, other.genero)
+				&& Objects.equals(id, other.id) && Objects.equals(nome, other.nome)
+				&& Objects.equals(senha, other.senha) && Objects.equals(usuario, other.usuario);
 	}
 
-	public List<Turma> getTurmasCProfessor() {
+	public Set<Turma> getTurmasCProfessor() {
 		return turmasCProfessor;
 	}
 
-	public void setTurmasCProfessor(List<Turma> turmasCProfessor) {
+	public void setTurmasCProfessor(Set<Turma> turmasCProfessor) {
 		this.turmasCProfessor = turmasCProfessor;
 	}
 
-	public List<Turma> getTurmasCAluno() {
+	public Set<Turma> getTurmasCAluno() {
 		return turmasCAluno;
 	}
 
-	public void setTurmasCAluno(List<Turma> turmasCAluno) {
+	public void setTurmasCAluno(Set<Turma> turmasCAluno) {
 		this.turmasCAluno = turmasCAluno;
 	}
 
@@ -230,9 +261,40 @@ public class Usuario {
 		Postagens = postagens;
 	}
 
-	public Boolean  addPostagem(Postagem postagens) {
+	public Boolean addPostagem(Postagem postagens) {
 		return this.Postagens.add(postagens);
 	}
-	
-	
+
+	public OffsetDateTime getDataNascimento() {
+		return dataNascimento;
+	}
+
+	public void setDataNascimento(OffsetDateTime dataNascimento) {
+		this.dataNascimento = dataNascimento;
+	}
+
+	public String getGenero() {
+		return genero;
+	}
+
+	public void setGenero(String genero) {
+		this.genero = genero;
+	}
+
+	public Set<Turma> getTurmasRestritas() {
+		return turmasRestritas;
+	}
+
+	public void setTurmasRestritas(Set<Turma> turmasRestritas) {
+		this.turmasRestritas = turmasRestritas;
+	}
+
+	public List<CoreoDidatica> getCoreoDidaticas() {
+		return coreoDidaticas;
+	}
+
+	public void setCoreoDidaticas(List<CoreoDidatica> coreoDidaticas) {
+		this.coreoDidaticas = coreoDidaticas;
+	}
+
 }

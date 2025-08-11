@@ -26,24 +26,24 @@ public class Coreografia {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String nome;
 
 	private String aprendizado;
-	
+
 	private String conhecimento;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "autor_id")
 	private Usuario autor;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "turma_id")
 	private Turma turma;
-	
+
 	@OneToMany(mappedBy = "coreografia", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Atividades> atividades;
-	
+
 	@OneToMany(mappedBy = "coreografia", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Comentario> comentarios;
 
@@ -52,7 +52,7 @@ public class Coreografia {
 		this.atividades = new ArrayList<Atividades>();
 		this.comentarios = new ArrayList<Comentario>();
 	}
-	
+
 	public Coreografia(Usuario usuario, CoreografiaRequest coreo) {
 		super();
 		this.autor = usuario;
@@ -63,57 +63,70 @@ public class Coreografia {
 		this.comentarios = new ArrayList<Comentario>();
 
 	}
-	
+
 	public boolean adicionarAtividade(Atividades atividade) {
-		if(atividade ==null) return false;
+		if (atividade == null)
+			return false;
 		this.atividades.add(atividade);
 		return true;
 	}
-	
+
 	public boolean removerAtividade(Atividades atividade) {
-		if(atividade ==null) return false;
+		if (atividade == null)
+			return false;
 		this.atividades.remove(atividade);
 		return true;
-		}
-	
+	}
+
 	public CoreografiaResponse toresponse() {
-		
+
 		QuestionarioResponse questResponse = this.autor.getQuestionario().toResponse();
-		
-		List<AtividadeResponse> atividadesResponse = this.atividades.stream().map(x -> x.toResponse()).collect(Collectors.toList());
-		
-		CoreografiaResponse response = new CoreografiaResponse(this.id, nome, aprendizado, conhecimento, questResponse , atividadesResponse);
-		
+
+		List<AtividadeResponse> atividadesResponse = this.atividades.stream().map(x -> x.toResponse())
+				.collect(Collectors.toList());
+
+		CoreografiaResponse response = new CoreografiaResponse(this.id, nome, aprendizado, conhecimento, questResponse,
+				atividadesResponse);
+
 		return response;
 	}
 
 	public Long getId() {
 		return id;
 	}
+
 	public void setId(Long id) {
 		this.id = id;
 	}
+
 	public String getAprendizado() {
 		return aprendizado;
 	}
+
 	public void setAprendizado(String aprendizado) {
 		this.aprendizado = aprendizado;
 	}
+
 	public String getConhecimento() {
 		return conhecimento;
 	}
+
 	public void setConhecimento(String conhecimento) {
 		this.conhecimento = conhecimento;
 	}
+
 	public Usuario getAutor() {
 		return autor;
 	}
+
 	public void setAutor(Usuario autor) {
 		this.autor = autor;
 	}
+
 	public List<Atividades> getAtividades() {
 		return atividades;
 	}
+
 	public void setAtividades(List<Atividades> atividades) {
 		this.atividades = atividades;
 	}
@@ -161,7 +174,5 @@ public class Coreografia {
 	public void setComentarios(List<Comentario> comentarios) {
 		this.comentarios = comentarios;
 	}
-	
-	
-	
+
 }

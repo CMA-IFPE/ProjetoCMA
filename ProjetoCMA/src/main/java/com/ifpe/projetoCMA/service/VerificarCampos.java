@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.ifpe.projetoCMA.exception.resposta400.verificacaoCamposNulosException;
+import com.ifpe.projetoCMA.exception.resposta400.VerificacaoCamposNulosException;
 
 public class VerificarCampos {
 
@@ -14,10 +14,11 @@ public class VerificarCampos {
 
 		if (obj == null)
 			return true; // primeiro verifica se o obj é nulo
-
+		
+		
 		Class<?> classe = obj.getClass(); // depois coleta a classe do objeto
 
-		cla = classe.toString();
+		cla = classe.getName();
 
 		Field[] campos = classe.getDeclaredFields(); // coleta os campos do objeto
 
@@ -26,6 +27,7 @@ public class VerificarCampos {
 							// campos seja confirmado como "objeto sem campos nulos";
 		try {
 			for (Field campo : campos) {
+				
 				campo.setAccessible(true); // permitir acesso a atributos privados
 				if (campo.get(obj) == null) // acessar o conteudo da variavel e comparar praver se é null.
 					return true;
@@ -33,7 +35,7 @@ public class VerificarCampos {
 			}
 
 		} catch (Exception e) {
-			throw new verificacaoCamposNulosException(cla); // coletando a classe do obj que gerol o erro.
+			throw new VerificacaoCamposNulosException(cla); // coletando a classe do obj que gerol o erro.
 		}
 		return false;
 

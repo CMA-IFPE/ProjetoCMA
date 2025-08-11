@@ -21,29 +21,29 @@ public class Postagem {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String titulo;
-	
+
 	private String conteudo;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "autor_id")
 	private Usuario autor;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "turma_id")
 	private Turma turma;
-	
+
 	@OneToMany(mappedBy = "postagempai", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<Comentario> comentarios;
-	
+
 	private OffsetDateTime datapublicacao;
 
 	public Postagem() {
 		this.comentarios = new ArrayList<Comentario>();
 		this.setDatapublicacao(OffsetDateTime.now());
 	}
-	
+
 	public Long getId() {
 		return id;
 	}
@@ -99,17 +99,17 @@ public class Postagem {
 	public void setDatapublicacao(OffsetDateTime datapublicacao) {
 		this.datapublicacao = datapublicacao;
 	}
-	
+
 	public PostagemResponse toResponse() {
-		
+
 		String data = datapublicacao.getDayOfMonth() + "/";
 		data += datapublicacao.getMonth() + "/";
 		data += datapublicacao.getYear();
-		
-		String hora = datapublicacao.getHour() + ":";
-		hora += datapublicacao.getMinute(); 
 
-		return new PostagemResponse(titulo, conteudo, autor.getNome(), data, hora);
-		
+		String hora = datapublicacao.getHour() + ":";
+		hora += datapublicacao.getMinute();
+
+		return new PostagemResponse(id, titulo, conteudo, autor.getNome(), data, hora);
+
 	}
 }

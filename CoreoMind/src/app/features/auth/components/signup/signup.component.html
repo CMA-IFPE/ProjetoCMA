@@ -1,52 +1,313 @@
 <div class="cadastro-container">
+  <a
+    routerLink="/login"
+    class="cadastro-arrow"
+    style="cursor: pointer; margin-top: 30px; margin-left: 30px"
+  >
+    <svg
+      width="30"
+      height="30"
+      viewBox="0 0 59 47"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M54.918 43.0015L34.2157 23.7779L54.918 4.55435"
+        stroke="white"
+        stroke-width="5.51686"
+        stroke-linecap="square"
+      />
+      <path
+        d="M25.3359 43.0015L4.63364 23.7779L25.3359 4.55435"
+        stroke="white"
+        stroke-width="5.51686"
+        stroke-linecap="square"
+      />
+    </svg>
+  </a>
 
-            <a routerLink="/login" class="cadastro-arrow" style="cursor: pointer; margin-top: 30px; margin-left: 30px;">
-              <svg width="30" height="30" viewBox="0 0 59 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M54.918 43.0015L34.2157 23.7779L54.918 4.55435" stroke="white" stroke-width="5.51686" stroke-linecap="square" />
-                <path d="M25.3359 43.0015L4.63364 23.7779L25.3359 4.55435" stroke="white" stroke-width="5.51686" stroke-linecap="square" />
-              </svg>
-            </a>
+  <form
+    class="cadastro-form"
+    #cadastroForm="ngForm"
+    (submit)="onSubmit(cadastroForm)"
+  >
+    <h1 class="cadastro-title">Cadastro</h1>
 
+    <!-- Nome -->
+    <div class="cadastro-field">
+      <label for="name">Nome completo:</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Digite seu Nome"
+        [(ngModel)]="name"
+        required
+        #nameRef="ngModel"
+      />
+      <div class="error-msg" *ngIf="nameRef.invalid && nameRef.touched">
+        O nome é obrigatório.
+      </div>
+    </div>
 
-        <form class="cadastro-form" #cadastroForm="ngForm" (submit)="onSubmit()">
-            <h1 class="cadastro-title">Cadastro</h1>
+    <!-- Email -->
+    <div class="cadastro-field">
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Digite seu Email"
+        [(ngModel)]="email"
+        required
+        #emailRef="ngModel"
+      />
+      <div class="error-msg" *ngIf="emailRef.invalid && emailRef.touched">
+        O email é obrigatório.
+      </div>
+    </div>
 
-            <div class="cadastro-field">
-                <label for="name">Nome completo:</label>
-                <input type="text" id="name" name="name" placeholder="Digite seu Nome" [(ngModel)]="name" required>
-            </div>
+    <!-- Nome de usuário -->
+    <div class="cadastro-field">
+      <label for="user">Nome de usuário:</label>
+      <input
+        type="text"
+        id="user"
+        name="user"
+        placeholder="Digite seu Nome de usuário"
+        [(ngModel)]="user"
+        required
+        #userRef="ngModel"
+      />
+      <div class="error-msg" *ngIf="userRef.invalid && userRef.touched">
+        O nome de usuário é obrigatório.
+      </div>
+    </div>
 
-            <div class="cadastro-field">
-                <label for="email">Email:</label>
-                <input type="email" id="email" placeholder="Digite seu Email" [(ngModel)]="email" required>
-            </div>
+    <!-- Data de Nascimento -->
+    <div class="cadastro-field">
+      <label for="birthdate">Data de Nascimento:</label>
+      <input
+        type="date"
+        id="birthdate"
+        name="birthdate"
+        [(ngModel)]="birthdate"
+        [max]="today"
+        required
+        #birthdateRef="ngModel"
+      />
+      <div
+        class="error-msg"
+        *ngIf="birthdateRef.invalid && birthdateRef.touched"
+      >
+        A data de nascimento é obrigatória.
+      </div>
+    </div>
 
-            <div class="cadastro-field">
-                <label for="senha">Senha:</label>
-                <input type="password" id="password" placeholder="Digite sua Senha" [(ngModel)]="password" required>
-            </div>
+    <!-- Gênero -->
+    <div class="cadastro-field">
+      <label for="gender">Gênero:</label>
+      <select
+        id="gender"
+        name="gender"
+        [(ngModel)]="gender"
+        required
+        #genderRef="ngModel"
+      >
+        <option value="" disabled selected>Selecione</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Feminino">Feminino</option>
+        <option value="Outro">Outro</option>
+      </select>
+      <div class="error-msg" *ngIf="genderRef.invalid && genderRef.touched">
+        O gênero é obrigatório.
+      </div>
+    </div>
 
-            <div class="cadastro-field">
-                <label for="password">Confirmar Senha:</label>
-                <input type="confirmPassword" id="confirmPassword" placeholder="Confirme sua Senha" [(ngModel)]="confirmPassword" required>
-            </div>
+    <!-- Perfil -->
+    <div class="cadastro-field">
+      <label for="role">Perfil:</label>
+      <select
+        id="role"
+        name="role"
+        [(ngModel)]="role"
+        required
+        #roleRef="ngModel"
+      >
+        <option value="" disabled selected>Selecione</option>
+        <option value="Professor">Professor</option>
+        <option value="Aluno">Aluno</option>
+      </select>
+      <div class="error-msg" *ngIf="roleRef.invalid && roleRef.touched">
+        O perfil é obrigatório.
+      </div>
+    </div>
 
-            <div class="d-flex flex-column align-items-center">
-                <div class="alert alert-danger" *ngIf="passwordsNoEquals">
-                  As Senhas não são iguais.</div>
-              </div>
+    <!-- Senha -->
+    <div class="cadastro-field" style="position: relative">
+      <label for="senha">Senha:</label>
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        id="password"
+        name="password"
+        placeholder="Digite sua Senha"
+        [(ngModel)]="password"
+        required
+        #passwordRef="ngModel"
+      />
 
-            <div class="d-flex flex-column align-items-center">
-                <div class="alert alert-danger" *ngIf="allDontFilled">
-                  Preencha todos os campos acima.</div>
-            </div>
+      <!--Botão de ver senha-->
+      <button
+        type="button"
+        (click)="showPassword = !showPassword"
+        style="
+          position: absolute;
+          right: 10px;
+          top: 30px;
+          background: none;
+          border: none;
+          cursor: pointer;
+        "
+      >
+        <svg
+          *ngIf="!showPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg
+          *ngIf="showPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye-off"
+        >
+          <path
+            d="M17.94 17.94A10.66 10.66 0 0112 20c-7 0-11-8-11-8a21.27 21.27 0 014.09-6.35M1 1l22 22"
+          />
+          <path d="M9.53 9.53a3 3 0 014.24 4.24" />
+        </svg>
+      </button>
 
-            <div class="d-flex flex-column align-items-center">
-                <div class="alert alert-success" *ngIf="createdAccount">
-                  Conta criada com sucesso.</div>
-            </div>
+      <div class="error-msg" *ngIf="passwordRef.invalid && passwordRef.touched">
+        A senha é obrigatória.
+      </div>
+    </div>
 
-            <button class="cadastro-button" type="submit">Criar Conta</button>
-        </form>
+    <!-- Confirmar senha -->
+    <div class="cadastro-field" style="position: relative">
+      <label for="password">Confirmar Senha:</label>
+      <input
+        [type]="showConfirmPassword ? 'text' : 'password'"
+        id="confirmPassword"
+        name="confirmPassword"
+        placeholder="Confirme sua Senha"
+        [(ngModel)]="confirmPassword"
+        required
+        #confirmPasswordRef="ngModel"
+      />
 
+      <!--Botão de ver confirmação de senha-->
+      <button
+        type="button"
+        (click)="showConfirmPassword = !showConfirmPassword"
+        style="
+          position: absolute;
+          right: 10px;
+          top: 30px;
+          background: none;
+          border: none;
+          cursor: pointer;
+        "
+      >
+        <svg
+          *ngIf="!showConfirmPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg
+          *ngIf="showConfirmPassword"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-eye-off"
+        >
+          <path
+            d="M17.94 17.94A10.66 10.66 0 0112 20c-7 0-11-8-11-8a21.27 21.27 0 014.09-6.35M1 1l22 22"
+          />
+          <path d="M9.53 9.53a3 3 0 014.24 4.24" />
+        </svg>
+      </button>
+      <div
+        class="error-msg"
+        *ngIf="confirmPasswordRef.invalid && confirmPasswordRef.touched"
+      >
+        A confirmação de senha é obrigatória.
+      </div>
+
+      <div
+        class="error-msg"
+        *ngIf="confirmPasswordRef.invalid && confirmPasswordRef.touched"
+      >
+        A confirmação de senha é obrigatória.
+      </div>
+    </div>
+
+    <!-- Mensagens de erro -->
+    <div class="d-flex flex-column align-items-center">
+      <div class="alert alert-danger" *ngIf="passwordsNoEquals">
+        As senhas não são iguais.
+      </div>
+
+      <div class="alert alert-danger" *ngIf="allDontFilled">
+        Preencha todos os campos acima.
+      </div>
+
+      <div class="alert alert-danger" *ngIf="passwordInvalid">
+        A senha deve ter no mínimo 8 caracteres, 1 número e 1 caractere
+        especial.
+      </div>
+
+      <!-- Mensagem de erro vinda do backend -->
+      <div class="alert alert-danger" *ngIf="backendErrorMessage">
+        {{ backendErrorMessage }}
+      </div>
+
+      <!-- Mensagem de sucesso -->
+      <div class="alert alert-success" *ngIf="createdAccount">
+        Conta criada com sucesso.
+      </div>
+    </div>
+
+    <button class="cadastro-button" type="submit">Criar Conta</button>
+  </form>
 </div>
